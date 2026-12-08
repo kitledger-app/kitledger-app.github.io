@@ -151,8 +151,14 @@ def check_page(path: Path) -> None:
                 fail(f"{name}: inline script {i} does not parse: {str(e)[:120]}")
 
 
+def site_pages() -> list[Path]:
+    """Every page of the site. Search-engine verification files named google*.html are
+    plain ownership tokens, not pages, and are excluded."""
+    return sorted(p for p in ROOT.glob("*.html") if not p.name.startswith("google"))
+
+
 def main() -> int:
-    pages = sorted(ROOT.glob("*.html"))
+    pages = site_pages()
     if len(pages) != EXPECTED_PAGES:
         fail(f"expected {EXPECTED_PAGES} HTML pages, found {len(pages)}")
     for page in pages:
