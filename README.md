@@ -1,6 +1,6 @@
 # KitLedger — global utility web tools (v1)
 
-A static, dependency-free utility site: 9 tools, 1 hub, 3 legal/info pages, sitemap and robots.
+A static, dependency-free utility site: 11 tools, 1 hub, 3 legal/info pages, sitemap and robots.
 Everything is plain HTML + one CSS file + one small JS file. No CDN, no build step, no backend.
 
 ```
@@ -15,10 +15,12 @@ webtools-site/
 ├── kpop-goods-customs-calculator.html Landed cost (2026 duty/VAT/carrier fees), prepaid vs on-delivery, group-order split
 ├── kfood-menu-allergy-guide.html     Korean allergy/diet/spice card to show a server + 48-dish heat & allergen explorer
 ├── kbeauty-routine-ingredient-checker.html 14-actives conflict checker + thinnest-to-thickest AM/PM layering builder, 7-night plan
+├── korea-entry-keta-earrival-checker.html  Visa / K-ETA / e-Arrival card decision + dated filing window, 22 exempt countries, 2026–2027 rules
+├── vertical-shorts-safe-zone-checker.html  Local image → 9:16 canvas with top/bottom/right safe-zone overlays, caption fit check, PNG export
 ├── about.html                        Who/how/why + contact
 ├── privacy.html                      AdSense-ready policy (cookies, GDPR/CCPA, opt-outs)
 ├── terms.html                        Terms of use
-├── sitemap.xml                       13 URLs
+├── sitemap.xml                       15 URLs
 ├── robots.txt                        Allow all + Mediapartners-Google/AdsBot-Google + sitemap
 ├── assets/style.css                  Design system, responsive, light/dark
 ├── assets/site.js                    Theme toggle, mobile nav, tabs, copy, formatting helpers
@@ -29,7 +31,7 @@ webtools-site/
 
 The site is live on GitHub Pages at **https://kitledger-app.github.io** — repository
 `kitledger-app/kitledger-app.github.io`, branch `main`, root folder. All absolute URLs
-(canonical, `og:url`, JSON-LD `url`, `sitemap.xml`'s 13 `<loc>` entries, `robots.txt`) use that
+(canonical, `og:url`, JSON-LD `url`, `sitemap.xml`'s 15 `<loc>` entries, `robots.txt`) use that
 origin, and the contact address on `about.html`, `privacy.html` and `terms.html` is
 `osckingka@gmail.com`.
 
@@ -39,7 +41,7 @@ Remaining before monetisation:
    shows its "Advertisement" label only. Paste the real loader with the publisher ID after the
    site is added to AdSense (see next section).
 2. **Brand name.** The brand is **KitLedger** (chosen 2026-12-08; see the naming note at the end of
-   this file). It appears in the header/footer of all 13 pages, `<title>` tags, `og:site_name`,
+   this file). It appears in the header/footer of all 15 pages, `<title>` tags, `og:site_name`,
    JSON-LD `name`, `robots.txt` comment, and the `.ics` UID domain in `timezone-planner.html`. If
    the name ever changes, replace it everywhere in one pass:
    ```bash
@@ -50,7 +52,7 @@ Remaining before monetisation:
    decided.
 
 If a custom domain is ever attached, replace every `https://kitledger-app.github.io` in one pass
-(the canonical links, the 13 sitemap entries and the robots sitemap line) and add a `CNAME` file.
+(the canonical links, the 15 sitemap entries and the robots sitemap line) and add a `CNAME` file.
 
 ## Turning on AdSense
 
@@ -87,7 +89,7 @@ Netlify / Cloudflare Pages also work: drag the folder in, no build command, publ
 ## What was verified locally
 
 - **Link integrity:** every relative `href`/`src` resolves; no broken paths, no absolute localhost references.
-- **HTML:** 13 pages parsed; no duplicate `id` values; each page has exactly one `<h1>`, a title, a meta description and a canonical; every page's main navigation links to all 9 tools.
+- **HTML:** 15 pages parsed; no duplicate `id` values; each page has exactly one `<h1>`, a title, a meta description and a canonical; every page's main navigation links to all 11 tools.
 - **JavaScript:** every inline script passes a syntax parse; every `getElementById` / `TB.val` reference resolves to an element that exists on that page.
 - **JSON-LD:** all blocks parse as valid JSON.
 - **Math:** the example figures printed on each page were recomputed independently (Python) and match the page logic:
@@ -110,6 +112,8 @@ Netlify / Cloudflare Pages also work: drag the folder in, no build command, publ
 | Customs thresholds, duty floors, EU per-item charges, VAT rates | kpop-goods-customs-calculator.html | Quarterly, and whenever CBP, USTR, the Commission, HMRC, Japan Customs, CBSA or the ATO publish a change |
 | Dish heat levels and allergen lists (recipes and menus vary by region and restaurant) | kfood-menu-allergy-guide.html | Yearly, or when a reported dish looks wrong |
 | Ingredient conflict rules and pH conventions (actives, buffering, layering order) | kbeauty-routine-ingredient-checker.html | Yearly, or when a reported pairing looks wrong |
+| Korea entry rules: e-Arrival card window/validity, K-ETA exemption expiry, 22-country list, fees | korea-entry-keta-earrival-checker.html | Quarterly, and immediately after any Ministry of Justice notice |
+| Safe-zone margins (interface layouts change with app versions and devices) | vertical-shorts-safe-zone-checker.html | Yearly, or when a preset looks wrong on a current phone |
 | "Updated" badge dates | all tool pages | When logic changes |
 | sitemap `lastmod` | sitemap.xml | On content changes |
 | Daylight-saving rules | handled by the browser's tz data | No action |
@@ -118,7 +122,7 @@ Netlify / Cloudflare Pages also work: drag the folder in, no build command, publ
 
 - **No analytics.** The privacy policy states this; keep it true, or update the policy before adding any.
 - **No web fonts.** System font stack only — faster, and the tools work offline.
-- **Nine tools plus Home in one navigation.** Adding the ninth tool pushed the header past a single row at 1120 px, so the nav links are set at .76rem/6px padding and the hamburger takes over below 1100 px. Both are in `assets/style.css`; nothing else changed.
+- **Eleven tools plus Home in one navigation.** Adding the ninth tool pushed the header past a single row at 1120 px, so the nav links are set at .76rem/6px padding and the hamburger takes over below 1100 px. With eleven the row is tighter still and wraps to a second line in some viewports above 1100 px; `flex-wrap` keeps it usable. All in `assets/style.css`.
 - **No brand names on the skincare page.** Only generic ingredient names and the seven step categories appear, so the page cannot be read as an endorsement and no trademark is used.
 - **Brand-free spice scale.** The K-food heat index is anchored to "an ordinary Korean instant noodle soup" rather than any named product, so the page contains no brand or franchise marks at all.
 - **Theme in `localStorage`** under `tb-theme`, with a `prefers-color-scheme` fallback and an anti-flash inline script in `<head>`.

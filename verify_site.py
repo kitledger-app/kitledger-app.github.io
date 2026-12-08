@@ -23,7 +23,7 @@ import esprima
 ROOT = Path(__file__).resolve().parent
 NEW = "KitLedger"
 OLD = "ToolBench"
-EXPECTED_PAGES = 13
+EXPECTED_PAGES = 15
 
 # Every tool page must be reachable from the main navigation on every page.
 TOOL_PAGES = [
@@ -36,6 +36,8 @@ TOOL_PAGES = [
     "kpop-goods-customs-calculator.html",
     "kfood-menu-allergy-guide.html",
     "kbeauty-routine-ingredient-checker.html",
+    "korea-entry-keta-earrival-checker.html",
+    "vertical-shorts-safe-zone-checker.html",
 ]
 
 failures: list[str] = []

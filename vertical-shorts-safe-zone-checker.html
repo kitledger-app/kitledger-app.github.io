@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertical 9:16 Safe Zone Checker — Caption &amp; Overlay Preview</title>
+<meta name="description" content="Preview any image in a 9:16 vertical frame with safe-zone overlays for the top bar, bottom caption area and right-side action buttons. Check where your text will be covered, then download the preview or a clean crop — all in your browser.">
+<link rel="canonical" href="https://kitledger-app.github.io/vertical-shorts-safe-zone-checker.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KitLedger">
+<meta property="og:title" content="Vertical 9:16 Safe Zone &amp; Caption Overlay Checker">
+<meta property="og:description" content="Drop an image, see the top, bottom and right-side bands that app interfaces cover, place your caption inside the safe area, and export a PNG preview.">
+<meta property="og:url" content="https://kitledger-app.github.io/vertical-shorts-safe-zone-checker.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080c16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 20.5 16 9l8 11.5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<!-- Google AdSense: after your site is approved, paste the loader here, once per page:
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+     Then replace each <aside class="ad-slot"> body with your ad unit code. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Vertical 9:16 Safe Zone & Caption Overlay Checker","url":"https://kitledger-app.github.io/vertical-shorts-safe-zone-checker.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Preview an image in a 1080 by 1920 vertical frame with adjustable safe-zone overlays for the top bar, bottom caption area and right-side action rail, place caption text inside the safe band, and export a PNG."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a safe zone in a vertical video?","acceptedAnswer":{"@type":"Answer","text":"It is the part of a 9:16 frame that the app interface does not cover. Vertical feeds draw a title and account name near the top, captions, music credits and a call to action near the bottom, and a column of action buttons down the right edge. Anything important placed under those layers is invisible to the viewer even though it is in the video file."}},
+{"@type":"Question","name":"How much of the bottom is actually covered?","acceptedAnswer":{"@type":"Answer","text":"There is no single published number, and it changes with the app version, device, font size and caption length. In practice the bottom fifth to third of the frame is the risky band, and the standard preset here reserves 35 percent so that a long caption plus a call to action still cannot reach your text. Use the preview to confirm on the device you care about."}},
+{"@type":"Question","name":"Why 1080 by 1920 pixels?","acceptedAnswer":{"@type":"Answer","text":"It is the most common 9:16 export size: 1080 pixels wide by 1920 tall, which is the vertical counterpart of 1080p. The ratio is what matters, so a 720 by 1280 export scales to the same layout, and a 4K vertical export of 2160 by 3840 keeps identical proportions."}},
+{"@type":"Question","name":"Is my image uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read with the browser FileReader API and drawn onto an HTML canvas inside the page. There is no upload request, no image storage and no analytics on the file. You can disconnect from the network after the page loads and the checker keeps working."}},
+{"@type":"Question","name":"Where should captions and hook text go?","acceptedAnswer":{"@type":"Answer","text":"Inside the safe band, horizontally centred, at least 4 percent of the frame height in size, and no more than two or three short lines. The bottom of the safe band is the strongest position for a hook, because it is the last thing above the interface layer and the first thing a thumb passes; the middle of the frame competes with the subject."}},
+{"@type":"Question","name":"What do the two download buttons produce?","acceptedAnswer":{"@type":"Answer","text":"The first saves the preview exactly as shown, with the shaded bands and dashed safe-area border, which is useful as a review image for a client or an editor. The second saves a clean 1080 by 1920 crop with no overlay and no caption text, ready to use as a background frame."}},
+{"@type":"Question","name":"Are these official platform specifications?","acceptedAnswer":{"@type":"Answer","text":"No. They are layout rules of thumb assembled from published creator guidance and observation, expressed as generic presets. No platform is named, endorsed or affiliated, no logo is used, and interface layouts change without notice, so treat the preview as a sanity check rather than a guarantee."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="youtube-rpm-calculator.html">YouTube RPM</a>
+      <a href="sponsor-rate-calculator.html">Sponsor Rate</a>
+      <a href="freelance-margin-tax-calculator.html">Net Margin</a>
+      <a href="timezone-planner.html">Timezone</a>
+      <a href="video-aspect-bitrate.html">Video Size</a>
+      <a href="password-entropy-tool.html">Password</a>
+      <a href="kpop-goods-customs-calculator.html">K-Pop Duty</a>
+      <a href="kfood-menu-allergy-guide.html">K-Food Guide</a>
+      <a href="kbeauty-routine-ingredient-checker.html">K-Beauty Checker</a>
+      <a href="korea-entry-keta-earrival-checker.html">Korea Entry</a>
+      <a href="vertical-shorts-safe-zone-checker.html" aria-current="page">Safe Zone</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span class="theme-icon-light" aria-hidden="true">☾</span><span class="theme-icon-dark" aria-hidden="true">☀</span>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span>Vertical 9:16 Safe Zone Checker</nav>
+    <h1>Vertical 9:16 Safe Zone &amp; Caption Overlay Checker</h1>
+    <p class="lede">Drop in an image, see exactly which bands the vertical-feed interface covers, and place your caption where it survives. Then export a PNG preview for review — or a clean 1080 × 1920 crop. The file is read in your browser and never uploaded.</p>
+    <div class="meta-row">
+      <span class="badge badge-accent">Short-form video</span>
+      <span class="badge">Runs on canvas</span>
+      <span class="badge badge-good">Nothing uploaded</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="card" aria-labelledby="inputs-heading">
+        <h2 class="panel-title" id="inputs-heading">Your frame</h2>
+
+        <div class="field">
+          <label for="preset">Layout preset</label>
+          <select id="preset">
+            <option value="feed" selected>Standard 9:16 Shorts Feed (Bottom 35% Safe)</option>
+            <option value="rail">Vertical Feed with Right-Side Action Rail</option>
+            <option value="custom">Custom margins</option>
+          </select>
+          <p class="hint">Presets are starting points, not specifications. Move any slider and the preset switches to custom.</p>
+        </div>
+
+        <div class="field">
+          <label for="file" class="field-label">Image</label>
+          <input id="file" type="file" accept="image/*">
+          <p class="hint" id="file-hint">JPG, PNG or WebP. Read locally with <code>FileReader</code> and drawn on a canvas — no upload, no storage, no request.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fit">Fit</label>
+            <select id="fit">
+              <option value="cover" selected>Crop to fill 9:16</option>
+              <option value="contain">Fit inside, add bars</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="left">Left margin</label>
+            <div class="input-wrap"><input id="left" type="range" min="0" max="40" step="1" value="0"><span class="unit" id="left-out">0%</span></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="top">Top band</label>
+            <div class="input-wrap"><input id="top" type="range" min="0" max="40" step="1" value="12"><span class="unit" id="top-out">12%</span></div>
+          </div>
+          <div class="field">
+            <label for="bottom">Bottom band</label>
+            <div class="input-wrap"><input id="bottom" type="range" min="0" max="60" step="1" value="35"><span class="unit" id="bottom-out">35%</span></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="right">Right action rail</label>
+          <div class="input-wrap"><input id="right" type="range" min="0" max="40" step="1" value="0"><span class="unit" id="right-out">0%</span></div>
+        </div>
+
+        <div class="field">
+          <label for="caption">Caption or hook text</label>
+          <textarea id="caption" rows="2" maxlength="140" placeholder="e.g. Three things nobody tells you about this">Try the safe-zone caption</textarea>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="cap-size">Caption size</label>
+            <div class="input-wrap"><input id="cap-size" type="range" min="3" max="9" step="1" value="5"><span class="unit" id="cap-size-out">5%</span></div>
+          </div>
+          <div class="field">
+            <label for="cap-pos">Caption position</label>
+            <select id="cap-pos">
+              <option value="bottom" selected>Bottom of safe area</option>
+              <option value="middle">Middle of safe area</option>
+              <option value="top">Top of safe area</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="dl-zone" type="button">Download preview PNG</button>
+          <button class="btn" id="dl-clean" type="button">Download clean crop</button>
+          <button class="btn" id="clear" type="button">Clear image</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="preview-heading">
+        <h2 class="panel-title" id="preview-heading">Preview</h2>
+        <div id="stage" style="position:relative;border-radius:14px;overflow:hidden;background:#0b1020">
+          <canvas id="frame" width="1080" height="1920" style="display:block;width:100%;max-width:340px;height:auto;margin:0 auto"></canvas>
+        </div>
+        <p class="hint" id="drop-hint" style="text-align:center">Drag an image onto the frame, or use the file field.</p>
+        <div class="stat-grid" style="margin-top:14px">
+          <div class="stat"><span>Frame</span><strong>1080 × 1920</strong></div>
+          <div class="stat"><span>Safe band</span><strong id="out-band">—</strong></div>
+          <div class="stat"><span>Source image</span><strong id="out-image">none</strong></div>
+          <div class="stat"><span>Crop loss</span><strong id="out-crop">—</strong></div>
+        </div>
+        <div id="warnings" style="margin-top:14px"></div>
+      </section>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h2 class="panel-title" style="margin-bottom:8px">Reading the overlay</h2>
+      <div class="stat-list">
+        <div class="row"><span>Top band — app title, account name, a search or camera control</span><strong id="legend-top">12%</strong></div>
+        <div class="row"><span>Bottom band — caption, music credit, call to action, caption toggle</span><strong id="legend-bottom">35%</strong></div>
+        <div class="row"><span>Right rail — like, comment, share and profile buttons</span><strong id="legend-right">0%</strong></div>
+        <div class="row total"><span>Safe area — keep faces, product edges and text in here</span><strong id="legend-safe">—</strong></div>
+      </div>
+      <p class="note">The dashed border marks the safe area; everything outside it is shaded because the interface, not your video, occupies that space on a phone.</p>
+    </div>
+  </div>
+
+  <div class="wrap section prose">
+    <h2 id="why">Why the frame lies to you</h2>
+    <p>A 1080 × 1920 export looks complete in an editor: every pixel is yours. On a phone it is not. The vertical feed overlay is drawn on top of the video and takes a fixed slice of the screen at the top and a variable, often much larger slice at the bottom, where the caption, the account handle, the music line and a call to action all stack up. On some layouts a column of action buttons runs down the right edge as well.</p>
+    <p>The failure this causes is consistent and easy to recognise after the fact: a hook placed in the bottom fifth is half-covered, a logo placed in the bottom-right corner sits under a button, subtitles land behind the caption line, and a product held near the top of frame disappears under a title bar. The frames are fine. The composition was made for the whole rectangle, and the app only ever showed part of it.</p>
+    <p>So the working rule on this page: <strong>design for the safe band, and let the rest of the frame be texture.</strong> Background, faces, bokeh and motion can extend into the covered bands — that is what makes the video feel full-screen. Text, logos, product edges and anything the viewer must read stay inside.</p>
+
+    <h2 id="presets">The three presets, and what each one assumes</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Margins are percentages of the 1080 × 1920 frame. A slider moves each one independently.</caption>
+        <thead><tr><th scope="col">Preset</th><th scope="col">Top</th><th scope="col">Bottom</th><th scope="col">Right</th><th scope="col">Safe band</th></tr></thead>
+        <tbody>
+          <tr><td>Standard 9:16 Shorts Feed (Bottom 35% Safe)</td><td class="num">12%</td><td class="num">35%</td><td class="num">0%</td><td class="num">53% tall</td></tr>
+          <tr><td>Vertical Feed with Right-Side Action Rail</td><td class="num">10%</td><td class="num">22%</td><td class="num">16%</td><td class="num">68% tall, 84% wide</td></tr>
+          <tr><td>Custom margins</td><td class="num">you</td><td class="num">you</td><td class="num">you</td><td class="num">computed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The first preset is deliberately pessimistic: it assumes a long caption and a call to action, which is what most creator accounts actually show, and it clears 35% of the frame at the bottom. The second assumes a shorter caption but a full action rail, so it clears a strip down the right instead. Neither is “correct” — the correct margin is the one your own account shows, on the device your audience uses.</p>
+    <p>That is why every slider is exposed. The most reliable calibration takes two minutes: publish a test clip that is a solid colour with the word TEST at 10%, 20%, 30% and 40% of the frame height, screenshot it on your own phone, and read off where the interface starts. Then set the bottom margin to that number and use it for everything.</p>
+
+    <h2 id="captions">Captions that survive the crop</h2>
+    <ul>
+      <li><strong>Size.</strong> At least 4% of the frame height — 77 pixels on a 1920-tall export. Smaller than that is unreadable on a phone held at arm's length, and the compression makes the edges softer still.</li>
+      <li><strong>Line count.</strong> Two lines, three at the outside. The checker wraps your text to the safe width and warns when the block is taller than the band; when that happens, shorten the words rather than shrinking the type.</li>
+      <li><strong>Contrast.</strong> The preview draws a dark outline around the text because white text on a bright kitchen, a sky or a shop window vanishes. An outline or a subtle plate costs nothing and doubles legibility.</li>
+      <li><strong>Position.</strong> The bottom of the safe band is the strongest position for a hook, because it sits directly above the interface and is the natural end of a scan. The middle of the frame competes with the subject's face.</li>
+      <li><strong>One idea per frame.</strong> A caption that changes three times in three seconds is read as noise. The overlay checker is a good place to notice that your script has six lines for a five-second shot.</li>
+    </ul>
+
+    <h2 id="math">What the numbers mean</h2>
+    <div class="formula">Safe area height  = (100 − top% − bottom%) × 1920
+Safe area width   = (100 − left% − right%) × 1080
+Crop loss (cover) = 1 − (target ratio ÷ image ratio)   when the image is wider than 9:16
+                  = 1 − (image ratio ÷ target ratio)   when it is taller</div>
+    <p>With the pessimistic preset, the safe band is 53% of the height and 100% of the width: 1080 × 1018 pixels, a landscape-ish rectangle floating in a portrait frame. That is the honest shape of a vertical feed — the composition that reads as “full screen” is mostly background, and the part that carries meaning is a wide band across the middle.</p>
+    <p>The crop figure is the other half of the story. A 3:2 photo scaled to fill 9:16 loses about 16% of its width; a 16:9 still loses about 68%, which is why landscape footage in a vertical feed looks like a close-up of the middle. Crop-to-fill is usually the right choice for a single subject and the wrong one for a wide scene, where fitting inside the frame with bars at least keeps the whole picture visible.</p>
+
+    <h2 id="limits">Limits of this preview</h2>
+    <ul>
+      <li><strong>The interface is not yours to control.</strong> Layouts differ by app, app version, operating system, screen size, language and how long the caption is. A margin that is safe on one phone can be two lines short on another, and the apps change these layouts without announcing it.</li>
+      <li><strong>Nothing here is an official specification.</strong> The presets are rules of thumb from published creator guidance and from looking at real screens. No platform is affiliated with this page, no logo is reproduced, and no claim is made that a given margin matches a given app on the day you read this.</li>
+      <li><strong>The preview is a still.</strong> It cannot show motion, timed captions, stickers your editor adds later, or the interface that appears when a viewer taps the screen.</li>
+      <li><strong>Text rendering is the browser's.</strong> Your editor will space the same words slightly differently, and a font installed on your machine will not exist in the export. Leave a little slack at the edges of the text block.</li>
+      <li><strong>Colour is approximate.</strong> The shaded bands are drawn at a fixed opacity so you can see through them; the app's real overlay may be a gradient rather than a flat tint.</li>
+    </ul>
+    <p class="note note-warn"><strong>Check on the device.</strong> Before a paid campaign or a client delivery, post a private test clip or use the app's own draft preview on the phone you care about. The screenshot from that screen is the only specification that counts.</p>
+
+    <h2 id="privacy">What happens to your image</h2>
+    <p>The file is read with the browser's <code>FileReader</code> API, turned into an image in memory, and drawn onto an <code>&lt;canvas&gt;</code> element in this page. There is no upload, no server-side processing, no image storage, and no analytics event tied to the file. Load the page once and you can turn off the network: the checker keeps working, including the PNG export, which is generated by the canvas on your own device.</p>
+    <p>The only thing this site stores on your device is your light or dark preference, in <code>localStorage</code> under the key <code>tb-theme</code>. Images are never written to storage and disappear when you close the tab or press “Clear image”.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What is a safe zone in a vertical video?</summary>
+        <div>
+          <p>It is the part of the 9:16 frame the app interface does not cover. A title and account name sit near the top, a caption and a call to action near the bottom, and on many layouts a column of action buttons runs down the right edge.</p>
+          <p>Everything under those layers is in the file but invisible on screen, which is why a frame that looks complete in an editor can lose its hook on a phone.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How much of the bottom is really covered?</summary>
+        <div>
+          <p>There is no single published number. The risky band is roughly the bottom fifth to third of the frame, and it grows with caption length, font size and the device's text settings.</p>
+          <p>The default preset clears 35% so that a long caption plus a call to action still cannot reach your text. If your account shows a single short caption, the second preset's 22% may match what you see — check on your own phone and set the slider to that.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Why 1080 × 1920?</summary>
+        <div>
+          <p>It is the standard vertical export: 1080 pixels wide, 1920 tall, the upright counterpart of 1080p. The ratio is what determines the layout, so 720 × 1280 and 2160 × 3840 behave identically apart from resolution.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Is my image uploaded anywhere?</summary>
+        <div>
+          <p>No. It is read with <code>FileReader</code> and drawn on a canvas in this page. There is no upload request and no storage; closing the tab discards it, and the tool works with the network switched off.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Where should the hook and captions go?</summary>
+        <div>
+          <p>Inside the safe band, centred, at 4% of frame height or larger, in two or three short lines. The bottom of the safe band is the strongest spot for a hook; the middle competes with the subject.</p>
+          <p>Keep the first three words the ones that matter — a viewer reads the line while deciding whether to keep watching.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What do the download buttons actually produce?</summary>
+        <div>
+          <p>“Download preview PNG” saves the frame with the shaded bands, the dashed safe border and the caption — useful for showing an editor or a client where the text must sit.</p>
+          <p>“Download clean crop” saves a plain 1080 × 1920 image with no overlay and no caption, ready to be used as a background plate.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Are these official platform numbers?</summary>
+        <div>
+          <p>No. They are generic rules of thumb, and the page names no platform, uses no logo and has no affiliation. Interface layouts change without notice, so use the preview as a sanity check and the app's own draft preview as the final word.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="related">Related tools</h2>
+    <ul class="related">
+      <li><a href="video-aspect-bitrate.html"><strong>Aspect Ratio &amp; Video File Size</strong><span>Check the file size and upload time of the 9:16 export itself.</span></a></li>
+      <li><a href="youtube-rpm-calculator.html"><strong>YouTube RPM Calculator</strong><span>What a thousand vertical views is actually worth.</span></a></li>
+      <li><a href="timezone-planner.html"><strong>Timezone &amp; Stream Scheduler</strong><span>Pick the publish hour that lands in your viewers' evening.</span></a></li>
+    </ul>
+
+    <div class="card" style="margin-top:28px">
+      <h2 class="mt-0" style="font-size:1.15rem">Going further than one frame</h2>
+      <p style="color:var(--text-soft);margin-bottom:14px">Safe zones are one line in a longer checklist: hooks, pacing, captions, posting cadence and a way to keep track of what worked. If you want the whole system rather than one check, it is here.</p>
+      <div class="btn-row" style="margin-top:0">
+        <a class="btn btn-primary" href="https://hoonnam.gumroad.com/l/shorts-creator-os" rel="noopener">Shorts Creator OS</a>
+        <a class="btn" href="youtube-rpm-calculator.html">Estimate what views earn</a>
+      </div>
+      <p class="note">The kit covers the parts this page cannot: the hook frameworks, a caption bank, a shot list and a weekly production tracker, laid out to be used rather than read.</p>
+    </div>
+
+    <p class="note">This page is an independent tool. It is not affiliated with, endorsed by or sponsored by any video, social or short-form platform, it reproduces no logo or brand mark, and its presets are generic layout guidance rather than any platform's specification.</p>
+  </div>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+      <p>Free, ad-supported calculators for creators, freelancers, and anyone who would rather check the math than trust a headline number.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="youtube-rpm-calculator.html">YouTube RPM calculator</a></li>
+        <li><a href="sponsor-rate-calculator.html">Sponsorship rate</a></li>
+        <li><a href="freelance-margin-tax-calculator.html">Freelance net margin</a></li>
+        <li><a href="timezone-planner.html">Timezone planner</a></li>
+        <li><a href="video-aspect-bitrate.html">Video file size</a></li>
+        <li><a href="password-entropy-tool.html">Password entropy</a></li>
+        <li><a href="kpop-goods-customs-calculator.html">K-pop goods customs</a></li>
+        <li><a href="kfood-menu-allergy-guide.html">K-food allergy card</a></li>
+        <li><a href="kbeauty-routine-ingredient-checker.html">K-beauty ingredient checker</a></li>
+        <li><a href="korea-entry-keta-earrival-checker.html">Korea entry checker</a></li>
+        <li><a href="vertical-shorts-safe-zone-checker.html">9:16 safe zone checker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> KitLedger. All calculations run on your device.</span>
+    <span>Not financial, tax, or legal advice.</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var W = 1080, H = 1920;
+  var canvas = document.getElementById('frame');
+  var ctx = canvas.getContext('2d');
+
+  var state = {
+    img: null,
+    name: '',
+    iw: 0,
+    ih: 0,
+    fit: 'cover',
+    top: 12,
+    bottom: 35,
+    left: 0,
+    right: 0,
+    caption: 'Try the safe-zone caption',
+    capSize: 5,
+    capPos: 'bottom'
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function pct(v) { return Math.round(v * 10) / 10 + '%'; }
+
+  function margins() {
+    return {
+      t: H * state.top / 100,
+      b: H * (100 - state.bottom) / 100,
+      l: W * state.left / 100,
+      r: W * (100 - state.right) / 100
+    };
+  }
+
+  function drawFit(c, img) {
+    var iw = state.iw, ih = state.ih;
+    if (!iw || !ih) return;
+    var scale = state.fit === 'cover'
+      ? Math.max(W / iw, H / ih)
+      : Math.min(W / iw, H / ih);
+    var dw = iw * scale, dh = ih * scale;
+    var dx = (W - dw) / 2, dy = (H - dh) / 2;
+    c.drawImage(img, dx, dy, dw, dh);
+  }
+
+  function wrapLines(c, text, maxWidth, fontPx) {
+    var words = String(text).replace(/\s+/g, ' ').trim().split(' ');
+    var lines = [];
+    var line = '';
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (c.measureText(test).width <= maxWidth || !line) {
+        line = test;
+      } else {
+        lines.push(line);
+        line = words[i];
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function paint(c, opts) {
+    c.clearRect(0, 0, W, H);
+    c.fillStyle = '#0b1020';
+    c.fillRect(0, 0, W, H);
+
+    if (state.img) {
+      drawFit(c, state.img);
+    } else {
+      c.save();
+      c.fillStyle = 'rgba(255,255,255,0.05)';
+      c.fillRect(0, 0, W, H);
+      c.fillStyle = 'rgba(255,255,255,0.55)';
+      c.font = '600 54px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText('Drop an image to preview', W / 2, H / 2 - 40);
+      c.font = '400 40px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+      c.fillStyle = 'rgba(255,255,255,0.35)';
+      c.fillText('The file never leaves your device', W / 2, H / 2 + 40);
+      c.restore();
+    }
+
+    var m = margins();
+    var bandW = m.r - m.l;
+    var bandH = m.b - m.t;
+
+    var capInfo = null;
+    if (opts.caption && state.caption && bandH > 0) {
+      var fontPx = Math.round(H * state.capSize / 100);
+      c.save();
+      c.font = '800 ' + fontPx + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+      var pad = Math.round(fontPx * 0.5);
+      var lines = wrapLines(c, state.caption, Math.max(40, bandW - pad * 2), fontPx);
+      var lineH = Math.round(fontPx * 1.22);
+      var blockH = lines.length * lineH;
+      var startY;
+      if (state.capPos === 'top') startY = m.t + pad;
+      else if (state.capPos === 'middle') startY = m.t + (bandH - blockH) / 2;
+      else startY = m.b - pad - blockH;
+      c.textAlign = 'center';
+      c.textBaseline = 'top';
+      c.lineJoin = 'round';
+      c.lineWidth = Math.max(4, Math.round(fontPx * 0.16));
+      c.strokeStyle = 'rgba(4,8,16,0.82)';
+      c.fillStyle = '#ffffff';
+      for (var i = 0; i < lines.length; i++) {
+        var y = startY + i * lineH;
+        var cx = m.l + bandW / 2;
+        c.strokeText(lines[i], cx, y);
+        c.fillText(lines[i], cx, y);
+      }
+      c.restore();
+      capInfo = { lines: lines.length, blockH: blockH, bandH: bandH, fontPx: fontPx };
+    }
+
+    if (opts.zones) {
+      c.save();
+      c.fillStyle = 'rgba(6,10,20,0.66)';
+      c.fillRect(0, 0, W, m.t);
+      c.fillRect(0, m.b, W, H - m.b);
+      c.fillRect(0, m.t, m.l, bandH);
+      c.fillRect(m.r, m.t, W - m.r, bandH);
+      c.strokeStyle = 'rgba(139,140,247,0.95)';
+      c.lineWidth = 6;
+      c.setLineDash([28, 20]);
+      c.strokeRect(m.l + 3, m.t + 3, bandW - 6, bandH - 6);
+      c.setLineDash([]);
+      c.font = '700 34px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+      c.fillStyle = 'rgba(200,204,255,0.85)';
+      c.textAlign = 'left';
+      c.textBaseline = 'top';
+      c.fillText('SAFE AREA', m.l + 24, m.t + 18);
+      c.restore();
+    }
+
+    return capInfo;
+  }
+
+  function cropLossText() {
+    if (!state.iw || !state.ih) return '—';
+    var target = 9 / 16;
+    var ratio = state.iw / state.ih;
+    if (state.fit === 'contain') return 'bars';
+    if (Math.abs(ratio - target) < 0.005) return 'none';
+    if (ratio > target) {
+      return '−' + Math.round((1 - target / ratio) * 100) + '% width';
+    }
+    return '−' + Math.round((1 - ratio / target) * 100) + '% height';
+  }
+
+  function warnings(capInfo) {
+    var out = [];
+    if (!state.img) {
+      out.push({ level: 'note-info', text: 'Load an image to see it in the frame. The overlay below still shows where the bands fall on a 1080 × 1920 frame.' });
+    }
+    if (state.bottom < 20) {
+      out.push({ level: 'note-warn', text: 'The bottom band is only ' + state.bottom + '%. Most vertical feeds draw a caption and a call to action in roughly the bottom 20–35%, so any text below that line is likely to be covered. Raise it unless you have checked your own account.' });
+    } else if (state.bottom > 42) {
+      out.push({ level: '', text: 'A ' + state.bottom + '% bottom band leaves ' + Math.round(100 - state.bottom - state.top) + '% of the height for content. That is safe but tight — it forces a wide, banner-like composition.' });
+    }
+    if (state.right > 0 && state.right < 12) {
+      out.push({ level: '', text: 'The right rail is ' + state.right + '%. If your layout shows a column of action buttons down the right edge, logos and text near that edge will sit under it.' });
+    }
+    if (state.top < 8) {
+      out.push({ level: 'note-warn', text: 'The top band is ' + state.top + '%, which is small. Titles and account names at the top of the screen usually take 8–12% of the height.' });
+    }
+    var bandPct = 100 - state.top - state.bottom;
+    if (bandPct < 40) {
+      out.push({ level: 'note-warn', text: 'The safe band is ' + Math.round(bandPct) + '% of the frame height. There is very little room for a face plus a caption; consider a wider shot or shorter text.' });
+    }
+    if (capInfo && capInfo.blockH > capInfo.bandH - 10) {
+      out.push({ level: 'note-warn', text: 'The caption needs ' + Math.round(capInfo.blockH) + ' px but the safe band is ' + Math.round(capInfo.bandH) + ' px tall. Shorten the text or move the caption — as it stands it overflows into a covered band.' });
+    }
+    if (state.img && state.iw && state.ih) {
+      var ratio = state.iw / state.ih;
+      if (Math.abs(ratio - 9 / 16) > 0.02) {
+        out.push({ level: 'note-info', text: 'The source is ' + state.iw + ' × ' + state.ih + ' (' + ratio.toFixed(2) + ':1), not 9:16. In crop-to-fill mode ' + cropLossText().replace('−', 'about ') + ' of the picture is cut away — check that the subject and any text inside the image survive.' });
+      }
+    }
+    if (!out.length) {
+      out.push({ level: 'note-good', text: 'The caption fits inside the safe band and the margins match the chosen preset. Confirm once on the device your audience uses.' });
+    }
+    return out;
+  }
+
+  function render() {
+    var capInfo = paint(ctx, { zones: true, caption: true });
+    var m = margins();
+    var bandW = Math.round(m.r - m.l);
+    var bandH = Math.round(m.b - m.t);
+
+    $('out-band').textContent = bandW + ' × ' + bandH;
+    $('out-image').textContent = state.img ? (state.iw + ' × ' + state.ih) : 'none';
+    $('out-crop').textContent = cropLossText();
+
+    $('legend-top').textContent = state.top + '%';
+    $('legend-bottom').textContent = state.bottom + '%';
+    $('legend-right').textContent = state.right + '%';
+    $('legend-safe').textContent = Math.round(100 - state.top - state.bottom) + '% × ' + Math.round(100 - state.left - state.right) + '%';
+
+    var list = warnings(capInfo);
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      html += '<p class="note ' + list[i].level + '">' + list[i].text + '</p>';
+    }
+    $('warnings').innerHTML = html;
+  }
+
+  function syncPreset() {
+    var p = $('preset').value;
+    if (p === 'feed') { state.top = 12; state.bottom = 35; state.left = 0; state.right = 0; }
+    else if (p === 'rail') { state.top = 10; state.bottom = 22; state.left = 0; state.right = 16; }
+    $('top').value = state.top;
+    $('bottom').value = state.bottom;
+    $('left').value = state.left;
+    $('right').value = state.right;
+    syncLabels();
+    render();
+  }
+
+  function syncLabels() {
+    $('top-out').textContent = state.top + '%';
+    $('bottom-out').textContent = state.bottom + '%';
+    $('left-out').textContent = state.left + '%';
+    $('right-out').textContent = state.right + '%';
+    $('cap-size-out').textContent = state.capSize + '%';
+  }
+
+  function loadFile(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) {
+      $('file-hint').textContent = 'That file is not an image. Choose a JPG, PNG or WebP.';
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var img = new Image();
+      img.onload = function () {
+        state.img = img;
+        state.iw = img.naturalWidth;
+        state.ih = img.naturalHeight;
+        state.name = file.name;
+        $('file-hint').textContent = file.name + ' · read locally, not uploaded';
+        $('drop-hint').textContent = 'Loaded. Change the margins or the caption to see whether they survive.';
+        render();
+      };
+      img.onerror = function () {
+        $('file-hint').textContent = 'That image could not be decoded. Try a different file.';
+      };
+      img.src = ev.target.result;
+    };
+    reader.onerror = function () {
+      $('file-hint').textContent = 'The file could not be read in this browser.';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function download(withZones, withCaption, suffix) {
+    var out = document.createElement('canvas');
+    out.width = W;
+    out.height = H;
+    var c = out.getContext('2d');
+    paint(c, { zones: withZones, caption: withCaption });
+    var url = out.toDataURL('image/png');
+    var a = document.createElement('a');
+    var base = state.name ? state.name.replace(/\.[^.]+$/, '') : 'kitledger-frame';
+    a.href = url;
+    a.download = base + '-' + suffix + '-1080x1920.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  // preset
+  $('preset').addEventListener('change', syncPreset);
+
+  // sliders
+  var sliders = [['top', 'top'], ['bottom', 'bottom'], ['left', 'left'], ['right', 'right']];
+  for (var i = 0; i < sliders.length; i++) {
+    (function (pair) {
+      var el = $(pair[0]);
+      el.addEventListener('input', function () {
+        state[pair[1]] = parseFloat(el.value) || 0;
+        $('preset').value = 'custom';
+        syncLabels();
+        render();
+      });
+    })(sliders[i]);
+  }
+
+  $('cap-size').addEventListener('input', function () {
+    state.capSize = parseFloat(this.value) || 5;
+    syncLabels();
+    render();
+  });
+
+  $('cap-pos').addEventListener('change', function () {
+    state.capPos = this.value;
+    render();
+  });
+
+  $('caption').addEventListener('input', function () {
+    state.caption = this.value;
+    render();
+  });
+
+  $('fit').addEventListener('change', function () {
+    state.fit = this.value;
+    render();
+  });
+
+  $('file').addEventListener('change', function () {
+    loadFile(this.files && this.files[0]);
+  });
+
+  $('dl-zone').addEventListener('click', function () { download(true, true, 'preview'); });
+  $('dl-clean').addEventListener('click', function () { download(false, false, 'clean'); });
+
+  $('clear').addEventListener('click', function () {
+    state.img = null;
+    state.iw = 0;
+    state.ih = 0;
+    state.name = '';
+    $('file').value = '';
+    $('file-hint').textContent = 'JPG, PNG or WebP. Read locally with FileReader and drawn on a canvas — no upload, no storage, no request.';
+    $('drop-hint').textContent = 'Drag an image onto the frame, or use the file field.';
+    render();
+  });
+
+  // drag and drop over the stage
+  var stage = $('stage');
+  ['dragenter', 'dragover'].forEach(function (evt) {
+    stage.addEventListener(evt, function (e) {
+      e.preventDefault();
+      stage.style.outline = '2px solid var(--accent)';
+    });
+  });
+  ['dragleave', 'drop'].forEach(function (evt) {
+    stage.addEventListener(evt, function (e) {
+      e.preventDefault();
+      stage.style.outline = 'none';
+    });
+  });
+  stage.addEventListener('drop', function (e) {
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+      loadFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  syncLabels();
+  render();
+})();
+</script>
+</body>
+</html>
