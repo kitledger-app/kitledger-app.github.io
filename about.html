@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About KitLedger — Who builds these calculators, and how</title>
+<meta name="description" content="KitLedger is an independent collection of free browser-based calculators. Read how each tool is built, how the numbers are verified, and how to report an error.">
+<link rel="canonical" href="https://kitledger-app.github.io/about.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KitLedger">
+<meta property="og:title" content="About KitLedger">
+<meta property="og:url" content="https://kitledger-app.github.io/about.html">
+<meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080c16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 20.5 16 9l8 11.5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="youtube-rpm-calculator.html">YouTube RPM</a>
+      <a href="sponsor-rate-calculator.html">Sponsor Rate</a>
+      <a href="freelance-margin-tax-calculator.html">Net Margin</a>
+      <a href="timezone-planner.html">Timezone</a>
+      <a href="video-aspect-bitrate.html">Video Size</a>
+      <a href="password-entropy-tool.html">Password</a>
+      <a href="kpop-goods-customs-calculator.html">K-Pop Duty</a>
+      <a href="kfood-menu-allergy-guide.html">K-Food Guide</a>
+      <a href="kbeauty-routine-ingredient-checker.html">K-Beauty Checker</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span class="theme-icon-light" aria-hidden="true">☾</span><span class="theme-icon-dark" aria-hidden="true">☀</span>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span>About</nav>
+    <h1>About KitLedger</h1>
+    <p class="lede">A small, deliberately boring collection of calculators: no accounts, no tracking of what you type, no sponsored results. Here is how it is built and how you can check its work.</p>
+  </div>
+
+  <div class="wrap prose section">
+    <h2 id="why">Why this site exists</h2>
+    <p>Most people do not need more information; they need a number they can act on. Whether a channel's views are worth the editing time, whether a lease fits a budget, what time to schedule a stream so that at least some of the audience is awake — these are arithmetic problems dressed up as decisions. Search results usually answer them with an article that never quite commits to a formula.</p>
+    <p>KitLedger takes the opposite approach. Each page is one tool, and each tool shows its working: the formula, the source of every default value, three worked examples, and a list of the cases where the model stops being true. If the answer is wrong for your situation, the page should make it obvious <em>why</em>, rather than quietly producing a confident number.</p>
+
+    <h2 id="how">How the tools are built</h2>
+    <ul>
+      <li><strong>One page, plain JavaScript.</strong> There is no framework, no build step, and no external library. Every calculator is a few hundred lines of readable code that you can inspect with your browser's "view source".</li>
+      <li><strong>Nothing is uploaded.</strong> Calculations happen in your device's memory. The site has no backend that could receive your inputs, and no analytics product watching them. The only stored value is your light/dark choice, kept in <code>localStorage</code>.</li>
+      <li><strong>No CDN, no web fonts.</strong> Pages load one stylesheet and one small script from the same folder. Saved to disk, every tool keeps working with no network connection at all.</li>
+      <li><strong>Standards over shortcuts.</strong> Where a standard exists — IANA time zones via <code>Intl</code>, cryptographic randomness via <code>window.crypto</code>, YouTube's published encoding recommendations — the tool uses it rather than hard-coding a table that will drift.</li>
+    </ul>
+
+    <h2 id="numbers">How the numbers are checked</h2>
+    <p>Every formula is implemented once, then verified three ways: against the closed-form equation, against an independent calculation, and against published reference values where they exist. Two examples:</p>
+    <ul>
+      <li>The <a href="freelance-margin-tax-calculator.html">freelance margin tool</a> is checked against the fee, withholding and reserve arithmetic; every worked example on that page was recomputed independently in a second implementation, not typed in afterwards.</li>
+      <li>The <a href="timezone-planner.html">timezone planner</a> is checked against known offsets and daylight-saving transition dates for each city, in both winter and summer.</li>
+    </ul>
+    <p>Where a number cannot be verified exactly — creator RPM, sponsorship rates, effective tax rates — the page says so and gives a range instead of a false precision.</p>
+
+    <h2 id="editorial">Editorial rules</h2>
+    <ul>
+      <li>No sponsored tools, no paid placements, no affiliate links inside results.</li>
+      <li>Defaults are chosen to be typical, and the hint text under each field explains what "typical" means.</li>
+      <li>Corrections are made in place, and the "updated" date on a tool page changes when its logic does.</li>
+      <li>If a tool cannot answer your question honestly, it says what it cannot do rather than guessing.</li>
+    </ul>
+
+    <h2 id="funding">How the site is funded</h2>
+    <p>KitLedger is free and supported by advertising through Google AdSense. Ads are kept in clearly labelled slots away from the controls, they never appear inside a result, and they have no access to anything you type into a calculator. There is no paywall, no account, and no newsletter gate.</p>
+
+    <h2 id="contact">Reporting a problem</h2>
+    <p>If a calculation disagrees with your own, the most useful report includes the tool name, the exact inputs you used, the result you expected, and how you arrived at it. Send it to <a href="mailto:osckingka@gmail.com">osckingka@gmail.com</a> and it will be checked against the formula and the reference data. Confirmed errors are fixed and noted on the page.</p>
+    <p>For anything about data and advertising, see the <a href="privacy.html">privacy policy</a>; for the terms under which the tools are provided, see <a href="terms.html">terms of use</a>.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+      <p>Free, ad-supported calculators for creators, freelancers, and anyone who would rather check the math than trust a headline number.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="youtube-rpm-calculator.html">YouTube RPM calculator</a></li>
+        <li><a href="sponsor-rate-calculator.html">Sponsorship rate</a></li>
+        <li><a href="freelance-margin-tax-calculator.html">Freelance net margin</a></li>
+        <li><a href="timezone-planner.html">Timezone planner</a></li>
+        <li><a href="video-aspect-bitrate.html">Video file size</a></li>
+        <li><a href="password-entropy-tool.html">Password entropy</a></li>
+        <li><a href="kpop-goods-customs-calculator.html">K-pop goods customs</a></li>
+        <li><a href="kfood-menu-allergy-guide.html">K-food allergy card</a></li>
+        <li><a href="kbeauty-routine-ingredient-checker.html">K-beauty ingredient checker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> KitLedger. All calculations run on your device.</span>
+    <span>Not financial, tax, or legal advice.</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

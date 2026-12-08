@@ -1,0 +1,14 @@
+# KitLedger — robots.txt
+# All tools are public and indexable.
+
+User-agent: *
+Allow: /
+
+# Ad crawlers need access for ad serving and policy checks.
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+Sitemap: https://kitledger-app.github.io/sitemap.xml

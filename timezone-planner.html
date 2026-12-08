@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timezone Converter &amp; Stream Scheduler — EST, PST, KST, GMT, JST</title>
+<meta name="description" content="Convert one time across EST, PST, GMT, CET, KST, JST, AEST and more, see a 24-hour overlap grid for scheduling streams or meetings, and export the time as a calendar file.">
+<link rel="canonical" href="https://kitledger-app.github.io/timezone-planner.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KitLedger">
+<meta property="og:title" content="Timezone &amp; Stream/Upload Scheduler">
+<meta property="og:description" content="One moment, every zone: local times, day offsets, DST status, a business-hours overlap grid, and a .ics download.">
+<meta property="og:url" content="https://kitledger-app.github.io/timezone-planner.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080c16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 20.5 16 9l8 11.5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Timezone & Stream Scheduler","url":"https://kitledger-app.github.io/timezone-planner.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert a date and time across world time zones with DST handling, find the best overlap for a stream or meeting, and export the time as an .ics calendar file."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the difference between EST and EDT?","acceptedAnswer":{"@type":"Answer","text":"EST is Eastern Standard Time, UTC−5, used from the first Sunday in November to the second Sunday in March. EDT is Eastern Daylight Time, UTC−4, used for the rest of the year. The generic term is ET (Eastern Time). This tool applies the correct one automatically for the date you enter, which is why a 9pm New York stream lands on a different hour in Seoul in January than in July."}},
+{"@type":"Question","name":"Why does my scheduled time shift by an hour twice a year?","acceptedAnswer":{"@type":"Answer","text":"Because daylight saving time changes the offset between two zones by one hour. The United States switches on the second Sunday of March and the first Sunday of November; the European Union switches on the last Sunday of March and the last Sunday of October; Australia switches in October and April. Between those dates the gap between New York and London is four hours instead of five. Convert the exact date, not just the time."}},
+{"@type":"Question","name":"Is Korea Standard Time always UTC+9?","acceptedAnswer":{"@type":"Answer","text":"Yes. South Korea has not observed daylight saving time since 1988, so KST is UTC+9 all year, with no seasonal shift. Japan is the same at UTC+9. That makes Seoul and Tokyo convenient anchors for scheduling: their offset never changes, so any drift you see is coming from the other zone."}},
+{"@type":"Question","name":"How do I add the converted time to Google Calendar or Apple Calendar?","acceptedAnswer":{"@type":"Answer","text":"Press the Add to calendar button and open the downloaded .ics file. Google Calendar, Apple Calendar, and Outlook all import it as an event at the correct moment in your own time zone, because the file stores the start time in UTC rather than as a local wall-clock time."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="youtube-rpm-calculator.html">YouTube RPM</a>
+      <a href="sponsor-rate-calculator.html">Sponsor Rate</a>
+      <a href="freelance-margin-tax-calculator.html">Net Margin</a>
+      <a href="timezone-planner.html" aria-current="page">Timezone</a>
+      <a href="video-aspect-bitrate.html">Video Size</a>
+      <a href="password-entropy-tool.html">Password</a>
+      <a href="kpop-goods-customs-calculator.html">K-Pop Duty</a>
+      <a href="kfood-menu-allergy-guide.html">K-Food Guide</a>
+      <a href="kbeauty-routine-ingredient-checker.html">K-Beauty Checker</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span class="theme-icon-light" aria-hidden="true">☾</span><span class="theme-icon-dark" aria-hidden="true">☀</span>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span>Timezone &amp; Stream Scheduler</nav>
+    <h1>Timezone &amp; Stream/Upload Scheduler</h1>
+    <p class="lede">Pick one moment and one time zone. This page shows that same instant everywhere else — with daylight saving handled for the exact date — plus a 24-hour grid of which hours are civilised in each city, and a calendar file you can import.</p>
+    <div class="meta-row">
+      <span class="badge badge-accent">Scheduling</span>
+      <span class="badge">DST-aware</span>
+      <span class="badge badge-good">Works offline</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="card" aria-labelledby="inputs-heading">
+        <h2 class="panel-title" id="inputs-heading">The moment you want to schedule</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="in-date">Date</label>
+            <input id="in-date" type="date">
+          </div>
+          <div class="field">
+            <label for="in-time">Time</label>
+            <input id="in-time" type="time" value="21:00">
+          </div>
+        </div>
+        <div class="field">
+          <label for="in-zone">This time is in</label>
+          <select id="in-zone"></select>
+        </div>
+        <div class="field">
+          <label for="event-name">Event name (used in the calendar file)</label>
+          <input id="event-name" type="text" value="Stream" maxlength="80" autocomplete="off">
+        </div>
+        <div class="btn-row" style="margin-top:4px">
+          <button class="btn btn-sm" type="button" id="btn-now">Use current time</button>
+          <button class="btn btn-sm btn-primary" type="button" id="btn-ics">Add to calendar (.ics)</button>
+        </div>
+        <p class="note" id="base-summary">—</p>
+      </section>
+
+      <section class="card" aria-labelledby="zones-heading">
+        <h2 class="panel-title" id="zones-heading">Same moment, local time</h2>
+        <div id="zone-cards" style="display:grid;gap:10px"></div>
+      </section>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <h2 class="panel-title" style="margin:0">Choose the zones to compare</h2>
+        <div class="segmented" data-tabs role="tablist" aria-label="Clock format" style="margin:0">
+          <button type="button" role="tab" data-tab="12" aria-selected="true" tabindex="0">12-hour</button>
+          <button type="button" role="tab" data-tab="24" aria-selected="false" tabindex="-1">24-hour</button>
+        </div>
+      </div>
+      <div class="chips" id="zone-chips"></div>
+      <p class="hint" style="margin-top:12px">Highlighted cells are 9am–6pm. The shaded rows are the best overlap for the selected cities.</p>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h2 class="panel-title">24-hour overlap grid</h2>
+      <div class="table-wrap table-scroll" style="max-height:560px">
+        <table id="grid-table">
+          <caption id="grid-caption">Hours in the base zone, with the matching local hour in each selected city.</caption>
+          <thead id="grid-head"></thead>
+          <tbody id="grid-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+  </div>
+
+  <div class="wrap prose section">
+    <h2 id="what">What this tool does</h2>
+    <p>The page converts a single instant into local wall-clock times in up to fourteen cities at once, using the time zone database built into your browser rather than a fixed table of offsets. That distinction is the whole point: a fixed table is wrong for half the year, because daylight saving time moves most of Europe and North America by an hour on dates that differ by region.</p>
+    <p>Three things come out of one input:</p>
+    <ul>
+      <li><strong>The plain conversion.</strong> Each selected city shows its local time, its local date, whether that date is a day ahead or behind, and its UTC offset with the correct abbreviation (EST vs EDT, GMT vs BST, CET vs CEST, AEST vs AEDT).</li>
+      <li><strong>The overlap grid.</strong> A 24-row table of your base day against every selected city, with 9am–6pm shaded. If you are choosing when to go live for a US audience from Seoul, this is the part that answers "which hour is least bad for everyone".</li>
+      <li><strong>A calendar file.</strong> One click downloads an <code>.ics</code> event stored in UTC, so it lands at the right moment in whatever calendar app imports it — no manual offset arithmetic, no forgetting a DST change between now and the event.</li>
+    </ul>
+    <p>It is built for the recurring scheduling problems of online work: a YouTube Premiere or livestream aimed at US viewers, a weekly stand-up across three continents, a product launch that has to hit a specific hour in one market, or a call to family on the other side of the date line.</p>
+
+    <h2 id="formula">Formula, methodology and reference data</h2>
+    <p>Conversion is done in UTC, which is the only unambiguous intermediate:</p>
+    <div class="formula">Local time in zone Z = UTC instant + offset(Z, that exact date)
+Offset comes from the IANA time zone database, read through the
+browser's built-in Intl.DateTimeFormat API.</div>
+    <p>The browser's database is the same one used by operating systems, airlines, and calendar servers. It knows, for example, that New York is UTC−5 in January and UTC−4 in July, that London is UTC+0 and UTC+1 on the corresponding dates but switches three weeks earlier and later than the US, and that Seoul has stayed at UTC+9 since 1988. When a country changes its rules — Mexico abolished most DST in 2022, Egypt reinstated it in 2023 — the update arrives with a browser or OS update rather than a site deploy.</p>
+    <h3>Standard offsets used by this page</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Standard (winter) offsets. Add one hour where the region observes daylight saving time on your date.</caption>
+        <thead><tr><th scope="col">City / zone</th><th scope="col">Standard offset</th><th scope="col">DST?</th><th scope="col">Abbreviations</th></tr></thead>
+        <tbody>
+          <tr><td>UTC / GMT</td><td class="num">UTC+0</td><td>No</td><td>UTC, GMT</td></tr>
+          <tr><td>New York (Eastern)</td><td class="num">UTC−5</td><td>Yes</td><td>EST / EDT</td></tr>
+          <tr><td>Chicago (Central)</td><td class="num">UTC−6</td><td>Yes</td><td>CST / CDT</td></tr>
+          <tr><td>Los Angeles (Pacific)</td><td class="num">UTC−8</td><td>Yes</td><td>PST / PDT</td></tr>
+          <tr><td>London</td><td class="num">UTC+0</td><td>Yes</td><td>GMT / BST</td></tr>
+          <tr><td>Berlin, Paris, Rome</td><td class="num">UTC+1</td><td>Yes</td><td>CET / CEST</td></tr>
+          <tr><td>Dubai</td><td class="num">UTC+4</td><td>No</td><td>GST</td></tr>
+          <tr><td>Mumbai / Delhi</td><td class="num">UTC+5:30</td><td>No</td><td>IST</td></tr>
+          <tr><td>Singapore</td><td class="num">UTC+8</td><td>No</td><td>SGT</td></tr>
+          <tr><td>Seoul</td><td class="num">UTC+9</td><td>No</td><td>KST</td></tr>
+          <tr><td>Tokyo</td><td class="num">UTC+9</td><td>No</td><td>JST</td></tr>
+          <tr><td>Sydney</td><td class="num">UTC+10</td><td>Yes</td><td>AEST / AEDT</td></tr>
+          <tr><td>São Paulo</td><td class="num">UTC−3</td><td>No (since 2019)</td><td>BRT</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Why abbreviations are shown but not trusted</h3>
+    <p>"IST" means India Standard Time, Irish Standard Time, and Israel Standard Time depending on who wrote it. "CST" can be Central Standard Time in the US or China Standard Time. This page prints the abbreviation for familiarity and always pairs it with a numeric UTC offset, which is the only form that cannot be misread.</p>
+    <h3>DST transition dates to remember</h3>
+    <ul>
+      <li><strong>United States and Canada:</strong> second Sunday in March to first Sunday in November.</li>
+      <li><strong>European Union and UK:</strong> last Sunday in March to last Sunday in October.</li>
+      <li><strong>Australia:</strong> first Sunday in October to first Sunday in April (southern hemisphere summer).</li>
+      <li><strong>No DST:</strong> most of Asia, Africa, and South America, including Korea, Japan, China, India, Singapore, and (since 2019) Brazil.</li>
+    </ul>
+    <p>For the three weeks each spring when the US has switched and Europe has not, New York and London are four hours apart instead of the usual five. That gap is the single most common cause of a missed international meeting.</p>
+
+    <h2 id="examples">Examples and how to read the results</h2>
+    <div class="example">
+      <h3>Example 1 — A 10:30 pm Premiere in Seoul aimed at US viewers</h3>
+      <p>22:30 KST is <span class="num">13:30 UTC</span>. In winter that is <span class="num">8:30 am EST</span> (New York) and <span class="num">5:30 am PST</span> (Los Angeles); in summer, with US daylight time active, it is 9:30 am EDT and 6:30 am PDT.</p>
+      <p><strong>How to read it:</strong> the Seoul evening slot is good for Europe (2:30 pm CET) and tolerable for the US East Coast, but it lands before dawn on the West Coast either way. Moving the Premiere to 11:00 pm KST buys half an hour for Los Angeles at the cost of the European afternoon.</p>
+    </div>
+    <div class="example">
+      <h3>Example 2 — A 10:00 am New York meeting for a Seoul team</h3>
+      <p>10:00 EST is <span class="num">15:00 UTC</span>, which is <span class="num">midnight the next day</span> in Seoul (00:00 KST). In summer the same 10:00 am EDT becomes 23:00 KST.</p>
+      <p><strong>How to read it:</strong> the "next day" marker on the Seoul card matters more than the hour. A meeting booked for Tuesday morning in New York is Wednesday in Korea, and calendar invitations that ignore this are the usual source of "I thought it was tomorrow" confusion.</p>
+    </div>
+    <div class="example">
+      <h3>Example 3 — Finding a tolerable hour for Los Angeles, London, and Seoul</h3>
+      <p>No hour is inside 9am–6pm for all three, because the span from UTC−8 to UTC+9 is seventeen hours. The grid quantifies the compromise: Los Angeles at 9am puts London at 5pm and Seoul at 2am the next day. Moving to Los Angeles 6am pulls Seoul back to 11pm but drops London to 2pm and Los Angeles itself below working hours.</p>
+      <p><strong>How to read it:</strong> count shaded cells in a row rather than looking for a perfect one. For three regions that far apart, the realistic goal is that nobody is awake between 1am and 5am, and the grid makes that trade-off visible at a glance.</p>
+    </div>
+
+    <h2 id="limits">Limitations and edge cases</h2>
+    <ul>
+      <li><strong>The database is only as fresh as your browser.</strong> A country that changes its rules very recently may still be wrong until your browser or operating system updates its time zone data.</li>
+      <li><strong>"Your time" is your device's zone.</strong> If you are travelling or your laptop is set to a different zone than you expect, the local card will follow the device, not your body.</li>
+      <li><strong>Abbreviations are ambiguous.</strong> Always confirm with the numeric offset when the stakes are high.</li>
+      <li><strong>The grid is in whole hours.</strong> Zones with half-hour or 45-minute offsets (India, Nepal, parts of Australia) produce cells that look slightly out of step; the conversion cards show the exact minutes.</li>
+      <li><strong>Spring-forward gaps.</strong> On the day a clock jumps from 1:59 to 3:00, a local time inside the missing hour does not exist. Entering one resolves to the nearest valid instant, which may show an hour earlier than you typed. Check the conversion cards on transition days.</li>
+      <li><strong>Calendar files are single events.</strong> There is no recurrence rule, alarm, or attendee list — import the file, then add those in your calendar app.</li>
+      <li><strong>No scheduler.</strong> This tool tells you what a moment is; it does not know when your audience is actually awake, which is a separate question best answered by your platform's analytics.</li>
+    </ul>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What is the difference between EST and EDT?</summary>
+        <div>
+          <p>EST is Eastern Standard Time, UTC−5, used from the first Sunday in November to the second Sunday in March. EDT is Eastern Daylight Time, UTC−4, used for the rest of the year. The generic term is ET (Eastern Time).</p>
+          <p>This tool applies the correct one automatically for the date you enter, which is why a 9pm New York stream lands on a different hour in Seoul in January than in July.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Why does my scheduled time shift by an hour twice a year?</summary>
+        <div>
+          <p>Because daylight saving time changes the offset between two zones by one hour. The United States switches on the second Sunday of March and the first Sunday of November; the European Union switches on the last Sunday of March and the last Sunday of October; Australia switches in October and April.</p>
+          <p>Between those dates the gap between New York and London is four hours instead of five. Convert the exact date, not just the time.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Is Korea Standard Time always UTC+9?</summary>
+        <div>
+          <p>Yes. South Korea has not observed daylight saving time since 1988, so KST is UTC+9 all year, with no seasonal shift. Japan is the same at UTC+9.</p>
+          <p>That makes Seoul and Tokyo convenient anchors for scheduling: their offset never changes, so any drift you see is coming from the other zone.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How do I add the converted time to Google Calendar or Apple Calendar?</summary>
+        <div>
+          <p>Press the Add to calendar button and open the downloaded .ics file. Google Calendar, Apple Calendar, and Outlook all import it as an event at the correct moment in your own time zone, because the file stores the start time in UTC rather than as a local wall-clock time.</p>
+          <p>The event is one hour long by default; edit the duration after importing if you need something else.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="related">Related tools</h2>
+    <ul class="related">
+      <li><a href="video-aspect-bitrate.html"><strong>Video File Size Calculator</strong><span>Check the export size and upload time before a scheduled Premiere.</span></a></li>
+      <li><a href="youtube-rpm-calculator.html"><strong>YouTube RPM Calculator</strong><span>Estimate what those viewers are worth once the stream is live.</span></a></li>
+      <li><a href="password-entropy-tool.html"><strong>Password Strength Checker</strong><span>Secure the accounts behind the stream and the calendar.</span></a></li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+      <p>Free, ad-supported calculators for creators, freelancers, and anyone who would rather check the math than trust a headline number.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="youtube-rpm-calculator.html">YouTube RPM calculator</a></li>
+        <li><a href="sponsor-rate-calculator.html">Sponsorship rate</a></li>
+        <li><a href="freelance-margin-tax-calculator.html">Freelance net margin</a></li>
+        <li><a href="timezone-planner.html">Timezone planner</a></li>
+        <li><a href="video-aspect-bitrate.html">Video file size</a></li>
+        <li><a href="password-entropy-tool.html">Password entropy</a></li>
+        <li><a href="kpop-goods-customs-calculator.html">K-pop goods customs</a></li>
+        <li><a href="kfood-menu-allergy-guide.html">K-food allergy card</a></li>
+        <li><a href="kbeauty-routine-ingredient-checker.html">K-beauty ingredient checker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> KitLedger. All calculations run on your device.</span>
+    <span>Not financial, tax, or legal advice.</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var ZONES = [
+    { id: 'local', label: 'Your time', tz: null },
+    { id: 'utc', label: 'UTC', tz: 'UTC' },
+    { id: 'ny', label: 'New York', tz: 'America/New_York' },
+    { id: 'la', label: 'Los Angeles', tz: 'America/Los_Angeles' },
+    { id: 'chi', label: 'Chicago', tz: 'America/Chicago' },
+    { id: 'london', label: 'London', tz: 'Europe/London' },
+    { id: 'berlin', label: 'Berlin', tz: 'Europe/Berlin' },
+    { id: 'dubai', label: 'Dubai', tz: 'Asia/Dubai' },
+    { id: 'mumbai', label: 'Mumbai', tz: 'Asia/Kolkata' },
+    { id: 'singapore', label: 'Singapore', tz: 'Asia/Singapore' },
+    { id: 'seoul', label: 'Seoul', tz: 'Asia/Seoul' },
+    { id: 'tokyo', label: 'Tokyo', tz: 'Asia/Tokyo' },
+    { id: 'sydney', label: 'Sydney', tz: 'Australia/Sydney' },
+    { id: 'saopaulo', label: 'S\u00e3o Paulo', tz: 'America/Sao_Paulo' }
+  ];
+
+  var SELECTED = ['local', 'ny', 'la', 'london', 'seoul', 'tokyo'];
+  var hour12 = true;
+  var localTz = 'UTC';
+  try { localTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { localTz = 'UTC'; }
+
+  function tzOf(zone) { return zone.tz || localTz; }
+  function zoneById(id) {
+    for (var i = 0; i < ZONES.length; i++) if (ZONES[i].id === id) return ZONES[i];
+    return ZONES[0];
+  }
+
+  function partsIn(date, tz) {
+    var dtf = new Intl.DateTimeFormat('en-US', {
+      timeZone: tz, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', weekday: 'short'
+    });
+    var arr = dtf.formatToParts(date), o = {};
+    for (var i = 0; i < arr.length; i++) o[arr[i].type] = arr[i].value;
+    if (o.hour === '24') o.hour = '00';
+    return o;
+  }
+
+  function offsetMs(date, tz) {
+    var p = partsIn(date, tz);
+    var asUTC = Date.UTC(parseInt(p.year, 10), parseInt(p.month, 10) - 1, parseInt(p.day, 10),
+      parseInt(p.hour, 10), parseInt(p.minute, 10), parseInt(p.second, 10));
+    return asUTC - Math.round(date.getTime() / 1000) * 1000;
+  }
+
+  function zonedToUtc(y, mo, d, h, mi, tz) {
+    var guess = Date.UTC(y, mo - 1, d, h, mi, 0);
+    var off1 = offsetMs(new Date(guess), tz);
+    var ts = guess - off1;
+    var off2 = offsetMs(new Date(ts), tz);
+    if (off2 !== off1) ts = guess - off2;
+    return new Date(ts);
+  }
+
+  function fmtOffset(ms) {
+    var total = Math.round(ms / 60000);
+    var sign = total < 0 ? '\u2212' : '+';
+    var a = Math.abs(total);
+    var h = Math.floor(a / 60);
+    var m = a % 60;
+    return 'UTC' + sign + h + (m ? ':' + (m < 10 ? '0' + m : String(m)) : '');
+  }
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function fmtTime(date, tz) {
+    var opts = { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: hour12 };
+    return new Intl.DateTimeFormat('en-US', opts).format(date);
+  }
+
+  function fmtDate(date, tz) {
+    return new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', month: 'short', day: 'numeric' }).format(date);
+  }
+
+  function abbr(date, tz) {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'short' }).formatToParts(date);
+      for (var i = 0; i < parts.length; i++) if (parts[i].type === 'timeZoneName') return parts[i].value;
+    } catch (e) { /* older engines */ }
+    return '';
+  }
+
+  function stdOffsetMs(tz) {
+    var jan = offsetMs(new Date(Date.UTC(2026, 0, 15, 12)), tz);
+    var jul = offsetMs(new Date(Date.UTC(2026, 6, 15, 12)), tz);
+    return Math.min(jan, jul);
+  }
+
+  function dayDiff(a, b) {
+    var da = Date.UTC(a.y, a.m - 1, a.d);
+    var db = Date.UTC(b.y, b.m - 1, b.d);
+    return Math.round((da - db) / 86400000);
+  }
+
+  function baseValue() {
+    var dateEl = document.getElementById('in-date');
+    var timeEl = document.getElementById('in-time');
+    var dstr = dateEl.value;
+    var tstr = timeEl.value || '21:00';
+    var now = new Date();
+    var y, mo, d;
+    if (dstr) {
+      var dp = dstr.split('-');
+      y = parseInt(dp[0], 10); mo = parseInt(dp[1], 10); d = parseInt(dp[2], 10);
+    } else {
+      y = now.getFullYear(); mo = now.getMonth() + 1; d = now.getDate();
+    }
+    var tp = tstr.split(':');
+    var h = parseInt(tp[0], 10) || 0;
+    var mi = parseInt(tp[1], 10) || 0;
+    var zone = zoneById(document.getElementById('in-zone').value || 'local');
+    var tz = tzOf(zone);
+    return { y: y, mo: mo, d: d, h: h, mi: mi, zone: zone, tz: tz, instant: zonedToUtc(y, mo, d, h, mi, tz) };
+  }
+
+  function renderZoneSelect() {
+    var sel = document.getElementById('in-zone');
+    var html = '';
+    for (var i = 0; i < ZONES.length; i++) {
+      var z = ZONES[i];
+      var label = z.id === 'local' ? 'Your time (' + localTz + ')' : z.label + ' (' + tzOf(z) + ')';
+      html += '<option value="' + z.id + '"' + (z.id === 'seoul' ? ' selected' : '') + '>' + label + '</option>';
+    }
+    sel.innerHTML = html;
+  }
+
+  function renderChips() {
+    var wrap = document.getElementById('zone-chips');
+    var html = '';
+    for (var i = 0; i < ZONES.length; i++) {
+      var z = ZONES[i];
+      var on = SELECTED.indexOf(z.id) !== -1;
+      html += '<button type="button" class="chip" data-zone="' + z.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + z.label + '</button>';
+    }
+    wrap.innerHTML = html;
+    var chips = wrap.querySelectorAll('button[data-zone]');
+    for (var c = 0; c < chips.length; c++) {
+      chips[c].addEventListener('click', function () {
+        var id = this.getAttribute('data-zone');
+        var idx = SELECTED.indexOf(id);
+        if (idx === -1) { SELECTED.push(id); } else if (SELECTED.length > 1) { SELECTED.splice(idx, 1); }
+        renderChips();
+        render();
+      });
+    }
+  }
+
+  function renderCards(base) {
+    var wrap = document.getElementById('zone-cards');
+    var html = '';
+    var baseParts = partsIn(base.instant, base.tz);
+    var baseDay = { y: parseInt(baseParts.year, 10), m: parseInt(baseParts.month, 10), d: parseInt(baseParts.day, 10) };
+
+    for (var i = 0; i < SELECTED.length; i++) {
+      var z = zoneById(SELECTED[i]);
+      var tz = tzOf(z);
+      var p = partsIn(base.instant, tz);
+      var day = { y: parseInt(p.year, 10), m: parseInt(p.month, 10), d: parseInt(p.day, 10) };
+      var diff = dayDiff(day, baseDay);
+      var off = offsetMs(base.instant, tz);
+      var isDst = off > stdOffsetMs(tz);
+      var tag = diff === 1 ? '<span class="badge" style="background:var(--warn-soft);color:var(--warn)">next day</span>'
+        : diff === -1 ? '<span class="badge" style="background:var(--info-soft);color:var(--info)">previous day</span>' : '';
+      html += '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)">' +
+        '<div style="min-width:0"><div style="font-size:.78rem;color:var(--text-muted);font-weight:650;text-transform:uppercase;letter-spacing:.05em">' + z.label + '</div>' +
+        '<div style="font-size:.8rem;color:var(--text-soft)">' + fmtDate(base.instant, tz) + ' · ' + fmtOffset(off) + (isDst ? ' (DST)' : '') + (abbr(base.instant, tz) ? ' · ' + abbr(base.instant, tz) : '') + '</div></div>' +
+        '<div style="text-align:right;white-space:nowrap"><div style="font-size:1.22rem;font-weight:750;font-variant-numeric:tabular-nums">' + fmtTime(base.instant, tz) + '</div>' +
+        (tag ? '<div style="margin-top:2px">' + tag + '</div>' : '') + '</div></div>';
+    }
+    wrap.innerHTML = html;
+  }
+
+  function renderGrid(base) {
+    var head = document.getElementById('grid-head');
+    var body = document.getElementById('grid-body');
+    var cols = [];
+    for (var i = 0; i < SELECTED.length; i++) cols.push(zoneById(SELECTED[i]));
+
+    var hh = '<tr><th scope="col">' + base.zone.label + '</th>';
+    for (var c = 0; c < cols.length; c++) hh += '<th scope="col">' + cols[c].label + '</th>';
+    hh += '<th scope="col">Overlap</th></tr>';
+    head.innerHTML = hh;
+
+    var rows = [];
+    var startDay = Date.UTC(base.y, base.mo - 1, base.d);
+    for (var h = 0; h < 24; h++) {
+      var localDate = new Date(startDay + h * 3600000);
+      var y = localDate.getUTCFullYear(), mo = localDate.getUTCMonth() + 1, d = localDate.getUTCDate();
+      var inst = zonedToUtc(y, mo, d, h, 0, base.tz);
+      var cells = [];
+      var score = 0;
+      for (var k = 0; k < cols.length; k++) {
+        var p = partsIn(inst, tzOf(cols[k]));
+        var hh24 = parseInt(p.hour, 10);
+        var inBiz = hh24 >= 9 && hh24 < 18;
+        if (inBiz) score++;
+        cells.push({ hour: hh24, min: parseInt(p.minute, 10), biz: inBiz });
+      }
+      rows.push({ hour: h, cells: cells, score: score });
+    }
+
+    var maxScore = 0;
+    for (var r = 0; r < rows.length; r++) if (rows[r].score > maxScore) maxScore = rows[r].score;
+
+    var html = '';
+    for (var ri = 0; ri < rows.length; ri++) {
+      var row = rows[ri];
+      var best = row.score === maxScore && maxScore > 0;
+      var baseHour = row.hour;
+      var baseLabel = hour12 ? ((baseHour % 12) || 12) + (baseHour < 12 ? ' am' : ' pm') : pad(baseHour) + ':00';
+      html += '<tr' + (best ? ' style="background:var(--accent-soft)"' : '') + '><td><strong>' + baseLabel + '</strong></td>';
+      for (var ci = 0; ci < row.cells.length; ci++) {
+        var cell = row.cells[ci];
+        var label = hour12 ? ((cell.hour % 12) || 12) + (cell.hour < 12 ? 'am' : 'pm') : pad(cell.hour) + ':00';
+        html += '<td class="num"' + (cell.biz ? ' style="background:var(--good-soft);color:var(--good);font-weight:650"' : '') + '>' + label + '</td>';
+      }
+      html += '<td class="num">' + row.score + '/' + cols.length + '</td></tr>';
+    }
+    body.innerHTML = html;
+
+    document.getElementById('grid-caption').textContent =
+      'Hours in ' + base.zone.label + ' (' + fmtOffset(offsetMs(base.instant, base.tz)) + ') with the local hour in each selected city. Shaded cells are 9am–6pm; the highlighted row is the best overlap.';
+  }
+
+  function renderSummary(base) {
+    var p = partsIn(base.instant, base.tz);
+    var label = new Intl.DateTimeFormat('en-US', { timeZone: base.tz, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(base.instant);
+    var off = offsetMs(base.instant, base.tz);
+    document.getElementById('base-summary').textContent =
+      label + ' at ' + fmtTime(base.instant, base.tz) + ' in ' + base.zone.label + ' (' + fmtOffset(off) + ') = ' +
+      base.instant.toISOString().replace('.000Z', 'Z') + ' (UTC).';
+  }
+
+  function render() {
+    var base = baseValue();
+    renderCards(base);
+    renderGrid(base);
+    renderSummary(base);
+    return base;
+  }
+
+  function setNow() {
+    var now = new Date();
+    var p = partsIn(now, localTz);
+    document.getElementById('in-date').value = p.year + '-' + p.month + '-' + p.day;
+    document.getElementById('in-time').value = p.hour + ':' + p.minute;
+    document.getElementById('in-zone').value = 'local';
+    render();
+  }
+
+  function downloadIcs() {
+    var base = baseValue();
+    var title = (document.getElementById('event-name').value || 'Stream').replace(/[\r\n]/g, ' ');
+    function utc(d) {
+      return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' +
+        pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + 'Z';
+    }
+    var start = base.instant;
+    var end = new Date(start.getTime() + 3600000);
+    var stamp = new Date();
+    var uid = 'kl-' + start.getTime() + '@kitledger';
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//KitLedger//Timezone Planner//EN',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      'UID:' + uid,
+      'DTSTAMP:' + utc(stamp),
+      'DTSTART:' + utc(start),
+      'DTEND:' + utc(end),
+      'SUMMARY:' + title,
+      'DESCRIPTION:Scheduled from KitLedger timezone planner. Local time: ' + fmtTime(start, base.tz) + ' ' + base.zone.label + ' (' + fmtOffset(offsetMs(start, base.tz)) + ').',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+    var blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'kitledger-event.ics';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+  }
+
+  // initialise
+  renderZoneSelect();
+  document.getElementById('in-zone').value = 'seoul';
+  setNow();
+
+  var ids = ['in-date', 'in-time', 'in-zone', 'event-name'];
+  TB.on(ids, render);
+
+  var btnNow = document.getElementById('btn-now');
+  if (btnNow) btnNow.addEventListener('click', setNow);
+  var btnIcs = document.getElementById('btn-ics');
+  if (btnIcs) btnIcs.addEventListener('click', downloadIcs);
+
+  var fmtGroup = document.querySelector('[data-tabs]');
+  if (fmtGroup) {
+    fmtGroup.addEventListener('tabchange', function (ev) {
+      hour12 = !(ev.detail && ev.detail.name === '24');
+      render();
+    });
+  }
+
+  renderChips();
+  render();
+})();
+</script>
+</body>
+</html>

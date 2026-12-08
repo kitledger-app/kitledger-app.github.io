@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Sponsorship Rate Calculator — What to Charge in 2026 | KitLedger</title>
+<meta name="description" content="Free YouTube and creator sponsorship rate calculator. Estimate a fair sponsored video price from views, engagement, niche, audience country and format, add usage rights and exclusivity, and see the implied sponsor CPM.">
+<link rel="canonical" href="https://kitledger-app.github.io/sponsor-rate-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KitLedger">
+<meta property="og:title" content="YouTube Sponsorship Rate &amp; CPM Calculator">
+<meta property="og:description" content="Turn average views, engagement and niche into a sponsorship quote — dedicated video, integration, shout-out or Short — with usage, exclusivity and management fees included.">
+<meta property="og:url" content="https://kitledger-app.github.io/sponsor-rate-calculator.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080c16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 20.5 16 9l8 11.5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"YouTube Sponsorship Rate & CPM Calculator","url":"https://kitledger-app.github.io/sponsor-rate-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate a sponsored video price from average views, engagement, niche, audience country and sponsorship format, then add usage rights, exclusivity and management fees."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much should I charge for a YouTube sponsorship?","acceptedAnswer":{"@type":"Answer","text":"Most deals are quoted as a flat fee per video, not as a CPM. A practical starting point is average views per video divided by 1,000, multiplied by a format rate: roughly $40 for a 60–90 second integration, $70 for a dedicated video, $18 for a 15–30 second shout-out and $8 for a Short, then adjusted for niche, audience country and engagement. At 60,000 views that puts an integration near $2,400 before adjustments."}},
+{"@type":"Question","name":"Should I quote a flat fee or a CPM?","acceptedAnswer":{"@type":"Answer","text":"Quote a flat fee, but calculate it from a per-1,000-views number so it scales with your actual reach. Sponsors budget in flat fees because they need a fixed number for approval, and flat fees protect you when a video underperforms. Use the implied CPM (fee divided by total views) only as a sanity check against market ranges, and re-quote when your average views change by more than about 25%."}},
+{"@type":"Question","name":"What are usage rights and what should they cost?","acceptedAnswer":{"@type":"Answer","text":"Usage rights let the brand run your video, or the sponsored segment, as a paid ad on other platforms. They are a separate licence from the sponsorship fee and typically add 20–50% for a 30 to 90 day run, more for TV, out-of-home or unlimited perpetual use. Never grant perpetual worldwide rights for a few extra percent: a licence that runs forever has no ceiling, so price it as a new deal or remove it."}},
+{"@type":"Question","name":"Does a sponsorship pay more than YouTube ad revenue?","acceptedAnswer":{"@type":"Answer","text":"Almost always, per view. A long-form video earning a $3 RPM produces $180 of ad revenue at 60,000 views, while an integration at a $40 CPM on the same video is about $2,400. That is roughly 13 times the ad money for a segment of the video, which is why sponsorship pricing is discussed per view. Shorts are the exception in degree only: their ad RPM is tiny, so the gap is even wider."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="youtube-rpm-calculator.html">YouTube RPM</a>
+      <a href="sponsor-rate-calculator.html" aria-current="page">Sponsor Rate</a>
+      <a href="freelance-margin-tax-calculator.html">Net Margin</a>
+      <a href="timezone-planner.html">Timezone</a>
+      <a href="video-aspect-bitrate.html">Video Size</a>
+      <a href="password-entropy-tool.html">Password</a>
+      <a href="kpop-goods-customs-calculator.html">K-Pop Duty</a>
+      <a href="kfood-menu-allergy-guide.html">K-Food Guide</a>
+      <a href="kbeauty-routine-ingredient-checker.html">K-Beauty Checker</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span class="theme-icon-light" aria-hidden="true">☾</span><span class="theme-icon-dark" aria-hidden="true">☀</span>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span>Sponsorship Rate Calculator</nav>
+    <h1>YouTube &amp; Creator Sponsorship Rate Calculator</h1>
+    <p class="lede">Work out what a sponsored video, integration, shout-out or Short should cost. Enter your average views and engagement, pick the niche and audience country, and the page turns them into a quote — plus the implied sponsor CPM a brand will compare against its other channels.</p>
+    <div class="meta-row">
+      <span class="badge badge-accent">Creator deals</span>
+      <span class="badge">Updated December 2026</span>
+      <span class="badge badge-good">No sign-up · runs offline</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="card" aria-labelledby="inputs-heading">
+        <h2 class="panel-title" id="inputs-heading">Your channel and the deal</h2>
+
+        <div class="field">
+          <label for="fmt">What the sponsor is buying</label>
+          <select id="fmt">
+            <option value="70">Dedicated video — the whole video is about the brand</option>
+            <option value="40" selected>Integration — a 60–90 second segment</option>
+            <option value="18">Shout-out — a 15–30 second mention</option>
+            <option value="8">YouTube Short — a sponsored Short</option>
+          </select>
+          <p class="hint">Format rates are per 1,000 average views. A dedicated video prices roughly 1.8–2× the same channel's integration.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="views">Average views per video</label>
+            <div class="input-wrap"><input id="views" type="number" min="0" step="1000" value="60000" inputmode="numeric"><span class="unit">views</span></div>
+            <p class="hint">Median of your last 8–10 videos, not the best one and not lifetime views.</p>
+          </div>
+          <div class="field">
+            <label for="eng">Engagement rate</label>
+            <div class="input-wrap"><input id="eng" type="number" min="0" max="50" step="0.1" value="4.5" inputmode="decimal"><span class="unit">%</span></div>
+            <p class="hint">(Likes + comments) ÷ views. The model assumes 3.0% is neutral.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="niche">Niche</label>
+            <select id="niche">
+              <option value="1.5">Personal finance / business</option>
+              <option value="1.3" selected>AI, software / tech</option>
+              <option value="1.1">Education / how-to</option>
+              <option value="1.0">Health / fitness</option>
+              <option value="1.0">Beauty / lifestyle</option>
+              <option value="0.95">Home / DIY</option>
+              <option value="0.85">Gaming</option>
+              <option value="0.8">Entertainment / vlog</option>
+              <option value="0.7">Kids / family</option>
+            </select>
+            <p class="hint">Reflects what advertisers pay to reach the audience, not how hard you work.</p>
+          </div>
+          <div class="field">
+            <label for="geo">Where the audience is</label>
+            <select id="geo">
+              <option value="1" selected>Mostly US / UK / CA / AU / DE</option>
+              <option value="0.8">Mixed — roughly half tier-1</option>
+              <option value="0.6">Mostly other markets</option>
+            </select>
+            <p class="hint">Advertiser budgets follow the audience country more than the topic.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="count">Deliverables in the package</label>
+            <div class="input-wrap"><input id="count" type="number" min="1" max="24" step="1" value="1" inputmode="numeric"><span class="unit">videos</span></div>
+            <p class="hint">3–5 videos price at −10%, 6 or more at −15% (bundle factor below).</p>
+          </div>
+          <div class="field">
+            <label for="rpm">Your ad RPM, for comparison</label>
+            <div class="input-wrap"><span class="unit unit-left">$</span><input id="rpm" type="number" min="0" step="0.05" value="3.00" inputmode="decimal"><span class="unit">per 1k</span></div>
+            <p class="hint">From YouTube Analytics. Use your Shorts RPM when pricing Shorts.</p>
+          </div>
+        </div>
+
+        <h3 style="font-size:.95rem;margin-top:22px">Deal extras</h3>
+        <div class="grid-3">
+          <div class="field">
+            <label for="usage">Usage rights</label>
+            <div class="input-wrap"><input id="usage" type="number" min="0" max="200" step="5" value="0" inputmode="numeric"><span class="unit">%</span></div>
+          </div>
+          <div class="field">
+            <label for="exclus">Category exclusivity</label>
+            <div class="input-wrap"><input id="exclus" type="number" min="0" max="200" step="5" value="0" inputmode="numeric"><span class="unit">%</span></div>
+          </div>
+          <div class="field">
+            <label for="mgmt">Manager / agency fee</label>
+            <div class="input-wrap"><input id="mgmt" type="number" min="0" max="50" step="1" value="0" inputmode="numeric"><span class="unit">%</span></div>
+          </div>
+        </div>
+        <p class="hint">Usage rights for a 30–90 day paid-media run usually add 20–50%. Exclusivity for 30–90 days in your category adds 15–30%. Management takes its cut of the quote, not of your net.</p>
+      </section>
+
+      <section class="card" aria-labelledby="results-heading">
+        <h2 class="panel-title" id="results-heading">Suggested quote</h2>
+        <div class="result-hero">
+          <span class="result-label">Package price to send the brand</span>
+          <strong class="result-value" id="out-quote">$0</strong>
+          <span class="result-sub" id="out-quote-sub">— per video · — per 1,000 views</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><span>Base rate / video</span><strong id="out-rate">$0</strong></div>
+          <div class="stat"><span>Package subtotal</span><strong id="out-subtotal">$0</strong></div>
+          <div class="stat"><span>Usage + exclusivity</span><strong id="out-uplift">$0</strong></div>
+          <div class="stat"><span>Yours after manager</span><strong id="out-net">$0</strong></div>
+        </div>
+
+        <div class="stat-list" style="margin-top:18px">
+          <div class="row"><span>Total views in the package</span><strong id="out-views">0</strong></div>
+          <div class="row"><span>Implied sponsor CPM</span><strong id="out-cpm">$0</strong></div>
+          <div class="row"><span>Same views as ad revenue</span><strong id="out-adsense">$0</strong></div>
+          <div class="row total"><span>Sponsorship ÷ ad revenue</span><strong id="out-multiple">0×</strong></div>
+        </div>
+        <p class="note" id="rate-note">Quote is per package, in USD, before any sales tax or VAT. Adjust your average views and the note below changes.</p>
+      </section>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h2 class="panel-title">Rate card at these settings</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Same channel, same niche and audience — only the format changes. Package column applies your bundle factor and uplifts.</caption>
+          <thead>
+            <tr><th scope="col">Format</th><th scope="col">Base / video</th><th scope="col">Package total</th><th scope="col">Per 1,000 views</th></tr>
+          </thead>
+          <tbody id="rate-body"></tbody>
+        </table>
+      </div>
+      <p class="hint">Most creators publish one price per format and negotiate from there. A quote that mixes formats should list each line separately so the brand can compare like with like.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+  </div>
+
+  <div class="wrap prose section">
+    <h2 id="what">What this tool does</h2>
+    <p>It answers the question every creator gets in their inbox and almost nobody can answer on the spot: <em>what should I charge this brand?</em> The answer has a shape — a base rate driven by views, adjusted by the format being bought, the niche's advertiser demand, where the audience lives, and how engaged it is — and this page makes that shape visible instead of leaving you to guess against someone else's rate card.</p>
+    <p>The tool covers the four things brands actually buy from a YouTube channel, and it treats them as different products rather than one product at different lengths:</p>
+    <ul>
+      <li><strong>Dedicated video.</strong> The whole upload is about the brand, which means you lose the ad revenue and the audience's patience for that slot. Priced highest, and roughly 1.8–2× the same channel's integration.</li>
+      <li><strong>Integration.</strong> A 60–90 second segment inside a video you were making anyway. The volume market: most deals are this.</li>
+      <li><strong>Shout-out.</strong> A 15–30 second mention. Cheap to produce, cheap to buy, and the format most often underpriced because it feels like a favour.</li>
+      <li><strong>Sponsored Short.</strong> Priced per Short, at a much lower rate per view than long-form because the reach is cheaper and the ad is skipped faster.</li>
+    </ul>
+    <p>On top of the base rate it prices the two clauses that quietly change a deal's value: <strong>usage rights</strong> (the brand running your footage as an ad elsewhere) and <strong>category exclusivity</strong> (you promising not to work with a competitor for a period). A $2,000 integration with perpetual worldwide usage and 12 months of exclusivity is a very different deal from the same $2,000 integration with neither, and the calculator shows the difference in dollars before you sign.</p>
+    <p>Finally, it converts the quote into an <strong>implied CPM</strong> and compares it with what the same views would earn from ads. That comparison is the single most useful number in a negotiation: it tells you how much of the brand's budget is going to reach rather than production, and it tells the brand why the number is what it is.</p>
+
+    <h2 id="formula">Formula and methodology</h2>
+    <p>The model is a flat-fee quote derived from a per-1,000-views base, so it scales with reach but stays quotable as one number:</p>
+    <div class="formula">Base rate / video = (avg views ÷ 1,000) × format rate × niche × geography × engagement
+Engagement factor  = 1 + 0.3 × (your engagement − 3.0) ÷ 3.0   → clamped to 0.70–1.60
+Package subtotal   = base rate × deliverables × bundle factor
+Bundle factor      = 1.00 (1–2 videos) · 0.90 (3–5) · 0.85 (6+)
+Uplifts            = subtotal × (usage rights % + exclusivity %)
+Quote              = subtotal + uplifts
+Yours after manager= quote × (1 − management fee %)
+Implied sponsor CPM= quote ÷ (total views ÷ 1,000)</div>
+
+    <h3>Why a per-view base, when deals are flat fees</h3>
+    <p>Brands approve flat fees, but they compare channels by cost per 1,000 views, because that is how they buy every other medium. A quote built from a per-view base does two things at once: it produces the flat number the brand needs, and it moves in the right direction when your channel grows. It also stops the common failure where a creator's rate is still set at the level of their audience two years ago.</p>
+    <p>Average views should be your <strong>median over the last 8–10 videos</strong>. Using your best video inflates the quote and invites a renegotiation after delivery; using lifetime views understates it badly. If the median and the mean differ by more than a third, your channel is volatile and it is fair to quote against the mean while saying so.</p>
+
+    <h3>Format rates used here</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Base rates per 1,000 average views, before niche, geography and engagement adjustments.</caption>
+        <thead><tr><th scope="col">Format</th><th scope="col">Rate / 1,000 views</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td>Dedicated video</td><td class="num">$70</td><td>The slot replaces your own content and its ad revenue; the audience's attention belongs entirely to the brand.</td></tr>
+          <tr><td>Integration, 60–90 s</td><td class="num">$40</td><td>Standard unit of the market; the video still earns its own ad revenue and serves your audience.</td></tr>
+          <tr><td>Shout-out, 15–30 s</td><td class="num">$18</td><td>A mention, not a segment; low production cost and lower recall, and it should not be priced like an integration.</td></tr>
+          <tr><td>YouTube Short</td><td class="num">$8</td><td>Views are far cheaper and faster-skipped; per-view value sits well below long-form.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>These rates are calibrated against published 2026 rate cards, not invented. Two independent collections of creator prices published in late 2026 bracket the market: a study of 317 quotes from 312 YouTube creators put the median integration quote at <strong>$2,200</strong> and the median dedicated video at <strong>$3,000</strong>, while a scan of 208 published prices found median asking prices of <strong>$950</strong> for channels in the 50,000–200,000 subscriber band and <strong>$3,500</strong> for 200,000–1,000,000. Dividing prices by each channel's typical views gave medians from about <strong>$30 to $145 per 1,000 views</strong> for integrations, with a middle half stretching from roughly $39 to $393. The spread inside a single subscriber band is larger than the difference between bands, which is the honest headline: there is no single correct rate, only a defensible range and a rationale.</p>
+
+    <h3>Niche multipliers</h3>
+    <p>Advertiser demand differs by an order of magnitude between topics, and sponsorship pricing follows it because a finance channel's audience is worth more per thousand views than a general entertainment audience. The multipliers here run from 1.5 (personal finance and business) down to 0.7 (kids and family, where advertising restrictions limit what can be sold). They are deliberately compressed: applying a 3× finance premium on top of an already-high base is how creators price themselves out of deals. Where a niche is uncertain — a channel that is half tech, half lifestyle — pick the lower multiplier and let engagement and audience country carry the argument.</p>
+
+    <h3>Audience geography</h3>
+    <p>A view from the US, UK, Canada, Australia or Germany is worth several times a view from a market with thinner advertiser budgets, and brands know it because their own conversion data says so. The model applies 1.0 for a tier-1-heavy audience, 0.8 for a roughly even mix, and 0.6 for audiences mostly elsewhere. YouTube Analytics → Audience → Top geographies gives the split; if more than 55–60% of watch time comes from tier-1 countries, use the top row.</p>
+
+    <h3>The engagement factor</h3>
+    <p>Engagement is the weakest of the adjustments and it is capped because of it. The factor adds 30% of the relative deviation from a 3.0% benchmark, clamped between 0.70 and 1.60. At 4.5% engagement the factor is 1.15; at 6.0% it is 1.30; a channel at 1.0% drops to 0.80. Some sponsors weight engagement heavily and others ignore it; the cap keeps a single strong month from producing a quote you cannot repeat.</p>
+
+    <h3>Bundles, uplifts and the management fee</h3>
+    <p>A bundle discount exists because a brand buying six videos saves on negotiation, briefing and measurement, and because committing inventory is worth something to them. Ten percent for three to five videos and fifteen percent for six or more is a common shape; going deeper than that usually means you have priced the first video too high. Usage rights and exclusivity are priced as percentages of the package because they scale with what you are licensing. The management fee is subtracted from the quote, which is how most talent managers and agencies charge — they take a cut of the deal, so the number you send is the gross quote and the number you keep is the net.</p>
+
+    <h3>The ad-revenue comparison</h3>
+    <div class="formula">Ad revenue for the same views = (total views ÷ 1,000) × RPM
+Multiple of ad revenue          = quote ÷ ad revenue</div>
+    <p>This is not a pricing formula; it is a sense check. Sponsorship money is paid for the audience's attention and the brand's ability to buy reach it cannot get from an auction, so the multiple is normally large — often 10× to 40× for long-form. If your calculated quote is only 2× the ad revenue, either the RPM is high (finance, software) or the quote is low for the format. If it is 100×, check that the view count is not a best-video number.</p>
+
+    <h2 id="examples">Examples and how to read the results</h2>
+    <div class="example">
+      <h3>Example 1 — Mid-size tech channel, one integration</h3>
+      <p>60,000 average views, a 60–90 second integration at the $40 base, tech niche (1.3×), tier-1 audience (1.0×), 4.5% engagement (1.15×). Base rate: <span class="num">$3,588</span> per video. One deliverable, no uplifts, no manager, so the quote is <span class="num">$3,588</span> — an implied sponsor CPM of <span class="num">$59.80</span>.</p>
+      <p><strong>How to read it:</strong> the same 60,000 views at a $3.00 RPM earn <span class="num">$180</span> from ads, so the integration is worth about <span class="num">20×</span> the ad revenue of that upload. That ratio is the argument to make when a brand says the fee is high: they are buying 60,000 targeted views for $59.80 per thousand, which is a normal sponsored-video CPM and cheaper than most paid social.</p>
+    </div>
+    <div class="example">
+      <h3>Example 2 — Small finance channel, dedicated video</h3>
+      <p>12,000 average views, dedicated video at the $70 base, personal finance (1.5×), tier-1 audience (1.0×), 6.0% engagement (1.30×). Base rate: <span class="num">$1,638</span>; with one deliverable and no extras the quote is <span class="num">$1,638</span>, an implied CPM of <span class="num">$136.50</span>.</p>
+      <p><strong>How to read it:</strong> a high implied CPM is normal and defensible for a small, valuable audience. The brand is not buying volume; it is buying 12,000 finance-interested viewers at a cost per thousand that is still below the $300-plus that the smallest channels in one published sample ask. The same views earn <span class="num">$36</span> at a $3.00 RPM, so the multiple is about <span class="num">45.5×</span> — the reason small finance channels can be viable businesses.</p>
+    </div>
+    <div class="example">
+      <h3>Example 3 — Six-Short package with usage rights</h3>
+      <p>400,000 views per Short, Short format at $8, gaming (0.85×), mixed audience (0.8×), 8.0% engagement (1.50×). Base rate: <span class="num">$3,264</span> per Short. Six deliverables get the 0.85 bundle factor: <span class="num">$16,646.40</span> subtotal. Usage rights at 25% add <span class="num">$4,161.60</span>, for a quote of <span class="num">$20,808.00</span>; a 15% manager fee leaves <span class="num">$17,686.80</span>. Across 2.4 million views the implied CPM is <span class="num">$8.67</span>.</p>
+      <p><strong>How to read it:</strong> $8.67 per thousand looks tiny next to long-form CPMs and it is still enormous next to Shorts ad revenue — at a $0.08 Shorts RPM those 2.4 million views earn <span class="num">$192</span>, so the package is worth about <span class="num">108×</span> the ads. Shorts sponsorships are cheap per view and expensive per dollar of ad revenue; they work because the production cost per view is also low.</p>
+    </div>
+
+    <h2 id="limits">Limitations and edge cases</h2>
+    <ul>
+      <li><strong>Asking prices are not paid prices.</strong> The published rate cards these multipliers are calibrated against are what creators list. Creators who disclosed actual payments reported lower figures, and matched-deal data suggests a dedicated video sells at about 1.33× the same channel's integration rather than the 2× list price. Treat the output as a well-argued opening, not a market clearing price.</li>
+      <li><strong>YouTube changed what a view means.</strong> Since 24 August 2026 YouTube counts a view as soon as playback starts, so view counts after that date are not comparable with earlier ones, and view counts from the same video are inflated relative to 2025. Per-view rates calculated across the change are not apples to apples; re-measure your median views on recent uploads.</li>
+      <li><strong>A CPM cannot see conversion.</strong> Brands increasingly pay for trials, sign-ups and sales. A channel with modest views and a high conversion rate can justify a rate this model calls expensive, and a large channel with poor downstream performance can justify less. If a brand offers a flat fee plus performance, value the flat part here and the upside separately.</li>
+      <li><strong>Deliverables are not equal.</strong> Revisions, raw footage, a script approval round, filming on location, and a 90-second slot instead of 60 all cost something. The model prices the format, not the scope; add 10–25% for a heavy brief rather than pretending the base rate covers it.</li>
+      <li><strong>Exclusivity is priced per period, not per forever.</strong> The percentage field assumes 30–90 days. Twelve months of category exclusivity can remove most of a channel's addressable sponsor market and should be priced as a multiple of the base, not a 20% uplift.</li>
+      <li><strong>No VAT, sales tax or currency handling.</strong> Quotes are in USD and exclusive of taxes. Where VAT or GST applies, state whether the quote includes it before the brand's finance team assumes it does.</li>
+      <li><strong>Disclosure rules are outside the model.</strong> Paid-promotion disclosure (FTC in the US, ASA in the UK, and platform-paid-promotion labels) is required regardless of the fee and regardless of whether the brand asks for it.</li>
+      <li><strong>Platform concentration.</strong> The multipliers come from YouTube rate data. Instagram, TikTok and podcast rates differ in level, and podcast host-read ads in particular are sold per thousand downloads on a different scale.</li>
+    </ul>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How much should I charge for a YouTube sponsorship?</summary>
+        <div>
+          <p>Most deals are quoted as a flat fee per video, not as a CPM. A practical starting point is average views per video divided by 1,000, multiplied by a format rate — roughly $40 for a 60–90 second integration, $70 for a dedicated video, $18 for a 15–30 second shout-out and $8 for a Short — then adjusted for niche, audience country and engagement.</p>
+          <p>At 60,000 views that puts an integration near $2,400 before adjustments and around $3,600 for a tech channel with a tier-1 audience and above-average engagement. The number is a starting position with a rationale behind it, which is what makes it negotiable rather than arbitrary.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Should I quote a flat fee or a CPM?</summary>
+        <div>
+          <p>Quote a flat fee, but calculate it from a per-1,000-views number so it scales with your actual reach. Sponsors budget in flat fees because they need a fixed number for approval, and a flat fee protects you when a video underperforms.</p>
+          <p>Use the implied CPM only as a sanity check against market ranges, and re-quote when your average views change by more than about 25%, or when you move into a new niche. Publishing a rate card with one price per format removes the worst outcome: quoting low in a hurry because the email arrived on a busy day.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What are usage rights and what should they cost?</summary>
+        <div>
+          <p>Usage rights let the brand run your video, or the sponsored segment, as a paid ad on other platforms. They are a separate licence from the sponsorship fee and typically add 20–50% for a 30 to 90 day run, more for TV, out-of-home, or unlimited perpetual use.</p>
+          <p>Never grant perpetual worldwide rights for a few extra percent. A licence that runs forever has no ceiling: the same footage can be used in campaigns you are never told about, next to products you would not endorse. Price perpetual use as a new deal, or remove it and renew the licence annually.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does a sponsorship pay more than YouTube ad revenue?</summary>
+        <div>
+          <p>Almost always, per view. A long-form video earning a $3 RPM produces $180 of ad revenue at 60,000 views, while an integration at a $40 CPM on the same video is about $2,400 — roughly 13 times the ad money for a segment of a video you were making anyway.</p>
+          <p>Shorts are the exception in degree only: their ad RPM is tiny, so a sponsored Short can be worth more than a hundred times the ad revenue of the same views. The practical lesson is that ad revenue is a floor for a channel's value, not a ceiling, and sponsorship pricing should never be anchored to it.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="related">Related tools</h2>
+    <ul class="related">
+      <li><a href="youtube-rpm-calculator.html"><strong>YouTube Revenue &amp; RPM Calculator</strong><span>Work out the ad revenue a sponsored upload would give up, and your blended RPM.</span></a></li>
+      <li><a href="freelance-margin-tax-calculator.html"><strong>Freelance Net Margin &amp; Tax Reserve</strong><span>See what a sponsorship fee leaves after platform fees, expenses and tax.</span></a></li>
+      <li><a href="video-aspect-bitrate.html"><strong>Video File Size Calculator</strong><span>Check export size and upload time before a sponsored video has to be delivered.</span></a></li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+      <p>Free, ad-supported calculators for creators, freelancers, and anyone who would rather check the math than trust a headline number.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="youtube-rpm-calculator.html">YouTube RPM calculator</a></li>
+        <li><a href="sponsor-rate-calculator.html">Sponsorship rate</a></li>
+        <li><a href="freelance-margin-tax-calculator.html">Freelance net margin</a></li>
+        <li><a href="timezone-planner.html">Timezone planner</a></li>
+        <li><a href="video-aspect-bitrate.html">Video file size</a></li>
+        <li><a href="password-entropy-tool.html">Password entropy</a></li>
+        <li><a href="kpop-goods-customs-calculator.html">K-pop goods customs</a></li>
+        <li><a href="kfood-menu-allergy-guide.html">K-food allergy card</a></li>
+        <li><a href="kbeauty-routine-ingredient-checker.html">K-beauty ingredient checker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> KitLedger. All calculations run on your device.</span>
+    <span>Not financial, tax, or legal advice.</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var ids = ['fmt', 'views', 'eng', 'niche', 'geo', 'count', 'rpm', 'usage', 'exclus', 'mgmt'];
+  var FORMATS = [
+    ['Dedicated video', 70],
+    ['Integration 60–90 s', 40],
+    ['Shout-out 15–30 s', 18],
+    ['YouTube Short', 8]
+  ];
+
+  function money(n) { return TB.money(n); }
+  function money2(n) { return TB.money(n, 2); }
+
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+  function bundleFactor(n) {
+    if (n >= 6) return 0.85;
+    if (n >= 3) return 0.90;
+    return 1;
+  }
+
+  function inputs() {
+    var views = Math.max(0, TB.val('views'));
+    var eng = clamp(TB.val('eng'), 0, 50);
+    var count = clamp(Math.round(TB.val('count')), 1, 24);
+    var usage = clamp(TB.val('usage'), 0, 200);
+    var exclus = clamp(TB.val('exclus'), 0, 200);
+    var mgmt = clamp(TB.val('mgmt'), 0, 50);
+    var rpm = Math.max(0, TB.val('rpm'));
+    var fmtCpm = Math.max(0, parseFloat(document.getElementById('fmt').value) || 0);
+    var niche = Math.max(0, parseFloat(document.getElementById('niche').value) || 1);
+    var geo = Math.max(0, parseFloat(document.getElementById('geo').value) || 1);
+    var engFactor = clamp(1 + 0.3 * (eng - 3) / 3, 0.7, 1.6);
+    return {
+      views: views, count: count, eng: eng, usage: usage, exclus: exclus,
+      mgmt: mgmt, rpm: rpm, fmtCpm: fmtCpm, niche: niche, geo: geo, engFactor: engFactor
+    };
+  }
+
+  function ratePerVideo(i, cpm) {
+    return i.views / 1000 * cpm * i.niche * i.geo * i.engFactor;
+  }
+
+  function quoteFor(i, cpm) {
+    var subtotal = ratePerVideo(i, cpm) * i.count * bundleFactor(i.count);
+    var quote = subtotal * (1 + (i.usage + i.exclus) / 100);
+    return { subtotal: subtotal, quote: quote };
+  }
+
+  function render() {
+    var i = inputs();
+    var base = ratePerVideo(i, i.fmtCpm);
+    var q = quoteFor(i, i.fmtCpm);
+    var uplift = q.quote - q.subtotal;
+    var net = q.quote * (1 - i.mgmt / 100);
+    var totalViews = i.views * i.count;
+    var cpm = totalViews > 0 ? q.quote / totalViews * 1000 : 0;
+    var adsense = totalViews / 1000 * i.rpm;
+    var multiple = adsense > 0 ? q.quote / adsense : 0;
+
+    document.getElementById('out-quote').textContent = money(q.quote);
+    document.getElementById('out-quote-sub').textContent =
+      money(q.quote / i.count) + ' per video · ' + money2(cpm) + ' per 1,000 views';
+    document.getElementById('out-rate').textContent = money(base);
+    document.getElementById('out-subtotal').textContent = money(q.subtotal);
+    document.getElementById('out-uplift').textContent = money(uplift);
+    document.getElementById('out-net').textContent = money(net);
+    document.getElementById('out-views').textContent = TB.num(totalViews);
+    document.getElementById('out-cpm').textContent = money2(cpm);
+    document.getElementById('out-adsense').textContent = money(adsense);
+    document.getElementById('out-multiple').textContent = multiple > 0 ? TB.num(multiple, 1) + '×' : '—';
+
+    var note = document.getElementById('rate-note');
+    if (i.mgmt > 0) {
+      note.textContent = 'A ' + TB.num(i.mgmt) + '% management fee is already deducted from the ' +
+        money(net) + ' line; the quote you send the brand is ' + money(q.quote) + '.';
+    } else {
+      note.textContent = 'Quote is per package, in USD, before any sales tax or VAT. No management fee is applied.';
+    }
+
+    var body = document.getElementById('rate-body');
+    var html = '';
+    for (var k = 0; k < FORMATS.length; k++) {
+      var cpmK = FORMATS[k][1];
+      var qk = quoteFor(i, cpmK);
+      var viewsK = i.views * i.count;
+      html += '<tr><td>' + FORMATS[k][0] + '</td><td class="num">' + money(ratePerVideo(i, cpmK)) +
+        '</td><td class="num"><strong>' + money(qk.quote) + '</strong></td><td class="num">' +
+        money2(viewsK > 0 ? qk.quote / viewsK * 1000 : 0) + '</td></tr>';
+    }
+    body.innerHTML = html;
+  }
+
+  TB.on(ids, render);
+  render();
+})();
+</script>
+</body>
+</html>

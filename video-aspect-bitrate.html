@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video File Size Calculator — Bitrate, Aspect Ratio &amp; Upload Time</title>
+<meta name="description" content="Estimate video file size from resolution, frame rate, bitrate, and duration. Get the aspect ratio for 16:9, 9:16, 4:5 and custom sizes, plus upload time at your connection speed.">
+<link rel="canonical" href="https://kitledger-app.github.io/video-aspect-bitrate.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KitLedger">
+<meta property="og:title" content="Aspect Ratio &amp; Video Bitrate / File Size Calculator">
+<meta property="og:description" content="Resolution plus frame rate plus bitrate plus duration equals file size. Check it before you export, and see the upload time too.">
+<meta property="og:url" content="https://kitledger-app.github.io/video-aspect-bitrate.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080c16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 20.5 16 9l8 11.5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Video Aspect Ratio & File Size Calculator","url":"https://kitledger-app.github.io/video-aspect-bitrate.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate video aspect ratio, estimated file size from bitrate and duration, and upload time for 4K, 1080p, and vertical formats."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What aspect ratio is 1080x1920?","acceptedAnswer":{"@type":"Answer","text":"1080 × 1920 is 9:16, the vertical format used by YouTube Shorts, Instagram Reels, TikTok, and Stories. It is the same ratio as 16:9 turned on its side: divide both numbers by 120 and you get 9:16. A phone held upright records in 9:16 by default."}},
+{"@type":"Question","name":"How big is a 10-minute 1080p video?","acceptedAnswer":{"@type":"Answer","text":"At YouTube's recommended 8 Mbps for 1080p at 30 fps plus 192 kbps of audio, ten minutes is about 614 MB, or 586 MiB. At 60 fps and 12 Mbps the same ten minutes is about 914 MB. Phone footage often runs 20–50 Mbps and can be three to six times larger for identical quality."}},
+{"@type":"Question","name":"Does a higher bitrate always mean better quality?","acceptedAnswer":{"@type":"Answer","text":"No. Bitrate buys quality only until the encoder runs out of detail to preserve; beyond that it wastes space. A static talking-head clip at 40 Mbps looks the same as at 12 Mbps, while fast-motion gameplay at 12 Mbps shows visible blocking. Match the bitrate to the content and resolution rather than maximising it, and remember that YouTube re-encodes everything you upload."}},
+{"@type":"Question","name":"Why is my exported file bigger than the calculator says?","acceptedAnswer":{"@type":"Answer","text":"Most encoders use variable bitrate, so the average sits below the peak; the calculator uses your figure as a constant. Container overhead, multiple audio tracks, chapter metadata, and a second audio stream each add a small amount. Differences of 5–15% are normal, and a file encoded with a high peak bitrate can exceed the estimate by much more."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="youtube-rpm-calculator.html">YouTube RPM</a>
+      <a href="sponsor-rate-calculator.html">Sponsor Rate</a>
+      <a href="freelance-margin-tax-calculator.html">Net Margin</a>
+      <a href="timezone-planner.html">Timezone</a>
+      <a href="video-aspect-bitrate.html" aria-current="page">Video Size</a>
+      <a href="password-entropy-tool.html">Password</a>
+      <a href="kpop-goods-customs-calculator.html">K-Pop Duty</a>
+      <a href="kfood-menu-allergy-guide.html">K-Food Guide</a>
+      <a href="kbeauty-routine-ingredient-checker.html">K-Beauty Checker</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span class="theme-icon-light" aria-hidden="true">☾</span><span class="theme-icon-dark" aria-hidden="true">☀</span>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span>Aspect Ratio &amp; Video File Size</nav>
+    <h1>Video Aspect Ratio, Bitrate &amp; File Size Calculator</h1>
+    <p class="lede">Find the ratio of any frame, estimate how large an export will be from its bitrate and duration, and see how long it will take to upload. Works for 16:9 long-form, 9:16 Shorts, 4:5 feed posts, and custom crops.</p>
+    <div class="meta-row">
+      <span class="badge badge-accent">Video production</span>
+      <span class="badge">Size + upload time</span>
+      <span class="badge badge-good">Runs offline</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="card" aria-labelledby="inputs-heading">
+        <h2 class="panel-title" id="inputs-heading">Export settings</h2>
+
+        <div class="field">
+          <label for="preset">Resolution preset</label>
+          <select id="preset">
+            <option value="3840x2160">3840 × 2160 — 4K UHD (16:9)</option>
+            <option value="2560x1440">2560 × 1440 — 1440p (16:9)</option>
+            <option value="1920x1080" selected>1920 × 1080 — 1080p (16:9)</option>
+            <option value="1280x720">1280 × 720 — 720p (16:9)</option>
+            <option value="1080x1920">1080 × 1920 — 1080p vertical (9:16)</option>
+            <option value="720x1280">720 × 1280 — 720p vertical (9:16)</option>
+            <option value="1080x1350">1080 × 1350 — Instagram feed (4:5)</option>
+            <option value="1080x1080">1080 × 1080 — square (1:1)</option>
+            <option value="1440x1080">1440 × 1080 — classic (4:3)</option>
+            <option value="2560x1080">2560 × 1080 — ultrawide (21:9)</option>
+            <option value="custom">Custom…</option>
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="width">Width</label>
+            <div class="input-wrap"><input id="width" type="number" min="16" max="16384" step="2" value="1920" inputmode="numeric"><span class="unit">px</span></div>
+          </div>
+          <div class="field">
+            <label for="height">Height</label>
+            <div class="input-wrap"><input id="height" type="number" min="16" max="16384" step="2" value="1080" inputmode="numeric"><span class="unit">px</span></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fps">Frame rate</label>
+            <select id="fps">
+              <option value="24">24 fps (cinema)</option>
+              <option value="25">25 fps (PAL)</option>
+              <option value="30" selected>30 fps</option>
+              <option value="50">50 fps</option>
+              <option value="60">60 fps</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bitrate-mode">Bitrate</label>
+            <select id="bitrate-mode">
+              <option value="rec" selected>Recommended for this size</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" id="custom-bitrate-field" hidden>
+          <label for="vbitrate">Video bitrate</label>
+          <div class="input-wrap"><input id="vbitrate" type="number" min="0.1" max="400" step="0.1" value="8" inputmode="decimal"><span class="unit">Mbps</span></div>
+          <p class="hint">Mbps, not MB/s. A 100 MB/s card writes 800 Mbps.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="audio">Audio bitrate</label>
+            <select id="audio">
+              <option value="0">No audio</option>
+              <option value="128">128 kbps AAC</option>
+              <option value="192" selected>192 kbps AAC</option>
+              <option value="256">256 kbps AAC</option>
+              <option value="320">320 kbps AAC</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="upload">Upload speed</label>
+            <div class="input-wrap"><input id="upload" type="number" min="0.5" max="5000" step="1" value="20" inputmode="decimal"><span class="unit">Mbps</span></div>
+          </div>
+        </div>
+
+        <h3 style="font-size:.95rem;margin:22px 0 10px">Duration</h3>
+        <div class="grid-3">
+          <div class="field">
+            <label for="dur-h">Hours</label>
+            <div class="input-wrap"><input id="dur-h" type="number" min="0" max="24" step="1" value="0" inputmode="numeric"><span class="unit">h</span></div>
+          </div>
+          <div class="field">
+            <label for="dur-m">Minutes</label>
+            <div class="input-wrap"><input id="dur-m" type="number" min="0" max="59" step="1" value="10" inputmode="numeric"><span class="unit">m</span></div>
+          </div>
+          <div class="field">
+            <label for="dur-s">Seconds</label>
+            <div class="input-wrap"><input id="dur-s" type="number" min="0" max="59" step="1" value="0" inputmode="numeric"><span class="unit">s</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="results-heading">
+        <h2 class="panel-title" id="results-heading">Estimate</h2>
+        <div class="result-hero">
+          <span class="result-label">Estimated file size</span>
+          <strong class="result-value" id="out-size">—</strong>
+          <span class="result-sub" id="out-size-sub">—</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><span>Aspect ratio</span><strong id="out-ratio">—</strong></div>
+          <div class="stat"><span>Resolution</span><strong id="out-res">—</strong></div>
+          <div class="stat"><span>Total bitrate</span><strong id="out-bitrate">—</strong></div>
+          <div class="stat"><span>Upload time</span><strong id="out-upload">—</strong></div>
+        </div>
+        <div class="stat-list" style="margin-top:18px">
+          <div class="row"><span>Ratio in decimal</span><strong id="out-dec">—</strong></div>
+          <div class="row"><span>Frame size</span><strong id="out-pixels">—</strong></div>
+          <div class="row"><span>Size per minute</span><strong id="out-permin">—</strong></div>
+          <div class="row"><span>Megabits transferred</span><strong id="out-mbits">—</strong></div>
+          <div class="row total"><span>Size in binary units</span><strong id="out-mib">—</strong></div>
+        </div>
+        <p class="note" id="limit-note">YouTube's upload limit is 256 GB or 12 hours, whichever comes first.</p>
+      </section>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h2 class="panel-title">Same duration at other sizes</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Uses the recommended bitrate for each size at your current frame rate and audio setting.</caption>
+          <thead><tr><th scope="col">Resolution</th><th scope="col">Ratio</th><th scope="col">Bitrate</th><th scope="col">File size</th><th scope="col">Upload</th></tr></thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h2 class="panel-title">Recommended upload bitrates</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Based on YouTube's published SDR upload recommendations. HDR and 10-bit footage need roughly 1.5–2× these figures.</caption>
+          <thead><tr><th scope="col">Resolution</th><th scope="col">Frame rate</th><th scope="col">Bitrate</th><th scope="col"></th></tr></thead>
+          <tbody>
+            <tr><td>3840 × 2160</td><td>30 fps</td><td class="num">45 Mbps</td><td><button class="btn btn-sm" type="button" data-apply="3840,2160,30,45">Use</button></td></tr>
+            <tr><td>3840 × 2160</td><td>60 fps</td><td class="num">68 Mbps</td><td><button class="btn btn-sm" type="button" data-apply="3840,2160,60,68">Use</button></td></tr>
+            <tr><td>2560 × 1440</td><td>30 fps</td><td class="num">16 Mbps</td><td><button class="btn btn-sm" type="button" data-apply="2560,1440,30,16">Use</button></td></tr>
+            <tr><td>2560 × 1440</td><td>60 fps</td><td class="num">24 Mbps</td><td><button class="btn btn-sm" type="button" data-apply="2560,1440,60,24">Use</button></td></tr>
+            <tr><td>1920 × 1080</td><td>30 fps</td><td class="num">8 Mbps</td><td><button class="btn btn-sm" type="button" data-apply="1920,1080,30,8">Use</button></td></tr>
+            <tr><td>1920 × 1080</td><td>60 fps</td><td class="num">12 Mbps</td><td><button class="btn btn-sm" type="button" data-apply="1920,1080,60,12">Use</button></td></tr>
+            <tr><td>1280 × 720</td><td>30 fps</td><td class="num">5 Mbps</td><td><button class="btn btn-sm" type="button" data-apply="1280,720,30,5">Use</button></td></tr>
+            <tr><td>1280 × 720</td><td>60 fps</td><td class="num">7.5 Mbps</td><td><button class="btn btn-sm" type="button" data-apply="1280,720,60,7.5">Use</button></td></tr>
+            <tr><td>1080 × 1920 (vertical)</td><td>60 fps</td><td class="num">12 Mbps</td><td><button class="btn btn-sm" type="button" data-apply="1080,1920,60,12">Use</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">A Shorts upload is a 1080p frame rotated, so it uses the 1080p bitrate — not the 4K one.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+  </div>
+
+  <div class="wrap prose section">
+    <h2 id="what">What this tool does</h2>
+    <p>Two facts decide whether an export is practical: the shape of the frame and the size of the file. This page calculates both from the settings you are about to use, so a problem shows up before a 40-minute upload rather than after it.</p>
+    <ul>
+      <li><strong>Aspect ratio</strong> — the reduced width-to-height relationship (16:9, 9:16, 4:5, 21:9), its decimal value, and the pixel count. Useful when you need to crop a 16:9 master into a vertical Short without distorting faces, or check that a delivered file really is the ratio the client asked for.</li>
+      <li><strong>File size</strong> — from video bitrate, audio bitrate, and duration. Reported in decimal MB/GB (what file managers and upload pages show) and in binary MiB/GiB (what Windows and some editors show), because the two differ by 7%.</li>
+      <li><strong>Upload time</strong> — file bits divided by your connection speed, so a 15 GB master on a 20 Mbps line is visibly a two-hour job rather than a surprise.</li>
+      <li><strong>A comparison table</strong> — the same duration at 720p, 1080p, 1440p, 4K, and vertical, so you can see what the quality step actually costs in storage and time.</li>
+    </ul>
+    <p>Typical uses: deciding whether to export a 4K master or a 1080p one, checking whether today's footage fits on the card, planning an upload before a scheduled Premiere, or explaining to a client why a 30-minute 4K file is not an email attachment.</p>
+
+    <h2 id="formula">Formula and methodology</h2>
+    <div class="formula">Aspect ratio   = width : height, each divided by their greatest common divisor
+Ratio decimal = width ÷ height
+File size      = (video bitrate + audio bitrate) × duration ÷ 8
+Upload time    = file size in bits ÷ upload speed in bits per second
+
+Units: 1 Mbps = 1,000,000 bits/s   1 MB = 1,000,000 bytes   1 MiB = 1,048,576 bytes</div>
+    <p>Bitrate is a rate, not a size: 8 Mbps means eight million bits every second, which is one megabyte per second. Dividing by eight is the step people skip, and it is why a "100 MB/s" card is described as 800 Mbps.</p>
+    <h3>Worked arithmetic</h3>
+    <p>1080p at 30 fps, 8 Mbps video and 192 kbps audio, ten minutes long:</p>
+    <div class="formula">Total bitrate = 8,000 + 192 = 8,192 kbps
+Total bits    = 8,192 kbps × 600 s = 4,915,200 kbit
+File size     = 4,915,200 ÷ 8 = 614,400 kB ≈ 614 MB (586 MiB)
+Upload at 20 Mbps = 4,915,200 ÷ 20,000 = 246 s ≈ 4 min 6 s</div>
+    <h3>Decimal versus binary megabytes</h3>
+    <p>Storage manufacturers and upload pages use powers of ten: 1 GB = 1,000 MB. Operating systems traditionally use powers of two: 1 GiB = 1,024 MiB. The same file is therefore "614 MB" on YouTube's upload screen and "586 MB" in a Windows Explorer property sheet. Both are correct; the calculator shows both so the numbers reconcile.</p>
+    <h3>Where the bitrate recommendations come from</h3>
+    <p>The preset values follow YouTube's published upload encoding recommendations for standard dynamic range video: 45 Mbps for 4K at 30 fps, 68 Mbps for 4K at 60 fps, 16 and 24 Mbps for 1440p, 8 and 12 Mbps for 1080p, 5 and 7.5 Mbps for 720p. They are targets for upload, not for delivery — YouTube re-encodes everything into VP9 or AV1, and the version viewers receive is much smaller.</p>
+    <p>Codec efficiency shifts these numbers. H.265/HEVC reaches comparable quality at roughly 40–50% of the H.264 bitrate, and AV1 does somewhat better again, but the recommendation tables assume H.264 because it is the most compatible. Uploading H.265 at the H.264 bitrate is safe, just larger than necessary.</p>
+    <h3>Recommended bitrate by resolution</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>The calculator's built-in table. Frame rates above 30 fps step up to the higher figure.</caption>
+        <thead><tr><th scope="col">Shorter side</th><th scope="col">30 fps</th><th scope="col">60 fps</th></tr></thead>
+        <tbody>
+          <tr><td>2160 px (4K)</td><td class="num">45 Mbps</td><td class="num">68 Mbps</td></tr>
+          <tr><td>1440 px</td><td class="num">16 Mbps</td><td class="num">24 Mbps</td></tr>
+          <tr><td>1080 px</td><td class="num">8 Mbps</td><td class="num">12 Mbps</td></tr>
+          <tr><td>720 px</td><td class="num">5 Mbps</td><td class="num">7.5 Mbps</td></tr>
+          <tr><td>480 px</td><td class="num">2.5 Mbps</td><td class="num">4 Mbps</td></tr>
+          <tr><td>360 px</td><td class="num">1 Mbps</td><td class="num">1.5 Mbps</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="examples">Examples and how to read the results</h2>
+    <div class="example">
+      <h3>Example 1 — A ten-minute 1080p30 video</h3>
+      <p>8 Mbps video plus 192 kbps audio for 600 seconds gives <span class="num">614 MB</span> (586 MiB). On a 20 Mbps upload line that is about <span class="num">4 minutes</span> of transfer.</p>
+      <p><strong>How to read it:</strong> the file is comfortably inside every platform limit, and the upload fits in a coffee break. This is the baseline case; most "why is my upload taking hours" complaints involve a file ten times this size.</p>
+    </div>
+    <div class="example">
+      <h3>Example 2 — A thirty-minute 4K60 master</h3>
+      <p>68 Mbps video plus 320 kbps audio for 1,800 seconds gives roughly <span class="num">15.4 GB</span> (14.3 GiB). On a 50 Mbps connection the upload takes about <span class="num">41 minutes</span>; on a 10 Mbps domestic uplink it takes over three hours.</p>
+      <p><strong>How to read it:</strong> the size is fine for YouTube's 256 GB limit but not for a phone hotspot. If the deadline is tight, exporting 1440p at 24 Mbps cuts the file to about 5.4 GB and the upload to under fifteen minutes at 50 Mbps.</p>
+    </div>
+    <div class="example">
+      <h3>Example 3 — A 60-second vertical Short</h3>
+      <p>1080 × 1920 at 60 fps, 12 Mbps plus 192 kbps audio for 60 seconds gives <span class="num">91 MB</span> (87 MiB) and an upload of about 37 seconds at 20 Mbps.</p>
+      <p><strong>How to read it:</strong> the ratio readout confirms 9:16, and the pixel count is 2.07 megapixels — the same number of pixels as 1080p horizontal, just rotated. A vertical export does not need more bitrate than the horizontal one, despite feeling like a different format.</p>
+    </div>
+
+    <h2 id="limits">Limitations and edge cases</h2>
+    <ul>
+      <li><strong>Constant versus variable bitrate.</strong> Most encoders use VBR, where the average sits below the peak. A "10 Mbps" export can average 7 Mbps on a static scene and 14 Mbps on fast motion; the calculator assumes a constant rate at the figure you enter.</li>
+      <li><strong>Container and metadata overhead.</strong> MP4 and MOV add a small percentage, along with any chapter markers, subtitles, or multiple audio tracks. Expect results within 5–15% of the estimate.</li>
+      <li><strong>Two-pass and CRF encoding.</strong> Quality-based (CRF) encoding has no fixed bitrate at all, so the size is only knowable after the encode. Use the calculator for planning and the encoder's log for truth.</li>
+      <li><strong>Upload speed is not constant.</strong> Consumer connections vary with time of day, Wi-Fi quality, and ISP peering. Real transfers typically run 10–20% slower than the raw calculation, and platform-side processing continues after the progress bar reaches 100%.</li>
+      <li><strong>Platform limits change.</strong> YouTube's 256 GB / 12 hour limit is current at the time of writing; other platforms have much lower ceilings (TikTok and Instagram cap duration and file size far below this).</li>
+      <li><strong>Ratio rounding.</strong> A frame that is not an exact multiple of a common ratio (1920 × 800, for instance) is reported as the nearest standard ratio with its decimal, not as a false 12:5.</li>
+    </ul>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What aspect ratio is 1080x1920?</summary>
+        <div>
+          <p>1080 × 1920 is 9:16, the vertical format used by YouTube Shorts, Instagram Reels, TikTok, and Stories. It is the same ratio as 16:9 turned on its side: divide both numbers by 120 and you get 9:16.</p>
+          <p>A phone held upright records in 9:16 by default, which is why phone footage fills a vertical screen but shows black bars on a television.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How big is a 10-minute 1080p video?</summary>
+        <div>
+          <p>At YouTube's recommended 8 Mbps for 1080p at 30 fps plus 192 kbps of audio, ten minutes is about 614 MB, or 586 MiB. At 60 fps and 12 Mbps the same ten minutes is about 914 MB.</p>
+          <p>Phone footage often runs 20–50 Mbps and can be three to six times larger for identical quality — a common reason an "ordinary" clip will not fit in a chat attachment.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does a higher bitrate always mean better quality?</summary>
+        <div>
+          <p>No. Bitrate buys quality only until the encoder runs out of detail to preserve; beyond that it wastes space. A static talking-head clip at 40 Mbps looks the same as at 12 Mbps, while fast-motion gameplay at 12 Mbps shows visible blocking.</p>
+          <p>Match the bitrate to the content and resolution rather than maximising it, and remember that YouTube re-encodes everything you upload — the delivered stream is not your master file.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Why is my exported file bigger than the calculator says?</summary>
+        <div>
+          <p>Most encoders use variable bitrate, so the average sits below the peak; the calculator uses your figure as a constant. Container overhead, multiple audio tracks, chapter metadata, and a second audio stream each add a small amount.</p>
+          <p>Differences of 5–15% are normal, and a file encoded with a high peak bitrate can exceed the estimate by much more.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="related">Related tools</h2>
+    <ul class="related">
+      <li><a href="timezone-planner.html"><strong>Timezone Planner</strong><span>Pick the publish hour, then work backwards from the upload time here.</span></a></li>
+      <li><a href="youtube-rpm-calculator.html"><strong>YouTube RPM Calculator</strong><span>Once it is uploaded, estimate what the views are worth.</span></a></li>
+      <li><a href="password-entropy-tool.html"><strong>Password Strength Checker</strong><span>Lock down the channel and the storage account.</span></a></li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+      <p>Free, ad-supported calculators for creators, freelancers, and anyone who would rather check the math than trust a headline number.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="youtube-rpm-calculator.html">YouTube RPM calculator</a></li>
+        <li><a href="sponsor-rate-calculator.html">Sponsorship rate</a></li>
+        <li><a href="freelance-margin-tax-calculator.html">Freelance net margin</a></li>
+        <li><a href="timezone-planner.html">Timezone planner</a></li>
+        <li><a href="video-aspect-bitrate.html">Video file size</a></li>
+        <li><a href="password-entropy-tool.html">Password entropy</a></li>
+        <li><a href="kpop-goods-customs-calculator.html">K-pop goods customs</a></li>
+        <li><a href="kfood-menu-allergy-guide.html">K-food allergy card</a></li>
+        <li><a href="kbeauty-routine-ingredient-checker.html">K-beauty ingredient checker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> KitLedger. All calculations run on your device.</span>
+    <span>Not financial, tax, or legal advice.</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var RATIOS = [
+    { w: 16, h: 9, name: '16:9' },
+    { w: 9, h: 16, name: '9:16' },
+    { w: 4, h: 5, name: '4:5' },
+    { w: 5, h: 4, name: '5:4' },
+    { w: 1, h: 1, name: '1:1' },
+    { w: 4, h: 3, name: '4:3' },
+    { w: 3, h: 4, name: '3:4' },
+    { w: 3, h: 2, name: '3:2' },
+    { w: 2, h: 3, name: '2:3' },
+    { w: 21, h: 9, name: '21:9' },
+    { w: 2.35, h: 1, name: '2.35:1' },
+    { w: 2, h: 1, name: '2:1' }
+  ];
+
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a || 1; }
+
+  function ratioInfo(w, h) {
+    if (!w || !h) return { name: '—', dec: 0 };
+    var dec = w / h;
+    var best = null, bestDiff = Infinity;
+    for (var i = 0; i < RATIOS.length; i++) {
+      var d = Math.abs(RATIOS[i].w / RATIOS[i].h - dec);
+      if (d < bestDiff) { bestDiff = d; best = RATIOS[i]; }
+    }
+    if (best && bestDiff < 0.012) return { name: best.name, dec: dec };
+    var g = gcd(w, h);
+    if (g > 4) return { name: (w / g) + ':' + (h / g), dec: dec };
+    return { name: dec.toFixed(2) + ':1', dec: dec };
+  }
+
+  function recommendedKbps(w, h, fps) {
+    var shortSide = Math.min(w, h);
+    var tier30, tier60;
+    if (shortSide >= 2000) { tier30 = 45; tier60 = 68; }
+    else if (shortSide >= 1440) { tier30 = 16; tier60 = 24; }
+    else if (shortSide >= 1080) { tier30 = 8; tier60 = 12; }
+    else if (shortSide >= 720) { tier30 = 5; tier60 = 7.5; }
+    else if (shortSide >= 480) { tier30 = 2.5; tier60 = 4; }
+    else { tier30 = 1; tier60 = 1.5; }
+    return (fps > 30 ? tier60 : tier30) * 1000;
+  }
+
+  function fmtDuration(seconds) {
+    if (!isFinite(seconds) || seconds < 0) return '—';
+    if (seconds < 1) return 'under a second';
+    var h = Math.floor(seconds / 3600);
+    var m = Math.floor((seconds % 3600) / 60);
+    var s = Math.round(seconds % 60);
+    if (h > 0) return h + ' h ' + m + ' min';
+    if (m > 0) return m + ' min ' + (s > 0 ? s + ' s' : '').trim();
+    return s + ' s';
+  }
+
+  function sizeParts(bytes) {
+    var mb = bytes / 1e6;
+    var gib = bytes / 1073741824;
+    var mib = bytes / 1048576;
+    if (gib >= 1) return { main: gib.toFixed(2) + ' GB', sub: mb.toFixed(0) + ' MB · ' + mib.toFixed(0) + ' MiB' };
+    return { main: mb.toFixed(mb >= 100 ? 0 : 1) + ' MB', sub: mib.toFixed(0) + ' MiB (' + mb.toFixed(1) + ' MB decimal)' };
+  }
+
+  function durationSeconds() {
+    var h = Math.max(0, TB.val('dur-h', 0));
+    var m = Math.max(0, TB.val('dur-m', 0));
+    var s = Math.max(0, TB.val('dur-s', 0));
+    return h * 3600 + m * 60 + s;
+  }
+
+  function currentSettings() {
+    var w = Math.max(16, TB.val('width', 1920));
+    var h = Math.max(16, TB.val('height', 1080));
+    var fps = parseFloat(document.getElementById('fps').value) || 30;
+    var audio = parseFloat(document.getElementById('audio').value) || 0;
+    var mode = document.getElementById('bitrate-mode').value;
+    var vKbps = mode === 'custom' ? Math.max(0, TB.val('vbitrate', 8)) * 1000 : recommendedKbps(w, h, fps);
+    return { w: w, h: h, fps: fps, audio: audio, vKbps: vKbps, totalKbps: vKbps + audio };
+  }
+
+  function computeSize(totalKbps, seconds) {
+    var bytes = totalKbps * 1000 / 8 * seconds;
+    return bytes;
+  }
+
+  function render() {
+    var s = currentSettings();
+    var seconds = durationSeconds();
+    var bytes = computeSize(s.totalKbps, seconds);
+    var speed = Math.max(0.1, TB.val('upload', 20));
+    var uploadSec = (bytes * 8) / (speed * 1e6);
+    var ratio = ratioInfo(s.w, s.h);
+    var parts = sizeParts(bytes);
+
+    document.getElementById('out-size').textContent = parts.main;
+    document.getElementById('out-size-sub').textContent = parts.sub + ' for ' + fmtDuration(seconds);
+    document.getElementById('out-ratio').textContent = ratio.name;
+    document.getElementById('out-res').textContent = s.w + ' × ' + s.h;
+    document.getElementById('out-bitrate').textContent = (s.totalKbps / 1000).toFixed(s.totalKbps % 1000 ? 2 : 1) + ' Mbps';
+    document.getElementById('out-upload').textContent = fmtDuration(uploadSec);
+    document.getElementById('out-dec').textContent = ratio.dec.toFixed(3);
+    document.getElementById('out-pixels').textContent = (s.w * s.h / 1e6).toFixed(2) + ' MP';
+    document.getElementById('out-permin').textContent = seconds > 0 ? sizeParts(bytes / (seconds / 60)).main : '—';
+    document.getElementById('out-mbits').textContent = TB.num(bytes * 8 / 1e6, 0) + ' Mb';
+    document.getElementById('out-mib').textContent = (bytes / 1048576).toFixed(1) + ' MiB / ' + (bytes / 1e9).toFixed(3) + ' GB';
+
+    var note = document.getElementById('limit-note');
+    var gb = bytes / 1e9;
+    var hours = seconds / 3600;
+    if (gb > 256 || hours > 12) {
+      note.textContent = 'This export exceeds YouTube\u2019s upload limit of 256 GB or 12 hours. Split it into parts or lower the bitrate.';
+      note.className = 'note note-warn';
+    } else if (gb > 128) {
+      note.textContent = 'Large export (' + gb.toFixed(0) + ' GB). Inside YouTube\u2019s 256 GB limit, but check the upload time before you start.';
+      note.className = 'note note-warn';
+    } else {
+      note.textContent = 'YouTube\u2019s upload limit is 256 GB or 12 hours, whichever comes first. This file is inside both.';
+      note.className = 'note';
+    }
+
+    // comparison table
+    var sizes = [
+      ['3840 × 2160 — 4K', 3840, 2160],
+      ['2560 × 1440', 2560, 1440],
+      ['1920 × 1080', 1920, 1080],
+      ['1280 × 720', 1280, 720],
+      ['1080 × 1920 — vertical', 1080, 1920],
+      ['1080 × 1350 — 4:5', 1080, 1350]
+    ];
+    var html = '';
+    for (var i = 0; i < sizes.length; i++) {
+      var w = sizes[i][1], h = sizes[i][2];
+      var kbps = recommendedKbps(w, h, s.fps) + s.audio;
+      var b = computeSize(kbps, seconds);
+      var r = ratioInfo(w, h);
+      html += '<tr><td>' + sizes[i][0] + '</td><td>' + r.name + '</td><td class="num">' + (kbps / 1000).toFixed(1) +
+        ' Mbps</td><td class="num"><strong>' + sizeParts(b).main + '</strong></td><td class="num">' + fmtDuration(b * 8 / (speed * 1e6)) + '</td></tr>';
+    }
+    document.getElementById('compare-body').innerHTML = html;
+  }
+
+  function syncPreset() {
+    var w = TB.val('width', 1920), h = TB.val('height', 1080);
+    var sel = document.getElementById('preset');
+    var match = String(w) + 'x' + String(h);
+    var found = false;
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === match) { sel.value = match; found = true; break; }
+    }
+    if (!found) sel.value = 'custom';
+  }
+
+  var preset = document.getElementById('preset');
+  preset.addEventListener('change', function () {
+    if (preset.value === 'custom') return;
+    var p = preset.value.split('x');
+    document.getElementById('width').value = p[0];
+    document.getElementById('height').value = p[1];
+    render();
+  });
+
+  var modeSel = document.getElementById('bitrate-mode');
+  modeSel.addEventListener('change', function () {
+    document.getElementById('custom-bitrate-field').hidden = modeSel.value !== 'custom';
+    if (modeSel.value === 'custom') {
+      var s = currentSettings();
+      document.getElementById('vbitrate').value = (recommendedKbps(s.w, s.h, s.fps) / 1000).toFixed(1);
+    }
+    render();
+  });
+
+  var applyBtns = document.querySelectorAll('[data-apply]');
+  for (var a = 0; a < applyBtns.length; a++) {
+    applyBtns[a].addEventListener('click', function () {
+      var parts = this.getAttribute('data-apply').split(',');
+      document.getElementById('width').value = parts[0];
+      document.getElementById('height').value = parts[1];
+      document.getElementById('fps').value = parts[2];
+      document.getElementById('bitrate-mode').value = 'custom';
+      document.getElementById('custom-bitrate-field').hidden = false;
+      document.getElementById('vbitrate').value = parts[3];
+      syncPreset();
+      render();
+    });
+  }
+
+  TB.on(['width', 'height'], function () { syncPreset(); render(); });
+  TB.on(['fps', 'audio', 'vbitrate', 'upload', 'dur-h', 'dur-m', 'dur-s'], render);
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Revenue Calculator — RPM, Shorts vs Long-Form Earnings (2026)</title>
+<meta name="description" content="Free YouTube revenue calculator. Estimate monthly and annual earnings from long-form and Shorts views, convert CPM to RPM, compare take-home pay after tax withholding, and see your blended RPM.">
+<link rel="canonical" href="https://kitledger-app.github.io/youtube-rpm-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KitLedger">
+<meta property="og:title" content="YouTube Revenue &amp; RPM Calculator — Shorts vs Long-Form">
+<meta property="og:description" content="Turn views into money: long-form RPM, Shorts RPM, CPM conversion, and an after-tax estimate for the month and the year.">
+<meta property="og:url" content="https://kitledger-app.github.io/youtube-rpm-calculator.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080c16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 20.5 16 9l8 11.5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"YouTube Revenue & RPM Calculator","url":"https://kitledger-app.github.io/youtube-rpm-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate YouTube ad revenue from long-form and Shorts views, convert CPM to RPM, and compare gross and after-tax earnings."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the difference between RPM, CPM, and playback-based CPM?","acceptedAnswer":{"@type":"Answer","text":"CPM is what an advertiser pays per 1,000 ad impressions. Playback-based CPM is advertiser spend divided by 1,000 monetized playbacks, which is closer to what a creator sees before YouTube's 45% cut. RPM is your actual revenue divided by 1,000 total views, including views that earned nothing. RPM is always lower than CPM, and it is the only one of the three that predicts your payout."}},
+{"@type":"Question","name":"Why is my Shorts RPM so much lower than long-form?","acceptedAnswer":{"@type":"Answer","text":"Shorts revenue comes from ads shown between Shorts in the feed, split into a creator pool that YouTube divides 45% to creators and 55% to YouTube, then allocated by each creator's share of views. A single Shorts view is a few seconds long and often skipped, so the ad money behind it is a fraction of a long-form view. Typical Shorts RPM is $0.01–$0.10 per 1,000 views versus $1–$25 for long-form, depending on niche and audience country."}},
+{"@type":"Question","name":"How many views do I need to earn $1,000 a month?","acceptedAnswer":{"@type":"Answer","text":"Divide 1,000 by your blended RPM, then multiply by 1,000. At a blended RPM of $2.00 you need 500,000 views a month; at $5.00 you need 200,000; at $0.08 (Shorts-heavy) you need 12.5 million. Use the calculator's blended RPM field to test your own mix, and remember that RPM moves with season, audience country, and ad load."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="youtube-rpm-calculator.html" aria-current="page">YouTube RPM</a>
+      <a href="sponsor-rate-calculator.html">Sponsor Rate</a>
+      <a href="freelance-margin-tax-calculator.html">Net Margin</a>
+      <a href="timezone-planner.html">Timezone</a>
+      <a href="video-aspect-bitrate.html">Video Size</a>
+      <a href="password-entropy-tool.html">Password</a>
+      <a href="kpop-goods-customs-calculator.html">K-Pop Duty</a>
+      <a href="kfood-menu-allergy-guide.html">K-Food Guide</a>
+      <a href="kbeauty-routine-ingredient-checker.html">K-Beauty Checker</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span class="theme-icon-light" aria-hidden="true">☾</span><span class="theme-icon-dark" aria-hidden="true">☀</span>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span>YouTube Revenue &amp; RPM Calculator</nav>
+    <h1>YouTube Revenue &amp; RPM Calculator</h1>
+    <p class="lede">Enter your monthly long-form and Shorts views to estimate ad revenue, compare the two formats side by side, and see what is left after withholding. If you only know your CPM, the converter below turns it into an RPM first.</p>
+    <div class="meta-row">
+      <span class="badge badge-accent">Creator earnings</span>
+      <span class="badge">Updated December 2026</span>
+      <span class="badge badge-good">No sign-up · runs offline</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="card" aria-labelledby="inputs-heading">
+        <h2 class="panel-title" id="inputs-heading">Your channel numbers</h2>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="lf-views">Long-form views per month</label>
+            <div class="input-wrap"><input id="lf-views" type="number" min="0" step="1000" value="180000" inputmode="numeric"><span class="unit">views</span></div>
+            <p class="hint">Videos over 3 minutes, from YouTube Analytics → Audience.</p>
+          </div>
+          <div class="field">
+            <label for="lf-rpm">Long-form RPM</label>
+            <div class="input-wrap"><span class="unit unit-left">$</span><input id="lf-rpm" type="number" min="0" step="0.01" value="2.20" inputmode="decimal"><span class="unit">per 1k</span></div>
+            <p class="hint">Analytics shows RPM directly; typical range $0.50–$25.</p>
+          </div>
+          <div class="field">
+            <label for="sh-views">Shorts views per month</label>
+            <div class="input-wrap"><input id="sh-views" type="number" min="0" step="10000" value="2400000" inputmode="numeric"><span class="unit">views</span></div>
+            <p class="hint">Shorts feed views, including swipes.</p>
+          </div>
+          <div class="field">
+            <label for="sh-rpm">Shorts RPM</label>
+            <div class="input-wrap"><span class="unit unit-left">$</span><input id="sh-rpm" type="number" min="0" step="0.01" value="0.06" inputmode="decimal"><span class="unit">per 1k</span></div>
+            <p class="hint">Typical $0.01–$0.10; finance and Q4 can reach $0.15.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="tax-rate">Estimated tax &amp; withholding rate</label>
+          <div class="input-wrap"><input id="tax-rate" type="number" min="0" max="60" step="0.5" value="15" inputmode="decimal"><span class="unit">% of gross</span></div>
+          <p class="hint">Use your combined rate: US federal withholding (0–30%), income tax, and self-employment tax. Set 0 to see gross only.</p>
+        </div>
+
+        <details class="info-box">
+          <summary>Only know your CPM? Convert it to an RPM</summary>
+          <div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="cpm-in">Advertiser CPM</label>
+                <div class="input-wrap"><span class="unit unit-left">$</span><input id="cpm-in" type="number" min="0" step="0.10" value="8.00" inputmode="decimal"><span class="unit">per 1k</span></div>
+              </div>
+              <div class="field">
+                <label for="mon-share">Monetized playbacks ÷ total views</label>
+                <div class="input-wrap"><input id="mon-share" type="number" min="1" max="100" step="1" value="55" inputmode="numeric"><span class="unit">%</span></div>
+              </div>
+            </div>
+            <p class="note" id="cpm-result">Estimated RPM: —</p>
+            <div class="btn-row" style="margin-top:12px">
+              <button class="btn btn-sm" type="button" id="apply-cpm">Use this as my long-form RPM</button>
+            </div>
+          </div>
+        </details>
+
+        <p class="hint" style="margin-top:14px">All figures are estimates for planning. YouTube reports the real number in Analytics → Revenue.</p>
+      </section>
+
+      <section class="card" aria-labelledby="results-heading">
+        <h2 class="panel-title" id="results-heading">Estimated revenue</h2>
+        <div class="result-hero">
+          <span class="result-label">Gross ad revenue per month</span>
+          <strong class="result-value" id="out-gross-month">$0</strong>
+          <span class="result-sub" id="out-net-sub">After estimated withholding: —</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><span>Long-form</span><strong id="out-lf">$0</strong></div>
+          <div class="stat"><span>Shorts</span><strong id="out-sh">$0</strong></div>
+          <div class="stat"><span>Blended RPM</span><strong id="out-blended">$0</strong></div>
+          <div class="stat"><span>Per year (gross)</span><strong id="out-gross-year">$0</strong></div>
+        </div>
+
+        <div style="margin-top:18px">
+          <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--text-muted);margin-bottom:6px">
+            <span>Revenue mix</span><span id="mix-text">—</span>
+          </div>
+          <div style="display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--surface-3)" role="img" aria-label="Revenue split between long-form and Shorts">
+            <span id="mix-lf" style="display:block;background:var(--accent);width:0"></span>
+            <span id="mix-sh" style="display:block;background:#06b6d4;width:0"></span>
+          </div>
+          <div style="display:flex;gap:16px;font-size:.78rem;color:var(--text-soft);margin-top:8px">
+            <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:var(--accent);display:inline-block"></i>Long-form</span>
+            <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:#06b6d4;display:inline-block"></i>Shorts</span>
+          </div>
+        </div>
+
+        <div class="stat-list" style="margin-top:20px">
+          <div class="row"><span>Total views per month</span><strong id="out-views">0</strong></div>
+          <div class="row"><span>Average revenue per 1,000 views</span><strong id="out-per-1k">$0</strong></div>
+          <div class="row"><span>Average revenue per view</span><strong id="out-per-view">$0</strong></div>
+          <div class="row"><span>Withholding at your rate</span><strong id="out-tax">$0</strong></div>
+          <div class="row total"><span>Take-home per year</span><strong id="out-net-year">$0</strong></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h2 class="panel-title">Month, quarter, and year</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Same monthly averages projected forward. Nothing here models growth or seasonality.</caption>
+          <thead>
+            <tr><th scope="col">Period</th><th scope="col">Long-form</th><th scope="col">Shorts</th><th scope="col">Gross</th><th scope="col">Withholding</th><th scope="col">Net</th></tr>
+          </thead>
+          <tbody id="period-body">
+            <tr hidden><td colspan="6">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">Quarter = 3 months, year = 12 months of the same average. Real channels swing 30–50% between Q4 and January.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+  </div>
+
+  <div class="wrap prose section">
+    <h2 id="what">What this tool does</h2>
+    <p>This calculator answers one question in several forms: <em>given these view counts and these RPMs, how much ad money should arrive, and what does that look like after tax?</em> YouTube pays creators from two very different pools, so the tool keeps long-form and Shorts separate instead of averaging them into a single misleading number, and then adds them into a blended RPM that you can compare with other channels.</p>
+    <p>It is built for the decisions creators actually face:</p>
+    <ul>
+      <li><strong>Format choice.</strong> Is a week of editing one 12-minute video worth more than five Shorts? The revenue mix bar shows the answer immediately once you enter both view counts.</li>
+      <li><strong>Niche selection.</strong> Before committing to a channel, test the RPM a niche usually commands and see what view volume would be needed to hit a monthly target.</li>
+      <li><strong>Income planning.</strong> Convert a monthly average into a yearly figure you can put next to rent, savings, or a freelance rate.</li>
+      <li><strong>Deal benchmarking.</strong> Sponsorship offers are often priced against ad revenue; knowing your RPM tells you what a brand is buying on top of.</li>
+    </ul>
+    <p>Every figure is an estimate built from the RPM you supply. The tool does not connect to your channel and does not read private analytics — you copy the numbers from YouTube Studio, and the math happens locally in this page.</p>
+
+    <h2 id="formula">Formula and methodology</h2>
+    <p>The core arithmetic is deliberately simple, because the uncertainty lives in the inputs, not the multiplication:</p>
+    <div class="formula">Ad revenue        = (views ÷ 1,000) × RPM
+Long-form revenue = (long-form views ÷ 1,000) × long-form RPM
+Shorts revenue    = (Shorts views ÷ 1,000) × Shorts RPM
+Gross             = long-form revenue + Shorts revenue
+Blended RPM       = (gross ÷ total views) × 1,000
+Net               = gross × (1 − tax rate)</div>
+    <p>Where the RPMs come from matters more than the formula, so here is the chain behind them.</p>
+    <h3>Long-form: 55% of net ad revenue</h3>
+    <p>For long-form videos, YouTube's Partner Program pays the creator 55% of the net ad revenue attributable to that video, and keeps 45%. "Net" means after the AdSense revenue share and any fees, so the creator's share of the advertiser's gross CPM is roughly 55% of it. A video with a $10 advertiser CPM does not produce $10 per 1,000 views for the channel; it produces something closer to $5.50 per 1,000 <em>monetized playbacks</em>, and less once non-monetized views are included.</p>
+    <h3>Shorts: 45% of a pooled creator share</h3>
+    <p>Shorts ad revenue is not attributed per video. Ads shown in the Shorts feed go into a pool; YouTube takes 55%, and the remaining 45% is divided among eligible creators according to their share of total Shorts views. Music-licensed Shorts contribute less to the pool, which is one reason two channels with identical view counts can report different Shorts RPMs. Typical creator-reported Shorts RPM sits between $0.01 and $0.10 per 1,000 views, with finance and Q4 inventory occasionally above $0.15.</p>
+    <h3>CPM versus RPM</h3>
+    <p>The distinction trips up almost everyone, so the converter repeats it in numbers:</p>
+    <div class="formula">Playback-based CPM = advertiser spend ÷ (monetized playbacks ÷ 1,000)
+RPM                ≈ CPM × 0.55 × (monetized playbacks ÷ total views)</div>
+    <p>RPM is always the smaller number because it is spread across every view, including the ones that showed no ad at all. A channel with a $12 CPM, 55% monetized playbacks, and the 55% creator share lands at roughly $3.63 RPM. This is why a "great CPM" can still produce a modest payout: the denominators differ.</p>
+    <h3>What the tax line is and is not</h3>
+    <p>The withholding field is an input you control, not a prediction. For most non-US creators, Google withholds US tax on revenue earned from US viewers at 24% (or 30% without a valid tax treaty claim), while local income tax and self-employment contributions are handled in your own country. US creators see no Google withholding but still owe federal and state income tax plus 15.3% self-employment tax. Set the field to your blended effective rate — a common starting point is 15–25% outside the US and 25–30% inside it — and treat the net figure as a planning buffer, not a tax return.</p>
+    <h3>Reference ranges used in this page</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Creator-reported RPM ranges, long-form, USD per 1,000 views. Observational, not official; individual channels vary widely.</caption>
+        <thead><tr><th scope="col">Niche</th><th scope="col">Typical RPM</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Personal finance / business</td><td class="num">$8–$25</td><td>Highest advertiser demand; US-heavy audiences push the top end.</td></tr>
+          <tr><td>Software / tech reviews</td><td class="num">$5–$12</td><td>Strong B2B ad inventory.</td></tr>
+          <tr><td>Education / how-to</td><td class="num">$4–$8</td><td>Stable year-round.</td></tr>
+          <tr><td>Health / fitness</td><td class="num">$3–$8</td><td>Advertiser-sensitive; limited-ads risk on some topics.</td></tr>
+          <tr><td>Gaming</td><td class="num">$1–$3.50</td><td>Huge volume, cheaper inventory.</td></tr>
+          <tr><td>Vlogs / entertainment</td><td class="num">$1–$3</td><td>Broad audience, low intent.</td></tr>
+          <tr><td>Music / kids content</td><td class="num">$0.50–$2</td><td>Kids content often has no personalised ads.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Geography moves these ranges by a factor of three to ten. A US, UK, Canadian, Australian, or German view is worth far more than a view from a market with lower advertiser competition, and a channel's audience-country mix is usually more predictive of RPM than its topic alone.</p>
+
+    <h2 id="examples">Examples and how to read the results</h2>
+    <div class="example">
+      <h3>Example 1 — Gaming channel, long-form plus a Shorts habit</h3>
+      <p>180,000 long-form views a month at a $2.20 RPM gives <span class="num">$396</span>. 2,400,000 Shorts views at $0.06 gives <span class="num">$144</span>. Total gross is <span class="num">$540</span> a month, or about <span class="num">$6,480</span> a year before tax. The blended RPM is $0.21 per 1,000 views — a number that looks alarming until you notice that 93% of the views came from Shorts.</p>
+      <p><strong>How to read it:</strong> the mix bar shows Shorts earning 27% of revenue from 93% of views. If the Shorts take three hours a week to produce and the long-form videos take fifteen, the long-form hour is earning far more per hour of work — that is the decision this page is for.</p>
+    </div>
+    <div class="example">
+      <h3>Example 2 — Finance channel with a small, valuable audience</h3>
+      <p>90,000 long-form views at a $14.00 RPM produces <span class="num">$1,260</span> a month. 300,000 Shorts views at $0.12 adds <span class="num">$36</span>. Gross is <span class="num">$1,296</span> a month, roughly <span class="num">$15,552</span> a year, and the blended RPM is $1.08 despite the high long-form RPM, because the Shorts dilute the average.</p>
+      <p><strong>How to read it:</strong> a quarter of the views of Example 1 produces more than twice the revenue. The blended RPM of $3.32 is what the channel is actually worth per view; when people say "choose a profitable niche", this is the arithmetic they mean.</p>
+    </div>
+    <div class="example">
+      <h3>Example 3 — Shorts-first channel testing $1,000 a month</h3>
+      <p>12,000,000 Shorts views at $0.05 yields <span class="num">$600</span>, plus 25,000 long-form views at $3.00 for <span class="num">$75</span>. Gross is <span class="num">$675</span> a month. To reach $1,000 a month at that Shorts RPM the channel needs about 20 million Shorts views monthly.</p>
+      <p><strong>How to read it:</strong> the required-volume idea is the useful part. Divide your monthly target by the RPM and multiply by 1,000 — that is the view count the format has to deliver, and it tells you quickly whether a plan is realistic. At a Shorts RPM of $0.05, $1,000 a month needs about 20 million Shorts views.</p>
+    </div>
+
+    <h2 id="limits">Limitations and edge cases</h2>
+    <ul>
+      <li><strong>Ad revenue only.</strong> Channel memberships, Super Chat, Super Thanks, YouTube Shopping, Premium revenue attribution, and brand deals are excluded. For many mid-size channels these exceed ad revenue, so the estimate can understate real income by half.</li>
+      <li><strong>A single RPM hides a wide distribution.</strong> Your RPM is an average across videos, countries, and months. A channel that averages $4 may have videos at $0.80 and others at $12; planning on the average is reasonable, predicting a single video from it is not.</li>
+      <li><strong>Seasonality is real.</strong> Advertiser budgets concentrate in Q4. Many channels see RPM rise 30–50% in November and December and fall back sharply in January, so a December screenshot extrapolated to a year overestimates by a noticeable margin.</li>
+      <li><strong>Limited ads and demonetisation.</strong> Videos flagged as limited-ads (profanity in the first 30 seconds, sensitive topics, graphic content) earn a fraction of the estimate. The calculator assumes every view is fully monetizable, which is optimistic.</li>
+      <li><strong>Shorts pool volatility.</strong> The Shorts creator pool depends on total platform ad revenue and music licensing shares, so Shorts RPM can move without any change in your channel.</li>
+      <li><strong>Currency and rounding.</strong> YouTube reports revenue in your payment currency; conversions and the $100 payment threshold are not modelled here.</li>
+      <li><strong>Tax is a placeholder.</strong> Withholding depends on your tax residency, treaty status, and whether a W-8BEN or W-9 is on file. The net line is a buffer, not an obligation.</li>
+    </ul>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What is the difference between RPM, CPM, and playback-based CPM?</summary>
+        <div>
+          <p>CPM is what an advertiser pays per 1,000 ad impressions. Playback-based CPM is advertiser spend divided by 1,000 monetized playbacks, which is closer to what a creator sees before YouTube's 45% cut. RPM is your actual revenue divided by 1,000 total views, including views that earned nothing.</p>
+          <p>RPM is always lower than CPM, and it is the only one of the three that predicts your payout. If someone quotes a CPM to impress you, ask for the RPM.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Why is my Shorts RPM so much lower than long-form?</summary>
+        <div>
+          <p>Shorts revenue comes from ads shown between Shorts in the feed, split into a creator pool that YouTube divides 45% to creators and 55% to YouTube, then allocated by each creator's share of views. A single Shorts view is a few seconds long and often skipped, so the ad money behind it is a fraction of a long-form view.</p>
+          <p>Typical Shorts RPM is $0.01–$0.10 per 1,000 views versus $1–$25 for long-form, depending on niche and audience country. A Shorts view is worth roughly 1–3% of a long-form view in ad terms — which does not make Shorts worthless, because they are usually far cheaper to produce and they feed subscribers into the long-form library.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How many views do I need to earn $1,000 a month?</summary>
+        <div>
+          <p>Divide 1,000 by your blended RPM, then multiply by 1,000. At a blended RPM of $2.00 you need 500,000 views a month; at $5.00 you need 200,000; at $0.08 (Shorts-heavy) you need 12.5 million.</p>
+          <p>Use the blended RPM shown in the results panel to test your own mix, and remember that RPM moves with season, audience country, and ad load — so treat the answer as an order of magnitude, not a target to the nearest view.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="related">Related tools</h2>
+    <ul class="related">
+      <li><a href="sponsor-rate-calculator.html"><strong>Sponsorship Rate Calculator</strong><span>Price the brand deal that sits on top of these ad numbers.</span></a></li>
+      <li><a href="freelance-margin-tax-calculator.html"><strong>Freelance Net Margin &amp; Tax Reserve</strong><span>See what the same revenue leaves after fees, withholding and tax.</span></a></li>
+      <li><a href="video-aspect-bitrate.html"><strong>Video File Size Calculator</strong><span>Estimate export size and upload time for 1080p, 4K, and vertical Shorts.</span></a></li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+      <p>Free, ad-supported calculators for creators, freelancers, and anyone who would rather check the math than trust a headline number.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="youtube-rpm-calculator.html">YouTube RPM calculator</a></li>
+        <li><a href="sponsor-rate-calculator.html">Sponsorship rate</a></li>
+        <li><a href="freelance-margin-tax-calculator.html">Freelance net margin</a></li>
+        <li><a href="timezone-planner.html">Timezone planner</a></li>
+        <li><a href="video-aspect-bitrate.html">Video file size</a></li>
+        <li><a href="password-entropy-tool.html">Password entropy</a></li>
+        <li><a href="kpop-goods-customs-calculator.html">K-pop goods customs</a></li>
+        <li><a href="kfood-menu-allergy-guide.html">K-food allergy card</a></li>
+        <li><a href="kbeauty-routine-ingredient-checker.html">K-beauty ingredient checker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> KitLedger. All calculations run on your device.</span>
+    <span>Not financial, tax, or legal advice.</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var ids = ['lf-views', 'lf-rpm', 'sh-views', 'sh-rpm', 'tax-rate'];
+
+  function money(n) { return TB.money(n); }
+  function money2(n) { return TB.money(n, 2); }
+
+  function cpmRpm() {
+    var cpm = TB.val('cpm-in');
+    var share = TB.val('mon-share');
+    var rpm = cpm * 0.55 * (share / 100);
+    var out = document.getElementById('cpm-result');
+    if (out) out.textContent = 'Estimated RPM: ' + money2(rpm) + ' per 1,000 views (CPM ' + money2(cpm) + ' × 55% creator share × ' + TB.num(share) + '% monetised playbacks).';
+    return rpm;
+  }
+
+  function render() {
+    var lfViews = Math.max(0, TB.val('lf-views'));
+    var lfRpm = Math.max(0, TB.val('lf-rpm'));
+    var shViews = Math.max(0, TB.val('sh-views'));
+    var shRpm = Math.max(0, TB.val('sh-rpm'));
+    var taxRate = Math.min(60, Math.max(0, TB.val('tax-rate')));
+
+    var lfRev = lfViews / 1000 * lfRpm;
+    var shRev = shViews / 1000 * shRpm;
+    var gross = lfRev + shRev;
+    var totalViews = lfViews + shViews;
+    var blended = totalViews > 0 ? gross / totalViews * 1000 : 0;
+    var tax = gross * taxRate / 100;
+    var net = gross - tax;
+
+    document.getElementById('out-gross-month').textContent = money(gross);
+    document.getElementById('out-net-sub').textContent =
+      taxRate > 0 ? 'After ' + TB.num(taxRate, taxRate % 1 ? 1 : 0) + '% withholding: ' + money(net) + ' per month' : 'No withholding applied (gross view)';
+    document.getElementById('out-lf').textContent = money(lfRev);
+    document.getElementById('out-sh').textContent = money(shRev);
+    document.getElementById('out-blended').textContent = money2(blended);
+    document.getElementById('out-gross-year').textContent = money(gross * 12);
+    document.getElementById('out-views').textContent = TB.num(totalViews);
+    document.getElementById('out-per-1k').textContent = money2(blended);
+    document.getElementById('out-per-view').textContent = totalViews > 0 ? '$' + (gross / totalViews).toFixed(4) : '$0.0000';
+    document.getElementById('out-tax').textContent = money(tax);
+    document.getElementById('out-net-year').textContent = money(net * 12);
+
+    var lfPct = gross > 0 ? (lfRev / gross * 100) : 0;
+    var shPct = gross > 0 ? 100 - lfPct : 0;
+    document.getElementById('mix-lf').style.width = lfPct.toFixed(1) + '%';
+    document.getElementById('mix-sh').style.width = shPct.toFixed(1) + '%';
+    document.getElementById('mix-text').textContent = gross > 0
+      ? 'Long-form ' + TB.num(lfPct) + '% · Shorts ' + TB.num(shPct) + '%'
+      : 'Enter views to see the split';
+
+    var body = document.getElementById('period-body');
+    var rows = [
+      ['1 month', 1],
+      ['3 months', 3],
+      ['12 months', 12]
+    ];
+    var html = '';
+    for (var i = 0; i < rows.length; i++) {
+      var m = rows[i][1];
+      html += '<tr><td>' + rows[i][0] + '</td><td class="num">' + money(lfRev * m) + '</td><td class="num">' + money(shRev * m) +
+        '</td><td class="num">' + money(gross * m) + '</td><td class="num">' + money(tax * m) + '</td><td class="num"><strong>' + money(net * m) + '</strong></td></tr>';
+    }
+    body.innerHTML = html;
+  }
+
+  TB.on(ids, render);
+  TB.on(['cpm-in', 'mon-share'], cpmRpm);
+
+  var apply = document.getElementById('apply-cpm');
+  if (apply) {
+    apply.addEventListener('click', function () {
+      var rpm = cpmRpm();
+      var input = document.getElementById('lf-rpm');
+      input.value = rpm.toFixed(2);
+      render();
+      input.focus();
+    });
+  }
+
+  cpmRpm();
+  render();
+})();
+</script>
+</body>
+</html>

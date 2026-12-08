@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korean Food Allergy &amp; Spice Card Generator | KitLedger</title>
+<meta name="description" content="Build a Korean allergy and diet card to show restaurant staff, and look up 48 Korean dishes by heat level (0–5), hidden allergens (soy, shellfish, fish sauce, wheat, sesame) and whether one person can order.">
+<link rel="canonical" href="https://kitledger-app.github.io/kfood-menu-allergy-guide.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KitLedger">
+<meta property="og:title" content="Korean Food Spice Level &amp; Allergy Card Generator">
+<meta property="og:description" content="A big Korean-first card to show your server, plus a 48-dish guide to heat, hidden ingredients and one-person portions.">
+<meta property="og:url" content="https://kitledger-app.github.io/kfood-menu-allergy-guide.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080c16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 20.5 16 9l8 11.5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<!-- Google AdSense: after your site is approved, paste the loader here, once per page:
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+     Then replace each <aside class="ad-slot"> body with your ad unit code. -->
+<style>
+  .kf-card{background:#fff;color:#0b1220;border:1px solid #d8dee9;border-radius:14px;padding:20px;box-shadow:0 8px 22px -14px rgba(11,18,32,.45)}
+  .kf-card p{margin:0}
+  .kf-title{font-size:1.4rem;font-weight:800;letter-spacing:-.01em;color:#0b1220;line-height:1.25}
+  .kf-title-en{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6b7280;margin:2px 0 14px!important}
+  .kf-dish{font-size:1rem;font-weight:700;color:#1d4ed8;background:#eef2ff;border-radius:8px;padding:6px 10px;margin:0 0 14px!important;display:inline-block}
+  .kf-row{margin:0 0 12px}
+  .kf-ko{font-size:1.2rem;line-height:1.45;font-weight:650;color:#0b1220}
+  .kf-en{font-size:.78rem;line-height:1.4;color:#5b6577;margin-top:2px!important}
+  .kf-row.item .kf-ko{font-size:1.25rem}
+  .kf-row.item{margin-bottom:8px}
+  .kf-row.warn{background:#fff4e6;border-left:4px solid #d97706;border-radius:6px;padding:9px 11px}
+  .kf-row.head .kf-ko{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:#6b7280;font-weight:700}
+  .kf-row.thanks .kf-ko{font-size:1rem;color:#374151}
+  .kf-overlay{position:fixed;inset:0;z-index:300;background:#0b1220;overflow:auto;padding:14px}
+  .kf-overlay[hidden]{display:none}
+  .kf-overlay .kf-card{width:100%;max-width:780px;margin:0 auto 14px;padding:24px}
+  .kf-overlay .kf-title{font-size:1.8rem}
+  .kf-overlay .kf-ko{font-size:clamp(1.5rem,4.6vw,2.3rem)}
+  .kf-overlay .kf-row.item .kf-ko{font-size:clamp(1.6rem,5vw,2.5rem)}
+  .kf-overlay .kf-en{font-size:clamp(.85rem,2.2vw,1.05rem);color:#4b5563}
+  .kf-overlay-actions{max-width:780px;margin:0 auto;display:flex;gap:10px;justify-content:flex-end;padding-bottom:20px}
+  .kf-table td:first-child{white-space:normal;min-width:210px}
+  .kf-table td:nth-child(3){white-space:normal;min-width:170px}
+  .kf-sub{display:block;font-size:.82rem;color:var(--text-muted);margin-top:1px}
+  .kf-note{display:block;font-size:.78rem;color:var(--text-muted);margin-top:3px;line-height:1.45}
+  .kf-dots{font-family:var(--mono);letter-spacing:2px;color:#e0620d;font-size:.95rem}
+  .kf-heatnum{display:block;font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+  @media print{
+    body *{visibility:hidden}
+    #kf-card,#kf-card *{visibility:visible}
+    #kf-card{position:absolute;left:0;top:0;width:100%;border:0;box-shadow:none}
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Korean Food Spice Level & Allergy Card Generator","url":"https://kitledger-app.github.io/kfood-menu-allergy-guide.html","applicationCategory":"TravelApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Generate a Korean-language card showing restaurant staff your food allergies, diet and spice limit, and browse 48 Korean dishes by heat level, key allergens and one-person portion availability.","dateModified":"2026-12-08","inLanguage":"en"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can I really show a phone screen to a server in a Korean restaurant?","acceptedAnswer":{"@type":"Answer","text":"Yes. Showing a written card is common and it works better than speaking, because the Korean wording is unambiguous and the server can read it at arm's length in a noisy room. Keep the card open at full screen, hand the phone over only if you are comfortable doing so, and expect the server to read the ingredient list aloud to the kitchen. For a serious allergy, also ask to speak to the manager (사장님, sajang-nim) and show the card again."}},
+{"@type":"Question","name":"What does the 0–5 spice number mean, and is it Scoville?","acceptedAnswer":{"@type":"Answer","text":"It is a relative scale, not Scoville units. Level 3 is the heat of an ordinary Korean instant noodle soup, the everyday benchmark most travellers already know; 0 means no chilli at all, 1 a hint, 2 a gentle red broth, 4 very hot and 5 extreme. A dish can move one level between restaurants, so treat the number as a starting point and use the medium and extra-spicy lines on the card to set the level explicitly."}},
+{"@type":"Question","name":"Why is there fish sauce or shrimp in kimchi, and where else does shellfish hide?","acceptedAnswer":{"@type":"Answer","text":"Traditional kimchi is salted and seasoned with fish sauce and salted shrimp, and restaurants buy kimchi in bulk rather than making it to order, so the same jar is used across the menu. Shellfish also appears in kimchi stew, seafood pancakes, jjamppong, sundubu and bean-paste stew (clam broth), and in the dipping sauce served with lettuce wraps, which usually contains fermented seafood. Ask about the side dishes too, because banchan are shared and refilled from a common container."}},
+{"@type":"Question","name":"Do I have to order two portions to eat alone in Korea?","acceptedAnswer":{"@type":"Answer","text":"Not everywhere, but at table-grill restaurants and in many stew and barbecue places the minimum is two portions, and some charge a small single-diner surcharge. Solo-friendly categories exist in every neighbourhood: soup and rice places, noodle shops, snack shops and department-store food halls. The explorer on this page marks 33 of its 48 dishes as available in a single portion; filter for them before you choose a restaurant."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="youtube-rpm-calculator.html">YouTube RPM</a>
+      <a href="sponsor-rate-calculator.html">Sponsor Rate</a>
+      <a href="freelance-margin-tax-calculator.html">Net Margin</a>
+      <a href="timezone-planner.html">Timezone</a>
+      <a href="video-aspect-bitrate.html">Video Size</a>
+      <a href="password-entropy-tool.html">Password</a>
+      <a href="kpop-goods-customs-calculator.html">K-Pop Duty</a>
+      <a href="kfood-menu-allergy-guide.html" aria-current="page">K-Food Guide</a>
+      <a href="kbeauty-routine-ingredient-checker.html">K-Beauty Checker</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span class="theme-icon-light" aria-hidden="true">☾</span><span class="theme-icon-dark" aria-hidden="true">☀</span>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span>Korean Food Spice &amp; Allergy Card</nav>
+    <h1>Korean Food Spice &amp; Allergy Card Generator</h1>
+    <p class="lede">Build a card in Korean that your server can read from across the table, and look up 48 everyday Korean dishes by heat level, hidden allergens and whether a single person can order them.</p>
+    <div class="meta-row">
+      <span class="badge badge-accent">48 dishes · 0–5 heat scale</span>
+      <span class="badge">Checked December 2026</span>
+      <span class="badge badge-good">No sign-up · runs offline</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="card" aria-labelledby="build-heading">
+        <h2 class="panel-title" id="build-heading">1 · What you cannot eat</h2>
+        <p class="hint" style="margin:-8px 0 16px">Tick everything that applies. The card says these in Korean, in the plainest possible words, so nothing depends on your pronunciation.</p>
+
+        <div class="grid-2">
+          <div>
+            <h3 class="field-label" style="margin-top:0">Allergies</h3>
+            <div class="check-row"><input id="no-pork" type="checkbox"><label for="no-pork" style="margin:0;font-weight:500">Pork <span class="kf-sub" style="display:inline">돼지고기</span></label></div>
+            <div class="check-row"><input id="no-beef" type="checkbox"><label for="no-beef" style="margin:0;font-weight:500">Beef <span class="kf-sub" style="display:inline">소고기</span></label></div>
+            <div class="check-row"><input id="no-shellfish" type="checkbox"><label for="no-shellfish" style="margin:0;font-weight:500">Shellfish <span class="kf-sub" style="display:inline">갑각류·조개류</span></label></div>
+            <div class="check-row"><input id="no-fish" type="checkbox"><label for="no-fish" style="margin:0;font-weight:500">Fish <span class="kf-sub" style="display:inline">생선</span></label></div>
+            <div class="check-row"><input id="no-nuts" type="checkbox"><label for="no-nuts" style="margin:0;font-weight:500">Peanuts &amp; tree nuts <span class="kf-sub" style="display:inline">땅콩·견과류</span></label></div>
+            <div class="check-row"><input id="no-egg" type="checkbox"><label for="no-egg" style="margin:0;font-weight:500">Egg <span class="kf-sub" style="display:inline">달걀</span></label></div>
+            <div class="check-row"><input id="no-dairy" type="checkbox"><label for="no-dairy" style="margin:0;font-weight:500">Dairy <span class="kf-sub" style="display:inline">유제품</span></label></div>
+            <div class="check-row"><input id="no-wheat" type="checkbox"><label for="no-wheat" style="margin:0;font-weight:500">Wheat &amp; gluten <span class="kf-sub" style="display:inline">밀가루·글루텐</span></label></div>
+            <div class="check-row"><input id="no-soy" type="checkbox"><label for="no-soy" style="margin:0;font-weight:500">Soy <span class="kf-sub" style="display:inline">대두·간장</span></label></div>
+            <div class="check-row"><input id="no-sesame" type="checkbox"><label for="no-sesame" style="margin:0;font-weight:500">Sesame <span class="kf-sub" style="display:inline">참깨·들기름</span></label></div>
+          </div>
+          <div>
+            <h3 class="field-label" style="margin-top:0">Diet</h3>
+            <div class="check-row"><input id="diet-vegetarian" type="checkbox"><label for="diet-vegetarian" style="margin:0;font-weight:500">Vegetarian <span class="kf-sub" style="display:inline">채식</span></label></div>
+            <div class="check-row"><input id="diet-vegan" type="checkbox"><label for="diet-vegan" style="margin:0;font-weight:500">Vegan <span class="kf-sub" style="display:inline">비건</span></label></div>
+            <div class="check-row"><input id="diet-halal" type="checkbox"><label for="diet-halal" style="margin:0;font-weight:500">Halal <span class="kf-sub" style="display:inline">할랄</span></label></div>
+            <div class="check-row"><input id="no-alcohol" type="checkbox"><label for="no-alcohol" style="margin:0;font-weight:500">No alcohol in cooking <span class="kf-sub" style="display:inline">술·조리주</span></label></div>
+            <div class="check-row"><input id="no-cilantro" type="checkbox"><label for="no-cilantro" style="margin:0;font-weight:500">No cilantro or cucumber <span class="kf-sub" style="display:inline">고수·오이</span></label></div>
+
+            <h3 class="field-label" style="margin-top:18px">Spice level</h3>
+            <div class="field" style="margin-bottom:0">
+              <label for="spice-level" class="sr-only">How much spice you can take</label>
+              <select id="spice-level">
+                <option value="none">No spice at all</option>
+                <option value="mild">Mild only</option>
+                <option value="medium" selected>Medium is fine</option>
+                <option value="extra">Extra spicy is fine</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:16px">
+          <label for="party-size">How many people are eating</label>
+          <select id="party-size">
+            <option value="1" selected>1 person — ask about a single portion</option>
+            <option value="2">2 people</option>
+            <option value="3">3 people</option>
+            <option value="4">4 or more people</option>
+          </select>
+          <p class="hint">At table-grill restaurants and many stew houses the minimum order is two portions, so a solo diner needs to ask first.</p>
+        </div>
+
+        <p class="note note-warn" style="margin-top:16px">This card states what you cannot eat — it cannot certify what a kitchen does. Restaurants cook in shared pans and change recipes without notice. Read the <a href="#limits">limitations section</a> before relying on it for a severe allergy.</p>
+      </section>
+
+      <section class="card" aria-labelledby="card-heading" aria-live="polite">
+        <h2 class="panel-title" id="card-heading">2 · Show this to your server</h2>
+        <div class="kf-card" id="kf-card"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="kf-full" type="button">Full screen</button>
+          <button class="btn" type="button" data-copy="kf-copy">Copy Korean + English</button>
+          <button class="btn" id="kf-print" type="button">Print</button>
+        </div>
+        <textarea id="kf-copy" class="sr-only" readonly aria-hidden="true"></textarea>
+        <p class="hint">“Full screen” turns the phone into a sign. The card stays Korean-first with a small English line underneath, so the server reads the Korean and you can follow along.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+  </div>
+
+  <div class="wrap section">
+    <div class="card">
+      <h2 class="mt-0" id="menu-heading">3 · Browse the 48-dish heat and ingredient map</h2>
+      <p class="lede" style="margin-bottom:18px">Search by name or ingredient, cap the heat, and remove the things you cannot eat. Every dish also says whether one person can order it.</p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="kf-search">Search</label>
+          <input id="kf-search" type="search" placeholder="kimchi, bibimbap, 김치, tofu…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="kf-heat">Maximum heat</label>
+          <select id="kf-heat">
+            <option value="5" selected>Any heat (0–5)</option>
+            <option value="0">No heat at all (0)</option>
+            <option value="1">Up to mild (1)</option>
+            <option value="2">Up to medium (2)</option>
+            <option value="3">Up to spicy (3)</option>
+            <option value="4">Up to very spicy (4)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="chips-label">Leave out</span>
+        <div class="chips" id="kf-chips" role="group" aria-labelledby="chips-label">
+          <button class="chip" type="button" data-ex="pork" aria-pressed="false">No pork</button>
+          <button class="chip" type="button" data-ex="beef" aria-pressed="false">No beef</button>
+          <button class="chip" type="button" data-ex="shellfish" aria-pressed="false">No shellfish</button>
+          <button class="chip" type="button" data-ex="fish" aria-pressed="false">No fish</button>
+          <button class="chip" type="button" data-ex="egg" aria-pressed="false">No egg</button>
+          <button class="chip" type="button" data-ex="dairy" aria-pressed="false">No dairy</button>
+          <button class="chip" type="button" data-ex="wheat" aria-pressed="false">No wheat</button>
+          <button class="chip" type="button" data-ex="soy" aria-pressed="false">No soy</button>
+          <button class="chip" type="button" data-ex="sesame" aria-pressed="false">No sesame</button>
+          <button class="chip" type="button" data-ex="nuts" aria-pressed="false">No nuts</button>
+          <button class="chip" type="button" data-ex="meat" aria-pressed="false">No meat or seafood</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="check-row" style="margin-top:4px">
+          <input id="kf-solo" type="checkbox">
+          <label for="kf-solo" style="margin:0;font-weight:500">One-person portions only</label>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="kf-sort" class="sr-only">Sort the list</label>
+          <select id="kf-sort">
+            <option value="heat-asc">Sort: mildest first</option>
+            <option value="heat-desc">Sort: hottest first</option>
+            <option value="name">Sort: A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="hint" id="kf-count" aria-live="polite" style="margin-top:14px">—</p>
+
+      <div class="table-wrap" style="margin-top:8px">
+        <table class="kf-table">
+          <caption>Heat is a relative 0–5 scale; level 3 is an ordinary Korean instant noodle soup. “Contains” lists the allergens usually present — see the methodology for what a standard recipe can hide.</caption>
+          <thead>
+            <tr><th scope="col">Dish</th><th scope="col">Heat</th><th scope="col">Contains</th><th scope="col">Portion</th><th scope="col"><span class="sr-only">Put this dish on the card</span></th></tr>
+          </thead>
+          <tbody id="kf-body"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="kf-empty" hidden>No dish matches all of those filters. Remove one and try again — very few Korean dishes are both meat-free and shellfish-free, for example.</p>
+      <p class="hint">Portion column: <strong>Solo OK</strong> means a single serving is normally sold; <strong>2+ portions</strong> means the restaurant expects a two-portion minimum; <strong>Side</strong> means it is a shared side dish rather than a meal. Press <strong>Card</strong> on a row to put that dish into the card above.</p>
+    </div>
+  </div>
+
+  <div class="wrap prose section">
+    <h2 id="what">What this tool does, and why a card beats a sentence</h2>
+    <p>A Korean menu tells you the name of a dish and its price. It does not tell you that the kimchi was seasoned with salted shrimp, that the bean-paste stew was built on a clam broth, that the fish cake in the rice roll contains wheat, or that the “vegetable” side dish was finished with sesame oil. For most travellers that is a charming surprise. For someone with a shellfish allergy, a soy intolerance, a halal diet or a low spice ceiling, it is the moment a good trip turns into a bad evening.</p>
+    <p>This page has two halves, both aimed at that moment. The first is a <strong>card you show rather than say</strong>. You tick what you cannot eat, how much heat you can take and how many people are eating; the page writes it in Korean, large enough to read from across a table, with a small English line underneath so you can follow the conversation. One button copies the whole text, another turns the screen into a plain sign. The second is a <strong>map of 48 everyday dishes</strong>: heat from 0 to 5, the allergens usually present, and whether one person can order the dish at all.</p>
+    <p>The card exists because speaking is the weakest link in the chain. Asking for “no pork” in a loud restaurant, in a second language, through a mask, with a train going past outside, is a coin flip: the server may hear “no fork”, may nod politely without understanding, or may answer a question you did not ask. A written Korean sentence removes accent, volume and background noise from the exchange. It also removes the temptation to soften your request in order to be polite — the sentence says what it says, and you can point at the line you mean.</p>
+    <p>Three design choices follow from that. The Korean comes first and the English second, because the card is for the person reading it, not for you. The wording is deliberately blunt — “I cannot eat this” rather than “I would prefer to avoid” — because a kitchen needs a yes or no decision, not a preference. And nothing is sent anywhere: the card is assembled by a few hundred lines of JavaScript in this page, which means it works in a basement restaurant with no signal, which is exactly where you will need it.</p>
+    <p>What the page will not do is promise you a safe meal. It can tell you that kimchi usually contains fish sauce and that a single order is refused at some barbecue restaurants; it cannot see the kitchen, read the supplier's label on a tub of kimchi, or guarantee that the pan was wiped. That limit is not a disclaimer bolted on at the end — it shapes the advice in every section below, including <a href="#limits">the one about cross-contamination</a>.</p>
+
+    <h2 id="spice">How the 0–5 heat index is built (and what it is not)</h2>
+    <p>Korean heat is usually described in words — 순한 맛, 보통, 아주 매운 맛 — and words do not travel. The index here puts a number on it, anchored to something a visitor has probably already eaten: <strong>level 3 is the heat of an ordinary Korean instant noodle soup</strong>, the kind sold in every convenience store. It is a plain-language benchmark, not any brand's product, and it is the level most Koreans mean by “spicy” in ordinary conversation.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Distribution of the 48 dishes on this page. Two thirds of the list sits at level 2 or below, which is the single most useful fact for a nervous first trip.</caption>
+        <thead><tr><th scope="col">Level</th><th scope="col">What it feels like</th><th scope="col">Typical dishes</th><th scope="col">Dishes at this level</th></tr></thead>
+        <tbody>
+          <tr><td>0 · No heat</td><td>No chilli, no pepper powder; savoury and often mild-sweet</td><td>Seolleongtang, galbitang, jajangmyeon, kimbap</td><td>14</td></tr>
+          <tr><td>1 · Mild</td><td>A hint of chilli as seasoning, or gochujang used sparingly</td><td>Doenjang jjigae, japchae, mandu, kalguksu</td><td>11</td></tr>
+          <tr><td>2 · Medium</td><td>A spoon of gochujang in a stew; red broth that is gentler than it looks</td><td>Bibimbap, jjamppong, cheonggukjang, makguksu</td><td>7</td></tr>
+          <tr><td>3 · Spicy</td><td>The everyday benchmark: instant noodle soup, tteokbokki, kimchi jjigae</td><td>Tteokbokki, dakgalbi, yangnyeom chicken, jeyuk bokkeum</td><td>13</td></tr>
+          <tr><td>4 · Very spicy</td><td>Sharp and persistent; sweat on the forehead, milk on the table</td><td>Nakji bokkeum</td><td>1</td></tr>
+          <tr><td>5 · Extreme</td><td>Deliberately punishing; a challenge rather than a meal</td><td>Chicken feet, fire chicken</td><td>2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Four things move a dish up or down a level, and all four are why the number is a starting point rather than a measurement. <strong>Which chilli is used</strong>: gochujang is fermented, slightly sweet and comparatively gentle, while cheongyang chilli and chilli powder are sharp and immediate, so two restaurants can make the same stew at different levels. <strong>How much sugar and fat is in the bowl</strong>: tteokbokki tastes sweeter and therefore milder than its chilli content suggests, while a reduced stew concentrates the same chilli into a smaller volume. <strong>Where the heat is served</strong>: bibimbap arrives with gochujang on the side, so the dish is level 2 only if you add the whole spoonful; leave it off and it is a 0. <strong>What the restaurant is known for</strong>: a snack shop that competes on heat will push tteokbokki to a 4, while a family restaurant in the same neighbourhood serves a 2.</p>
+    <p>The index is deliberately not Scoville units. Scoville measures the concentration of capsaicin in a chilli, which is a laboratory fact about a pepper, not an experience of a dish: it says nothing about how much chilli went into the pot, how much sugar balanced it, or whether the broth is served at a rolling boil. A “15,000 SHU” number printed on a menu would look precise and mislead you more than this scale does.</p>
+    <p>The card uses the same scale in words rather than numbers, because a server cannot do anything with “level 2”. Choosing <em>no spice</em> produces the sentence “I cannot eat spicy food at all — no gochujang, no chilli powder, no cheongyang chilli”, which is a request a kitchen can act on. Choosing <em>mild</em> asks for “only very mild, just a little gochujang at most”, and <em>extra spicy</em> asks them to make it hotter. If you are unsure, order at 2 and ask for chilli on the side: adding heat at the table is easy, removing it is not.</p>
+
+    <h2 id="allergens">How the allergen data is built — and why “no pork” is not a simple question</h2>
+    <p>Each dish carries the allergens that a standard recipe usually contains: pork, beef, chicken, fish, shellfish, egg, dairy, wheat, buckwheat, soy, sesame and nuts. The list is deliberately short. It names ingredients a kitchen would recognise and a traveller can ask about, not every compound that might appear in a specific restaurant's version. Two rules shaped it: an ingredient is listed when it is <em>normally</em> part of the dish rather than an optional garnish, and where recipes genuinely diverge, the conservative reading wins.</p>
+    <p>The counts over the 48 dishes show where the difficulty actually is, and it is not where most visitors expect. <strong>Soy appears in 40 of the 48</strong> — soy sauce, soybean paste, tofu, and the fermented sauces that season almost everything. <strong>Wheat appears in 25</strong>, through noodles, dumpling skins, the batter on fried food, fish cake and gochujang. <strong>Fish appears in 14</strong> and <strong>shellfish in 10</strong>, mostly as fish sauce, salted shrimp and soup bases rather than as a visible piece of seafood. <strong>Egg appears in 19</strong>, usually as a garnish or in batter. <strong>Nuts appear in exactly one</strong> dish — a chestnut-stuffed chicken soup — which is the rare good news: a peanut or tree-nut allergy is comparatively easy to manage in Korea, while a soy or shellfish allergy is not.</p>
+    <p>The hidden ingredients are worth naming one by one, because they are the ones that cause accidents.</p>
+    <ul>
+      <li><strong>Fish sauce and salted shrimp in kimchi.</strong> Restaurant kimchi arrives in bulk from a supplier and is seasoned with fermented seafood. It appears as a side dish at almost every meal, inside kimchi stew, and in the dipping sauce for lettuce wraps. A shellfish allergy therefore reaches dishes that contain no visible shellfish at all.</li>
+      <li><strong>Anchovy and kelp broth.</strong> The default stock for soup, noodle soup and rice-cake soup is dried anchovy with kelp. It is invisible, it is not always mentioned on the menu, and it makes many otherwise vegetable dishes non-vegetarian.</li>
+      <li><strong>Clam broth in bean-paste and soft-tofu stews.</strong> Both are often built on clams rather than anchovies, which puts shellfish into two of the most vegetarian-looking dishes on any menu.</li>
+      <li><strong>Wheat in fish cake and gochujang.</strong> Flat fish cake in tteokbokki and fish-cake skewers in broth are wheat products, and gochujang itself is usually made with wheat, so a “rice cake” dish is not gluten-free.</li>
+      <li><strong>Sesame oil as a finishing oil.</strong> It is drizzled over rice rolls, namul side dishes and bibimbap, and is rarely listed as an ingredient. Eighteen of the 48 dishes list sesame for this reason.</li>
+      <li><strong>Soy sauce in the marinade.</strong> Bulgogi, galbi and most braised dishes are built on soy sauce, which also carries wheat in most Korean brands.</li>
+      <li><strong>Dairy, rarely but suddenly.</strong> Cheese appears on budae jjigae, on fried chicken and on fire chicken; butter occasionally finishes a pancake. Only three dishes list dairy, but the cheese versions are popular and easy to order by accident.</li>
+    </ul>
+    <p>Two honesty notes about the dataset. First, <strong>wheat and soy are under-counted by design</strong>: gochujang and soy sauce both usually contain wheat, but listing wheat on every dish that uses either would make the column meaningless. If you are strictly gluten-free, treat every dish with soy sauce or gochujang as containing wheat and use the card to ask about gluten-free soy sauce. Second, <strong>the list is a menu aid, not a label</strong>. Korea's mandatory allergen labelling applies to packaged and manufactured food; a restaurant menu is not required to declare the same list, and in practice most do not. That is the gap this page fills, and it is also the reason it can only ever be a first question rather than a final answer.</p>
+    <p>The explorer applies the same data as filters. Selecting “no shellfish”, a maximum heat of 3 and “one-person portions only” leaves 26 of the 48 dishes — a realistic shortlist for a solo traveller with a shellfish allergy. Selecting “no soy” instead leaves eight, and they are the plainest dishes on the list — grilled pork belly, beef-bone soup, cold buckwheat noodles and a few others — rather than the sauced and stir-fried dishes that make up most of it. When a filter returns almost nothing, that is information: it tells you the cuisine really is built on that ingredient, and that the card, not the list, is what will get you fed.</p>
+
+    <h2 id="examples">Three worked examples</h2>
+    <div class="example">
+      <h3>A solo traveller with a shellfish allergy, medium spice</h3>
+      <p><strong>What they tick:</strong> shellfish; medium spice; one person.</p>
+      <p><strong>What the explorer leaves:</strong> 26 dishes once shellfish is removed, heat capped at 3 and the one-person filter applied — bibimbap, bulgogi, seolleongtang, jajangmyeon and the rest of the mild and medium list. Kimchi jjigae, sundubu, jjamppong, haemul pajeon and kalguksu drop out, which is the correct answer: all five are built on shellfish or seafood stock.</p>
+      <p><strong>What the card says:</strong> “저는 아래 음식을 먹을 수 없습니다. • 갑각류·조개류” followed by the warning that even a trace is dangerous, then “보통 매운맛까지 괜찮습니다.” and “저는 혼자입니다. 1인분만 주문할 수 있나요?” The three questions ask what goes into the dish, whether it is also in the sauce and broth, and whether the kimchi or side dishes contain salted shrimp or shellfish — the last one is the question that catches most accidents.</p>
+      <p><strong>How to read it:</strong> the card is not a substitute for choosing well. Ordering bibimbap at a rice-and-soup restaurant is a safer bet than ordering it at a seafood pancake house where the same griddle and the same tongs are used all evening.</p>
+    </div>
+    <div class="example">
+      <h3>Two vegetarians, no spice at all</h3>
+      <p><strong>What they tick:</strong> vegetarian; no spice; two people.</p>
+      <p><strong>What the card says:</strong> the restriction line becomes “고기·생선·해산물” rather than a list of individual meats, with the softer warning “조금이라도 들어가지 않게 조리해 주세요”, then the no-spice line, then “저희는 2명입니다. 2인분으로 주문하겠습니다.” and the question “고기나 멸치 육수 대신 채소 육수로 만들 수 있나요?” — the question that matters most, because the broth is invisible.</p>
+      <p><strong>What to expect:</strong> only three of the 48 dishes are meat- and seafood-free as served, and none is reliably vegan, because egg appears in the noodles and fish sauce in the kimchi. Bibimbap without beef and japchae without beef are the realistic orders, both of which need the card to be honoured. Temple food restaurants, where the whole kitchen is vegetarian, are the reliable option and are worth searching for in advance.</p>
+    </div>
+    <div class="example">
+      <h3>A chilli enthusiast who wants the top of the scale</h3>
+      <p><strong>What they tick:</strong> extra spicy; two people.</p>
+      <p><strong>What the explorer shows:</strong> thirteen dishes at level 3, one at 4 (stir-fried octopus) and two at 5 (chicken feet and fire chicken). The card asks for the dish to be made hotter and, at a specialist restaurant, the staff will usually offer a level above the menu.</p>
+      <p><strong>How to read it:</strong> heat tolerance is not a virtue and the top of this scale is genuinely unpleasant for most people. Ordering at 3 and asking for extra chilli on the side gives you the same ceiling with an escape route.</p>
+    </div>
+
+    <h2 id="limits">Limits, cross-contamination, and when not to trust this page</h2>
+    <p>This is a phrasebook and a menu map, not a medical device. Four limits are worth stating plainly.</p>
+    <ul>
+      <li><strong>The recipe is not the plate.</strong> Every entry describes a standard version of the dish. Restaurants substitute, stretch and improvise: a stew bulked out with whatever vegetables are left, a sauce thickened with flour, a pancake batter that today includes squid. The note under each dish flags the common variation, but no list can capture a specific kitchen on a specific night.</li>
+      <li><strong>Shared kitchens defeat clean ingredients.</strong> A wok, a griddle, a ladle and a tub of kimchi are used across the whole menu. If a trace of shellfish or wheat is dangerous for you, a dish that does not list it can still carry it. The card's warning line asks for separate utensils; a busy kitchen at 7 p.m. may not be able to honour that, and you should hear the answer as it is rather than as you hoped.</li>
+      <li><strong>The side dishes are shared.</strong> Banchan arrive in small plates for the table and are refilled from a common container. For a serious allergy, ask for your own portion on a separate plate, or skip the banchan entirely.</li>
+      <li><strong>Nobody at the table is a clinician.</strong> Staff will do their best, but “a little bit is fine” is not a judgement they are trained to make about your body. If your reaction is severe, the decision is yours before you sit down, not theirs at the table.</li>
+    </ul>
+    <p>For a severe allergy — anaphylaxis, or a child with a diagnosed allergy — the practical routine is different from the one this page supports. Carry your medication, learn the two sentences you need most (이거 먹으면 안 됩니다, “I must not eat this”, and 응급실이 어디예요?, “where is the emergency room?”), show the card to a manager rather than a busy server, and prefer restaurants where the dish is assembled to order rather than scooped from a shared pot. The emergency number in Korea is <strong>119</strong> for an ambulance, and hospital emergency departments are marked 응급실.</p>
+    <p>There is also a language limit inside the tool itself. The Korean on the card was written to be unambiguous rather than idiomatic, and it covers the restrictions on the checklist — not every allergy that exists. If you need to say something outside it, such as “I am allergic to shellfish but fish is fine”, the card's two lines already separate those, which is exactly why shellfish and fish are separate checkboxes. For anything more specific, a translation app and the card together are stronger than either alone.</p>
+    <p>Finally, the data ages. Menus change, recipes vary by region, and a dish that was mild at one restaurant is a 4 at another. Every number here was reviewed in December 2026 and is meant to be read as a starting point you adjust with the server, not a rating you rely on. If a dish on this page is wrong for a version you were served, the <a href="about.html">about page</a> explains how to report it, and a correction is worth more than an apology.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Can I really show a phone screen to a server in a Korean restaurant?</summary>
+        <div>
+          <p>Yes, and it usually works better than speaking. Showing a written note is an ordinary thing to do, and the Korean on the card is unambiguous where a spoken phrase can be lost to accent, noise or nerves. Open it full screen, hold it up rather than pushing the phone into someone's hands, and let the server read it at their own pace.</p>
+          <p>For a serious allergy, ask for the manager (사장님, <em>sajang-nim</em>) and show the card a second time. The person who takes the order is often not the person who cooks, and the kitchen is where the decision is actually made.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What does the 0–5 spice number mean, and is it Scoville?</summary>
+        <div>
+          <p>It is a relative scale, not a Scoville measurement. Level 3 is the heat of an ordinary Korean instant noodle soup — the everyday benchmark most visitors already know from a convenience store — with 0 meaning no chilli at all and 5 meaning deliberately extreme. Of the 48 dishes on this page, 14 sit at 0 and 32 sit at 2 or below.</p>
+          <p>A dish can move a level between restaurants, because the amount of gochujang and the type of chilli vary. That is why the card asks for a level in words — no spice, mild, medium or extra — instead of a number, and why ordering at a lower level with chilli on the side is the safer route.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Why is there fish sauce or shrimp in kimchi, and where else does shellfish hide?</summary>
+        <div>
+          <p>Traditional kimchi is salted and seasoned with fish sauce and salted shrimp, and restaurants buy it in bulk rather than making it to order, so one supplier's recipe reaches every table. That is why kimchi appears with a shellfish warning on this page and why kimchi stew lists both pork and shellfish.</p>
+          <p>Shellfish also hides in clam broth under bean-paste and soft-tofu stews, in seafood pancakes and jjamppong, in the ssamjang dip served with lettuce wraps, and in some fish cakes. The card's third question asks about exactly this — the kimchi and the side dishes — because it is the part of the meal most people forget to ask about.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Do I have to order two portions to eat alone in Korea?</summary>
+        <div>
+          <p>Not everywhere, but often enough to plan around. Table-grill restaurants, pork-belly places and many stew houses price per person with a two-portion minimum, and a few add a small surcharge for a single diner. Soup-and-rice restaurants, noodle shops, snack shops and food halls are reliably solo-friendly.</p>
+          <p>The explorer marks 33 of the 48 dishes as available in a single portion; ticking “one-person portions only” reduces the list to those. The card also asks the question directly, which is useful at the door — better to ask than to sit down and be told the minimum after ordering drinks.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="sources">Sources and how to check the details</h2>
+    <p>The heat scale and the dish notes are working knowledge of Korean home and restaurant cooking, checked against the reference material below in December 2026. Where a fact depends on a supplier or a restaurant's practice rather than a rule, the page says so instead of stating it as certain.</p>
+    <ul>
+      <li><strong>Allergen labelling and food safety in Korea:</strong> Ministry of Food and Drug Safety (식품의약품안전처). <a href="https://www.mfds.go.kr/" rel="nofollow noopener">mfds.go.kr</a></li>
+      <li><strong>Consumer food-safety information and recalls:</strong> Food Safety Korea. <a href="https://www.foodsafetykorea.go.kr/" rel="nofollow noopener">foodsafetykorea.go.kr</a></li>
+      <li><strong>Eating out, regional dishes and food etiquette:</strong> Korea Tourism Organization. <a href="https://english.visitkorea.or.kr/" rel="nofollow noopener">english.visitkorea.or.kr</a></li>
+    </ul>
+    <p class="note note-warn"><strong>Not medical advice.</strong> This page describes common recipes and common restaurant practice. It cannot guarantee that a dish is free of an allergen, and it is not a substitute for advice from your doctor or for the emergency plan you already have. If you have a severe allergy, treat the card as a way to start a conversation with the kitchen, not as a certification of the food.</p>
+    <p class="note">This page is an unofficial, independent guide for travellers. It is not affiliated with, endorsed by or sponsored by any restaurant, food brand, chain or tourism body, and it names no brands. All dish names are ordinary Korean culinary terms.</p>
+
+    <h2 id="related">Related tools</h2>
+    <ul class="related">
+      <li><a href="kpop-goods-customs-calculator.html"><strong>K-Pop Goods Customs Calculator</strong><span>If the trip includes a suitcase of albums, work out the duty before you buy.</span></a></li>
+      <li><a href="timezone-planner.html"><strong>Timezone &amp; Stream Scheduler</strong><span>Book the restaurant, the flight and the livestream without doing timezone arithmetic in your head.</span></a></li>
+      <li><a href="video-aspect-bitrate.html"><strong>Aspect Ratio &amp; Video File Size</strong><span>Filming every meal? Check the file size before your phone runs out of storage.</span></a></li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+      <p>Free, ad-supported calculators for creators, freelancers, and anyone who would rather check the math than trust a headline number.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="youtube-rpm-calculator.html">YouTube RPM calculator</a></li>
+        <li><a href="sponsor-rate-calculator.html">Sponsorship rate</a></li>
+        <li><a href="freelance-margin-tax-calculator.html">Freelance net margin</a></li>
+        <li><a href="timezone-planner.html">Timezone planner</a></li>
+        <li><a href="video-aspect-bitrate.html">Video file size</a></li>
+        <li><a href="password-entropy-tool.html">Password entropy</a></li>
+        <li><a href="kpop-goods-customs-calculator.html">K-pop goods customs</a></li>
+        <li><a href="kfood-menu-allergy-guide.html">K-food allergy card</a></li>
+        <li><a href="kbeauty-routine-ingredient-checker.html">K-beauty ingredient checker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> KitLedger. All calculations run on your device.</span>
+    <span>Not financial, tax, or legal advice.</span>
+  </div>
+</footer>
+
+<div class="kf-overlay" id="kf-overlay" role="dialog" aria-modal="true" aria-label="Allergy and spice card, full screen" aria-hidden="true" hidden>
+  <div>
+    <div class="kf-card" id="kf-overlay-card"></div>
+    <div class="kf-overlay-actions">
+      <button class="btn" id="kf-close" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var ALLERGIES = [
+    { id: 'no-pork',      ko: '돼지고기',      en: 'pork' },
+    { id: 'no-beef',      ko: '소고기',        en: 'beef' },
+    { id: 'no-shellfish', ko: '갑각류·조개류', en: 'shellfish — shrimp, crab, clam, oyster, mussel' },
+    { id: 'no-fish',      ko: '생선',          en: 'fish' },
+    { id: 'no-nuts',      ko: '땅콩·견과류',   en: 'peanuts and tree nuts' },
+    { id: 'no-egg',       ko: '달걀',          en: 'egg' },
+    { id: 'no-dairy',     ko: '유제품',        en: 'dairy — milk, butter, cheese' },
+    { id: 'no-wheat',     ko: '밀가루·글루텐', en: 'wheat and gluten' },
+    { id: 'no-soy',       ko: '대두·간장',     en: 'soybean, soy sauce, tofu' },
+    { id: 'no-sesame',    ko: '참깨·들기름',   en: 'sesame and sesame oil' }
+  ];
+
+  var SPICE = {
+    none: {
+      ko: '매운 음식은 전혀 먹지 못합니다. 고추장, 고춧가루, 청양고추를 넣지 말아 주세요.',
+      en: 'I cannot eat spicy food at all. No gochujang, chilli powder or cheongyang chilli, please.'
+    },
+    mild: {
+      ko: '아주 순한 맛만 괜찮습니다. 고추장은 조금만 넣어 주세요.',
+      en: 'Only very mild food, please — just a little gochujang at most.'
+    },
+    medium: {
+      ko: '보통 매운맛까지 괜찮습니다.',
+      en: 'Medium spice is fine.'
+    },
+    extra: {
+      ko: '아주 매운맛도 괜찮습니다. 더 맵게 해 주세요.',
+      en: 'Extra spicy is fine — please make it hotter.'
+    }
+  };
+
+  var PARTY = {
+    '1': { ko: '저는 혼자입니다. 1인분만 주문할 수 있나요?', en: 'I am dining alone. Can I order a single portion?' },
+    '2': { ko: '저희는 2명입니다. 2인분으로 주문하겠습니다.', en: 'There are two of us; we will order two portions.' },
+    '3': { ko: '저희는 3명입니다. 3인분으로 주문하겠습니다.', en: 'There are three of us; we will order three portions.' },
+    '4': { ko: '저희는 4명 이상입니다.', en: 'There are four or more of us.' }
+  };
+
+  var dish = null;
+
+  function el(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function hasKo(list, ko) {
+    for (var i = 0; i < list.length; i++) if (list[i].ko === ko) return true;
+    return false;
+  }
+  function checked(id) { var n = el(id); return !!(n && n.checked); }
+
+  function build() {
+    var list = [];
+    var vegan = checked('diet-vegan');
+    var veg = checked('diet-vegetarian') || vegan;
+    var halal = checked('diet-halal');
+    var i, a;
+
+    for (i = 0; i < ALLERGIES.length; i++) {
+      a = ALLERGIES[i];
+      if (!checked(a.id)) continue;
+      if (veg && (a.id === 'no-pork' || a.id === 'no-beef' || a.id === 'no-shellfish' || a.id === 'no-fish')) continue;
+      if (vegan && (a.id === 'no-egg' || a.id === 'no-dairy')) continue;
+      list.push({ ko: a.ko, en: a.en });
+    }
+    if (veg) list.push({ ko: '고기·생선·해산물', en: 'meat, fish and seafood' });
+    if (vegan) list.push({ ko: '모든 동물성 재료', en: 'all animal products, including egg, dairy, fish sauce and anchovy broth' });
+    if (halal && !veg && !hasKo(list, '돼지고기')) list.push({ ko: '돼지고기', en: 'pork' });
+    if ((halal || checked('no-alcohol')) && !hasKo(list, '술·조리주')) {
+      list.push({ ko: '술·조리주', en: 'alcohol, including cooking wine and mirin' });
+    }
+    if (checked('no-cilantro')) list.push({ ko: '고수·오이', en: 'cilantro and cucumber' });
+
+    var allergy = false;
+    for (i = 0; i < ALLERGIES.length; i++) if (checked(ALLERGIES[i].id)) allergy = true;
+    if (veg || halal) allergy = false;
+
+    var spice = el('spice-level').value;
+    if (!SPICE[spice]) spice = 'medium';
+    var party = el('party-size').value;
+    if (!PARTY[party]) party = '1';
+
+    var q = [];
+    if (list.length) {
+      q.push({
+        ko: '이 메뉴' + (dish ? '(' + dish.ko + ')' : '') + '에 어떤 재료가 들어가나요?',
+        en: 'What ingredients go into this dish?'
+      });
+      q.push({
+        ko: '소스나 육수에도 같은 재료가 들어가나요?',
+        en: 'Is the same ingredient in the sauce or the broth too?'
+      });
+      if (checked('diet-vegan')) {
+        q.push({ ko: '액젓이나 새우젓 없이 만들 수 있나요?', en: 'Can it be made without fish sauce or salted shrimp?' });
+      } else if (veg) {
+        q.push({ ko: '고기나 멸치 육수 대신 채소 육수로 만들 수 있나요?', en: 'Could you use vegetable stock instead of meat or anchovy stock?' });
+      } else if (halal) {
+        q.push({ ko: '할랄 재료로 조리한 메뉴가 있나요?', en: 'Do you have any dishes cooked with halal ingredients?' });
+      } else if (checked('no-wheat')) {
+        q.push({ ko: '간장 대신 글루텐프리 간장을 쓸 수 있나요?', en: 'Is there a gluten-free soy sauce I could have instead?' });
+      } else if (checked('no-soy')) {
+        q.push({ ko: '간장 대신 소금으로 간할 수 있나요?', en: 'Could you season it with salt instead of soy sauce?' });
+      } else if (checked('no-shellfish')) {
+        q.push({ ko: '김치나 반찬에 새우젓이나 조개가 들어가나요?', en: 'Do the kimchi or the side dishes contain salted shrimp or shellfish?' });
+      } else if ((halal || checked('no-alcohol'))) {
+        q.push({ ko: '요리에 맛술이나 청주가 들어가나요?', en: 'Does the recipe use cooking wine or mirin?' });
+      } else if (checked('no-dairy')) {
+        q.push({ ko: '버터나 치즈를 빼고 만들어 주실 수 있나요?', en: 'Can it be made without butter or cheese?' });
+      } else if (checked('no-egg')) {
+        q.push({ ko: '달걀을 빼고 만들어 주실 수 있나요?', en: 'Can it be made without egg?' });
+      } else if (checked('no-nuts')) {
+        q.push({ ko: '같은 기름으로 튀긴 음식인가요?', en: 'Is it fried in the same oil as dishes with nuts?' });
+      }
+    } else if (spice === 'none') {
+      q.push({ ko: '맵지 않은 메뉴를 추천해 주실 수 있나요?', en: 'Could you recommend something that is not spicy?' });
+    } else if (spice === 'extra') {
+      q.push({ ko: '더 매운 소스나 고추를 주실 수 있나요?', en: 'Could I have a hotter sauce or extra chilli?' });
+    }
+    q = q.slice(0, 3);
+
+    var rows = [];
+    if (list.length) {
+      rows.push({ ko: '저는 아래 음식을 먹을 수 없습니다.', en: 'I cannot eat the following.', cls: 'lead' });
+      for (i = 0; i < list.length; i++) {
+        rows.push({ ko: '• ' + list[i].ko, en: '• ' + list[i].en, cls: 'item' });
+      }
+      rows.push(allergy ? {
+        ko: '아주 조금만 들어가도 위험합니다. 같은 칼, 도마, 프라이팬, 기름을 쓴 음식도 안 됩니다.',
+        en: 'Even a trace is dangerous. Food cooked with the same knife, board, pan or oil is not safe either.'
+      } : {
+        ko: '조금이라도 들어가지 않게 조리해 주세요.',
+        en: 'Please make sure none of it gets into the dish.'
+      });
+      rows[rows.length - 1].cls = 'warn';
+    } else {
+      rows.push({ ko: '저는 특별히 먹지 못하는 음식은 없습니다.', en: 'I have no food restrictions.', cls: 'lead' });
+    }
+    rows.push({ ko: SPICE[spice].ko, en: SPICE[spice].en, cls: 'spice' });
+    rows.push({ ko: PARTY[party].ko, en: PARTY[party].en, cls: 'party' });
+    if (q.length) {
+      rows.push({ ko: '질문', en: 'Questions', cls: 'head' });
+      for (i = 0; i < q.length; i++) rows.push({ ko: '• ' + q[i].ko, en: '• ' + q[i].en, cls: 'q' });
+    }
+    rows.push({ ko: '읽어 주셔서 감사합니다.', en: 'Thank you for reading.', cls: 'thanks' });
+
+    return { list: list, rows: rows, spice: spice, party: party, q: q };
+  }
+
+  function html(model) {
+    var h = '<p class="kf-title">알레르기·식이 제한 안내</p>' +
+      '<p class="kf-title-en">Allergy &amp; dietary notice</p>';
+    if (dish) h += '<p class="kf-dish">메뉴: ' + esc(dish.ko) + ' · ' + esc(dish.en) + '</p>';
+    for (var i = 0; i < model.rows.length; i++) {
+      var r = model.rows[i];
+      h += '<div class="kf-row ' + r.cls + '"><p class="kf-ko">' + esc(r.ko) + '</p>' +
+        '<p class="kf-en">' + esc(r.en) + '</p></div>';
+    }
+    return h;
+  }
+
+  function plain(model) {
+    var out = [];
+    out.push('[알레르기·식이 제한 안내 / Allergy & dietary notice]');
+    if (dish) out.push('메뉴 / Dish: ' + dish.ko + ' (' + dish.en + ')');
+    for (var i = 0; i < model.rows.length; i++) {
+      var r = model.rows[i];
+      if (r.cls === 'head') out.push('');
+      out.push(r.ko + '  (' + String(r.en).replace(/^• /, '') + ')');
+    }
+    return out.join('\n');
+  }
+
+  function render() {
+    var model = build();
+    var h = html(model);
+    el('kf-card').innerHTML = h;
+    el('kf-overlay-card').innerHTML = h;
+    el('kf-copy').value = plain(model);
+  }
+
+  var ids = ['spice-level', 'party-size', 'diet-vegetarian', 'diet-vegan', 'diet-halal',
+    'no-alcohol', 'no-cilantro'];
+  var i;
+  for (i = 0; i < ALLERGIES.length; i++) ids.push(ALLERGIES[i].id);
+  for (i = 0; i < ids.length; i++) {
+    (function (id) {
+      var node = el(id);
+      if (!node) return;
+      node.addEventListener('change', render);
+      node.addEventListener('input', render);
+    })(ids[i]);
+  }
+
+  el('kf-full').addEventListener('click', function () {
+    el('kf-overlay').hidden = false;
+    el('kf-overlay').setAttribute('aria-hidden', 'false');
+    window.scrollTo(0, 0);
+  });
+  el('kf-close').addEventListener('click', function () {
+    el('kf-overlay').hidden = true;
+    el('kf-overlay').setAttribute('aria-hidden', 'true');
+  });
+  el('kf-overlay').addEventListener('click', function (ev) {
+    if (ev.target === el('kf-overlay')) {
+      el('kf-overlay').hidden = true;
+      el('kf-overlay').setAttribute('aria-hidden', 'true');
+    }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && !el('kf-overlay').hidden) {
+      el('kf-overlay').hidden = true;
+      el('kf-overlay').setAttribute('aria-hidden', 'true');
+    }
+  });
+  el('kf-print').addEventListener('click', function () { window.print(); });
+
+  window.KF_SET_DISH = function (ko, en) {
+    dish = { ko: ko, en: en };
+    render();
+  };
+
+  render();
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var DISHES = [
+    { en: "Bibimbap", ko: "비빔밥", rom: "bi-bim-bap", heat: 2, al: ["egg", "soy", "sesame", "beef"], solo: "yes", note: "Gochujang comes on the side; ask for it separately. Often contains beef." },
+    { en: "Dolsot bibimbap", ko: "돌솥비빔밥", rom: "dol-sot bi-bim-bap", heat: 2, al: ["egg", "soy", "sesame", "beef"], solo: "yes", note: "Served in a hot stone bowl; the rice crisps at the bottom." },
+    { en: "Bulgogi", ko: "불고기", rom: "bul-go-gi", heat: 1, al: ["beef", "soy", "sesame"], solo: "yes", note: "Sweet soy marinade. A single portion with rice is normal outside BBQ restaurants." },
+    { en: "Galbi", ko: "갈비", rom: "gal-bi", heat: 0, al: ["beef", "soy", "sesame"], solo: "two", note: "Grilled beef short rib. BBQ houses usually ask for two portions." },
+    { en: "Samgyeopsal", ko: "삼겹살", rom: "sam-gyeop-sal", heat: 0, al: ["pork"], solo: "two", note: "Pork belly grilled at the table; about 200 g per person, two portions minimum." },
+    { en: "Bossam", ko: "보쌈", rom: "bo-ssam", heat: 1, al: ["pork", "soy", "sesame", "shellfish"], solo: "two", note: "Boiled pork wraps. The kimchi alongside can contain raw oyster." },
+    { en: "Jokbal", ko: "족발", rom: "jok-bal", heat: 0, al: ["pork", "soy", "sesame"], solo: "two", note: "Braised pig trotter, soy-based rather than spicy. Sold as a plate to share." },
+    { en: "Dakgalbi", ko: "닭갈비", rom: "dak-gal-bi", heat: 3, al: ["chicken", "soy", "wheat", "sesame"], solo: "two", note: "Spicy chicken stir-fried at the table; priced per person, two minimum." },
+    { en: "Andong jjimdak", ko: "안동찜닭", rom: "an-dong jjim-dak", heat: 2, al: ["chicken", "soy", "wheat", "sesame"], solo: "two", note: "Braised chicken with glass noodles and vegetables; a sharing dish." },
+    { en: "Samgyetang", ko: "삼계탕", rom: "sam-gye-tang", heat: 0, al: ["chicken", "sesame", "nuts"], solo: "yes", note: "A whole small chicken stuffed with rice, often with chestnut and jujube. No chilli." },
+    { en: "Korean fried chicken (plain)", ko: "후라이드 치킨", rom: "hu-rai-deu chi-kin", heat: 0, al: ["chicken", "wheat", "soy", "dairy"], solo: "yes", note: "A half chicken is one serving. Some kitchens fry in peanut oil." },
+    { en: "Yangnyeom chicken", ko: "양념치킨", rom: "yang-nyeom chi-kin", heat: 3, al: ["chicken", "wheat", "soy", "sesame"], solo: "yes", note: "Sweet-spicy glaze. Ask for the sauce on the side if unsure." },
+    { en: "Kimchi jjigae", ko: "김치찌개", rom: "kim-chi jji-gae", heat: 3, al: ["pork", "shellfish", "fish", "soy"], solo: "yes", note: "Kimchi usually carries fish sauce and salted shrimp, and pork is the standard addition." },
+    { en: "Doenjang jjigae", ko: "된장찌개", rom: "doen-jang jji-gae", heat: 1, al: ["soy", "shellfish", "fish"], solo: "yes", note: "Soybean-paste stew; clam or anchovy broth is common and tofu is standard." },
+    { en: "Sundubu jjigae", ko: "순두부찌개", rom: "sun-du-bu jji-gae", heat: 3, al: ["soy", "egg", "shellfish"], solo: "yes", note: "Soft tofu stew with an egg cracked in. Often pork or clam as well." },
+    { en: "Budae jjigae", ko: "부대찌개", rom: "bu-dae jji-gae", heat: 3, al: ["pork", "wheat", "soy", "dairy", "fish"], solo: "two", note: "Ham, sausage and cheese in a spicy broth; instant noodles go in at the end." },
+    { en: "Cheonggukjang", ko: "청국장", rom: "cheong-guk-jang", heat: 2, al: ["soy", "fish"], solo: "yes", note: "Fermented soybean stew, pungent and earthy; usually served with rice." },
+    { en: "Yukgaejang", ko: "육개장", rom: "yuk-gae-jang", heat: 3, al: ["beef", "soy", "egg"], solo: "yes", note: "Spicy beef and scallion soup; some versions add egg." },
+    { en: "Gamjatang", ko: "감자탕", rom: "gam-ja-tang", heat: 3, al: ["pork", "soy", "sesame"], solo: "two", note: "Pork spine and potato stew, ordered as a pot to share." },
+    { en: "Seolleongtang", ko: "설렁탕", rom: "seol-leong-tang", heat: 0, al: ["beef", "wheat"], solo: "yes", note: "Milky beef-bone broth with noodles; season it yourself with salt at the table." },
+    { en: "Galbitang", ko: "갈비탕", rom: "gal-bi-tang", heat: 0, al: ["beef", "soy", "wheat"], solo: "yes", note: "Clear beef-rib soup with glass noodles." },
+    { en: "Tteokguk", ko: "떡국", rom: "tteok-guk", heat: 0, al: ["beef", "egg", "soy"], solo: "yes", note: "Rice-cake soup in beef or anchovy broth, topped with egg." },
+    { en: "Mul naengmyeon", ko: "물냉면", rom: "mul naeng-myeon", heat: 1, al: ["buckwheat", "wheat", "egg", "beef"], solo: "yes", note: "Cold noodle soup. Mustard is served on the side, not mixed in." },
+    { en: "Bibim naengmyeon", ko: "비빔냉면", rom: "bi-bim naeng-myeon", heat: 3, al: ["buckwheat", "wheat", "egg", "soy", "beef"], solo: "yes", note: "Spicy cold noodles with a gochujang sauce and, usually, a few slices of beef." },
+    { en: "Jajangmyeon", ko: "짜장면", rom: "jja-jang-myeon", heat: 0, al: ["wheat", "pork", "soy", "egg"], solo: "yes", note: "Noodles in black-bean sauce, mildly sweet rather than hot." },
+    { en: "Jjamppong", ko: "짬뽕", rom: "jjam-ppong", heat: 2, al: ["shellfish", "pork", "wheat", "soy"], solo: "yes", note: "Spicy seafood noodle soup with a red broth." },
+    { en: "Tangsuyuk", ko: "탕수육", rom: "tang-su-yuk", heat: 0, al: ["pork", "wheat", "egg"], solo: "two", note: "Sweet-and-sour fried pork; a sharing plate, sauce often separate." },
+    { en: "Kimbap", ko: "김밥", rom: "gim-bap", heat: 0, al: ["egg", "soy", "sesame", "fish", "wheat"], solo: "yes", note: "Rice rolls; fish cake and ham are common fillings and sesame oil is brushed on." },
+    { en: "Tteokbokki", ko: "떡볶이", rom: "tteok-bo-kki", heat: 3, al: ["wheat", "fish", "soy"], solo: "yes", note: "Rice cakes in gochujang sauce with flat fish cake. Sweeter than it looks." },
+    { en: "Sundae", ko: "순대", rom: "sun-dae", heat: 1, al: ["pork"], solo: "yes", note: "Blood sausage with glass noodles; sold in snack shops, often with liver." },
+    { en: "Eomuk", ko: "어묵", rom: "eo-muk", heat: 0, al: ["fish", "wheat", "soy"], solo: "yes", note: "Fish-cake skewers in a light broth; a snack rather than a meal." },
+    { en: "Mandu", ko: "만두", rom: "man-du", heat: 1, al: ["wheat", "pork", "soy", "sesame"], solo: "yes", note: "Dumplings, steamed or fried; pork and kimchi fillings are standard." },
+    { en: "Haemul pajeon", ko: "해물파전", rom: "hae-mul pa-jeon", heat: 1, al: ["shellfish", "fish", "wheat", "egg", "soy"], solo: "two", note: "Seafood scallion pancake, ordered as a sharing plate. The batter contains egg." },
+    { en: "Kimchi jeon", ko: "김치전", rom: "kim-chi jeon", heat: 2, al: ["wheat", "egg", "shellfish"], solo: "two", note: "Kimchi pancake; some versions add squid or pork." },
+    { en: "Japchae", ko: "잡채", rom: "jap-chae", heat: 1, al: ["soy", "sesame", "beef"], solo: "yes", note: "Glass noodles with vegetables; beef is common but can be left out." },
+    { en: "Gyeran jjim", ko: "계란찜", rom: "gye-ran jjim", heat: 0, al: ["egg", "soy"], solo: "side", note: "Steamed egg, shared as a side; often free with a main." },
+    { en: "Kongnamul gukbap", ko: "콩나물국밥", rom: "kong-na-mul guk-bap", heat: 1, al: ["soy", "fish", "egg"], solo: "yes", note: "Bean-sprout soup with rice, a solo lunch dish; broth is often anchovy-based." },
+    { en: "Hoe", ko: "회", rom: "hoe", heat: 0, al: ["fish", "soy", "sesame", "wheat"], solo: "two", note: "Raw fish slices with a chilli or soy dip; sold as a plate to share." },
+    { en: "Ramyeon", ko: "라면", rom: "ra-myeon", heat: 3, al: ["wheat", "soy", "egg", "fish"], solo: "yes", note: "Instant noodle soup, the everyday measure of spicy on this scale." },
+    { en: "Jjolmyeon", ko: "쫄면", rom: "jjol-myeon", heat: 3, al: ["wheat", "soy", "egg", "fish"], solo: "yes", note: "Chewy cold noodles in a spicy, sweet sauce." },
+    { en: "Makguksu", ko: "막국수", rom: "mak-guk-su", heat: 2, al: ["buckwheat", "soy", "egg"], solo: "yes", note: "Buckwheat noodles, served with a spicy sauce or a tangy cold broth." },
+    { en: "Bibim guksu", ko: "비빔국수", rom: "bi-bim guk-su", heat: 3, al: ["wheat", "soy", "egg"], solo: "yes", note: "Cold noodles tossed in gochujang sauce." },
+    { en: "Jeyuk bokkeum", ko: "제육볶음", rom: "je-yuk bokk-eum", heat: 3, al: ["pork", "soy", "wheat", "sesame"], solo: "yes", note: "Spicy stir-fried pork with rice; a standard solo lunch." },
+    { en: "Dakbal", ko: "닭발", rom: "dak-bal", heat: 5, al: ["chicken", "soy", "wheat"], solo: "yes", note: "Chicken feet in a fiery sauce; the hottest dish on this list." },
+    { en: "Fire chicken", ko: "불닭", rom: "bul-dak", heat: 5, al: ["chicken", "soy", "dairy"], solo: "two", note: "Extremely spicy chicken; the cheese version moderates it slightly." },
+    { en: "Kalguksu", ko: "칼국수", rom: "kal-guk-su", heat: 1, al: ["wheat", "egg", "shellfish", "fish"], solo: "yes", note: "Knife-cut noodle soup, usually with a clam or anchovy broth." },
+    { en: "Ssambap", ko: "쌈밥", rom: "ssam-bap", heat: 1, al: ["soy", "sesame", "shellfish", "fish"], solo: "yes", note: "Rice and vegetables wrapped in leaves; the ssamjang dip usually contains fermented seafood." },
+    { en: "Nakji bokkeum", ko: "낙지볶음", rom: "nak-ji bokk-eum", heat: 4, al: ["shellfish", "soy", "sesame"], solo: "two", note: "Spicy stir-fried octopus, very hot in most restaurants." },
+  ];
+
+  var LABEL = {
+    pork: 'Pork', beef: 'Beef', chicken: 'Chicken', fish: 'Fish', shellfish: 'Shellfish',
+    egg: 'Egg', dairy: 'Dairy', wheat: 'Wheat', buckwheat: 'Buckwheat', soy: 'Soy',
+    sesame: 'Sesame', nuts: 'Nuts'
+  };
+  var HEAT = ['No heat', 'Mild', 'Medium', 'Spicy', 'Very spicy', 'Extreme'];
+  var PORTION = { yes: 'Solo OK', two: '2+ portions', side: 'Side dish' };
+  var MEAT = ['pork', 'beef', 'chicken', 'fish', 'shellfish'];
+
+  var state = { q: '', maxHeat: 5, solo: false, sort: 'heat-asc', ex: {} };
+  var body = document.getElementById('kf-body');
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function has(arr, v) { return arr.indexOf(v) >= 0; }
+  function labels(al) {
+    var out = [];
+    for (var i = 0; i < al.length; i++) out.push(LABEL[al[i]] || al[i]);
+    return out.join(', ');
+  }
+  function dots(n) {
+    var s = '';
+    for (var i = 0; i < 5; i++) s += i < n ? '●' : '○';
+    return s;
+  }
+  function matched(d) {
+    if (state.q) {
+      var hay = (d.en + ' ' + d.ko + ' ' + d.rom + ' ' + labels(d.al)).toLowerCase();
+      if (hay.indexOf(state.q) < 0) return false;
+    }
+    if (d.heat > state.maxHeat) return false;
+    if (state.solo && d.solo !== 'yes') return false;
+    for (var k in state.ex) {
+      if (!state.ex[k]) continue;
+      if (k === 'meat') {
+        for (var i = 0; i < MEAT.length; i++) if (has(d.al, MEAT[i])) return false;
+      } else if (has(d.al, k)) {
+        return false;
+      }
+    }
+    return true;
+  }
+  function sortRows(rows) {
+    if (state.sort === 'name') {
+      rows.sort(function (a, b) { return a.en < b.en ? -1 : a.en > b.en ? 1 : 0; });
+    } else if (state.sort === 'heat-desc') {
+      rows.sort(function (a, b) { return b.heat - a.heat || (a.en < b.en ? -1 : 1); });
+    } else {
+      rows.sort(function (a, b) { return a.heat - b.heat || (a.en < b.en ? -1 : 1); });
+    }
+    return rows;
+  }
+
+  function render() {
+    var rows = sortRows(DISHES.filter(matched));
+    var h = '';
+    for (var i = 0; i < rows.length; i++) {
+      var d = rows[i];
+      h += '<tr>' +
+        '<td><strong>' + esc(d.en) + '</strong>' +
+        '<span class="kf-sub">' + esc(d.ko) + ' · ' + esc(d.rom) + '</span>' +
+        '<span class="kf-note">' + esc(d.note) + '</span></td>' +
+        '<td class="num"><span class="kf-dots" aria-hidden="true">' + dots(d.heat) + '</span>' +
+        '<span class="kf-heatnum">' + d.heat + '/5 · ' + HEAT[d.heat] + '</span></td>' +
+        '<td>' + esc(labels(d.al)) + '</td>' +
+        '<td class="num">' + (d.solo === 'yes' ? '<strong>Solo OK</strong>' : PORTION[d.solo]) + '</td>' +
+        '<td><button class="btn btn-sm kf-ask" type="button" data-ko="' + esc(d.ko) + '" data-en="' + esc(d.en) + '">Card</button></td>' +
+        '</tr>';
+    }
+    body.innerHTML = h;
+    document.getElementById('kf-count').textContent = rows.length + ' of ' + DISHES.length +
+      ' dishes' + (rows.length === DISHES.length ? ' — no filters' : ' match these filters') +
+      ' · heat ' + (state.maxHeat === 5 ? 'any' : '0–' + state.maxHeat) +
+      (state.solo ? ' · one-person portions' : '');
+    document.getElementById('kf-empty').hidden = rows.length > 0;
+  }
+
+  document.getElementById('kf-search').addEventListener('input', function () {
+    state.q = this.value.trim().toLowerCase();
+    render();
+  });
+  document.getElementById('kf-heat').addEventListener('change', function () {
+    state.maxHeat = parseInt(this.value, 10);
+    if (!isFinite(state.maxHeat)) state.maxHeat = 5;
+    render();
+  });
+  document.getElementById('kf-sort').addEventListener('change', function () {
+    state.sort = this.value;
+    render();
+  });
+  document.getElementById('kf-solo').addEventListener('change', function () {
+    state.solo = this.checked;
+    render();
+  });
+  document.getElementById('kf-chips').addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute || !t.getAttribute('data-ex')) return;
+    var key = t.getAttribute('data-ex');
+    state.ex[key] = !state.ex[key];
+    t.setAttribute('aria-pressed', state.ex[key] ? 'true' : 'false');
+    render();
+  });
+  body.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.className || String(t.className).indexOf('kf-ask') < 0) return;
+    if (window.KF_SET_DISH) window.KF_SET_DISH(t.getAttribute('data-ko'), t.getAttribute('data-en'));
+    document.getElementById('kf-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

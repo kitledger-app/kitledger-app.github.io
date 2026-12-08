@@ -1,0 +1,200 @@
+"""Post-brand-rename integrity check for the webtools site.
+
+Checks, for all HTML pages:
+  - parses cleanly (html.parser), no stray unclosed tags from the rename
+  - exactly one <h1>, a <title>, a meta description, a canonical link
+  - no duplicate id attributes
+  - every relative href/src on disk resolves
+  - every JSON-LD block parses as JSON
+  - every inline <script> parses as JavaScript (esprima)
+Plus: brand consistency (new name present on every page, old name gone anywhere).
+Run:  python3 verify_site.py
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+
+import esprima
+
+ROOT = Path(__file__).resolve().parent
+NEW = "KitLedger"
+OLD = "ToolBench"
+EXPECTED_PAGES = 13
+
+# Every tool page must be reachable from the main navigation on every page.
+TOOL_PAGES = [
+    "youtube-rpm-calculator.html",
+    "sponsor-rate-calculator.html",
+    "freelance-margin-tax-calculator.html",
+    "timezone-planner.html",
+    "video-aspect-bitrate.html",
+    "password-entropy-tool.html",
+    "kpop-goods-customs-calculator.html",
+    "kfood-menu-allergy-guide.html",
+    "kbeauty-routine-ingredient-checker.html",
+]
+
+failures: list[str] = []
+
+
+def fail(msg: str) -> None:
+    failures.append(msg)
+
+
+class Page(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.ids: list[str] = []
+        self.h1 = 0
+        self.title = False
+        self.desc = False
+        self.canonical = False
+        self.refs: list[str] = []
+        self.scripts: list[str] = []
+        self.jsonld: list[str] = []
+        self._in_script = False
+        self._script_attrs: dict[str, str] = {}
+        self._buf: list[str] = []
+        self._in_title = False
+        self._stack: list[str] = []
+        self.unsupported_tags: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            self.ids.append(a["id"])
+        if tag == "h1":
+            self.h1 += 1
+        if tag == "title":
+            self._in_title = True
+            self.title = True
+        if tag == "meta" and a.get("name") == "description":
+            self.desc = True
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonical = True
+        for key in ("href", "src"):
+            v = a.get(key)
+            if v and not re.match(r"^(https?:|mailto:|#|data:|//)", v):
+                self.refs.append(v)
+        if tag == "script":
+            self._in_script = True
+            self._script_attrs = a
+            self._buf = []
+        if tag not in {"meta", "link", "br", "hr", "img", "input", "source", "path", "use", "circle", "rect", "line", "polyline", "polygon", "stop", "area", "col", "embed", "param", "track", "wbr"}:
+            self._stack.append(tag)
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self._in_title = False
+        if tag == "script" and self._in_script:
+            body = "".join(self._buf)
+            if self._script_attrs.get("type") == "application/ld+json":
+                self.jsonld.append(body)
+            elif not self._script_attrs.get("src") and body.strip():
+                self.scripts.append(body)
+            self._in_script = False
+        if self._stack and tag in self._stack:
+            while self._stack and self._stack.pop() != tag:
+                pass
+
+    def handle_data(self, data):
+        if self._in_script:
+            self._buf.append(data)
+
+
+def check_page(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    p = Page()
+    p.feed(text)
+    p.close()
+    name = path.name
+
+    if p.h1 != 1:
+        fail(f"{name}: {p.h1} <h1> elements (expected 1)")
+    if not p.title:
+        fail(f"{name}: missing <title>")
+    if not p.desc:
+        fail(f"{name}: missing meta description")
+    if not p.canonical:
+        fail(f"{name}: missing canonical link")
+    dupes = {i for i in p.ids if p.ids.count(i) > 1}
+    if dupes:
+        fail(f"{name}: duplicate ids {sorted(dupes)}")
+    if p._stack:
+        fail(f"{name}: unclosed tags {p._stack[:5]}")
+
+    for ref in p.refs:
+        target = (path.parent / ref.split("#")[0].split("?")[0]).resolve()
+        if not target.exists():
+            fail(f"{name}: broken reference {ref}")
+
+    for i, block in enumerate(p.jsonld, 1):
+        try:
+            json.loads(block)
+        except Exception as e:  # noqa: BLE001
+            fail(f"{name}: JSON-LD block {i} invalid: {e}")
+
+    for i, src in enumerate(p.scripts, 1):
+        try:
+            esprima.parseScript(src)
+        except Exception as e:  # noqa: BLE001
+            # try module/ES2017+ fallback before declaring a failure
+            try:
+                esprima.parseModule(src)
+            except Exception:
+                fail(f"{name}: inline script {i} does not parse: {str(e)[:120]}")
+
+
+def main() -> int:
+    pages = sorted(ROOT.glob("*.html"))
+    if len(pages) != EXPECTED_PAGES:
+        fail(f"expected {EXPECTED_PAGES} HTML pages, found {len(pages)}")
+    for page in pages:
+        check_page(page)
+        body = page.read_text(encoding="utf-8")
+        if NEW not in body:
+            fail(f"{page.name}: new brand {NEW} not found")
+        nav = re.search(r'<nav class="nav".*?</nav>', body, re.S)
+        if not nav:
+            fail(f"{page.name}: no main navigation")
+        else:
+            for tool in TOOL_PAGES:
+                if f'href="{tool}"' not in nav.group(0):
+                    fail(f"{page.name}: navigation missing {tool}")
+
+    # site-wide: old name fully gone, new name in every asset that had the old one
+    for f in ROOT.rglob("*"):
+        # README.md keeps one historical mention of the working title in its naming note
+        if f.is_file() and f.suffix in {".html", ".js", ".css", ".txt", ".xml"}:
+            t = f.read_text(encoding="utf-8", errors="ignore")
+            if OLD.lower() in t.lower():
+                fail(f"{f.relative_to(ROOT)}: still contains {OLD}")
+    for rel in ("assets/site.js", "assets/style.css", "robots.txt", "README.md"):
+        if NEW not in (ROOT / rel).read_text(encoding="utf-8"):
+            fail(f"{rel}: missing brand {NEW}")
+
+    # sitemap covers every page, and lists nothing extra
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    for page in pages:
+        if page.name == "index.html":
+            continue
+        if page.name not in sitemap:
+            fail(f"sitemap.xml: {page.name} not listed")
+    if sitemap.count("<loc>") != EXPECTED_PAGES:
+        fail(f"sitemap.xml: {sitemap.count('<loc>')} <loc> entries (expected {EXPECTED_PAGES})")
+
+    if failures:
+        print("FAIL")
+        for f in failures:
+            print("  -", f)
+        return 1
+    print(f"PASS — {len(pages)} pages checked: HTML structure, ids, links, JSON-LD, inline JS, brand consistency, sitemap.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

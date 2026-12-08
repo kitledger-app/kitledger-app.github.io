@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Beauty Ingredient Conflict Checker &amp; AM/PM Routine Builder | KitLedger</title>
+<meta name="description" content="Check 14 K-beauty actives for conflicts (retinol + acids, vitamin C + peroxide), then get a thinnest-to-thickest AM/PM layering order and a 7-night plan.">
+<link rel="canonical" href="https://kitledger-app.github.io/kbeauty-routine-ingredient-checker.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KitLedger">
+<meta property="og:title" content="K-Beauty Ingredient Conflict Checker &amp; AM/PM Routine Builder">
+<meta property="og:description" content="Pick the actives you use, see which pairs cancel out or sting, and get a sorted morning and evening layering order with a seven-night plan.">
+<meta property="og:url" content="https://kitledger-app.github.io/kbeauty-routine-ingredient-checker.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080c16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 20.5 16 9l8 11.5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<!-- Google AdSense: after your site is approved, paste the loader here, once per page:
+     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+     Then replace each <aside class="ad-slot"> body with your ad unit code. -->
+<style>
+  .kb-check{display:flex;gap:9px;margin-bottom:10px;align-items:flex-start}
+  .kb-check input[type="checkbox"]{width:17px;height:17px;accent-color:var(--accent);flex:0 0 auto;margin:3px 0 0}
+  .kb-check label{margin:0;font-size:.86rem;color:var(--text-soft);line-height:1.4;cursor:pointer}
+  .kb-check label strong{display:block;color:var(--text);font-weight:650;font-size:.9rem}
+  .kb-sub{display:block;font-size:.78rem;color:var(--text-muted);margin-top:1px;line-height:1.45}
+  .kb-group{margin:0 0 18px}
+  .kb-group h3{margin:0 0 10px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);font-weight:700}
+  .kb-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:0 0 18px}
+  .kb-toolbar .field{margin:0;flex:1 1 220px}
+  .kb-toolbar .btn{flex:0 0 auto}
+  .kb-count{font-size:.82rem;color:var(--text-muted);margin:0 0 14px}
+  .kb-count strong{color:var(--text);font-weight:700}
+  .kb-conflict{border:1px solid var(--border);border-left-width:4px;border-radius:10px;padding:12px 14px;margin:0 0 10px;background:var(--surface-2)}
+  .kb-conflict p{margin:0;font-size:.86rem;color:var(--text-soft);line-height:1.5}
+  .kb-conflict p + p{margin-top:7px}
+  .kb-conflict-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 7px}
+  .kb-conflict-head strong{font-size:.93rem;color:var(--text)}
+  .kb-sev{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:5px;white-space:nowrap}
+  .kb-high{border-left-color:var(--bad)}
+  .kb-high .kb-sev{background:var(--bad-soft);color:var(--bad)}
+  .kb-caution{border-left-color:var(--warn)}
+  .kb-caution .kb-sev{background:var(--warn-soft);color:var(--warn)}
+  .kb-info{border-left-color:var(--good)}
+  .kb-info .kb-sev{background:var(--good-soft);color:var(--good)}
+  .kb-fix strong{color:var(--text)}
+  .kb-place{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+  .kb-place-col{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:11px 12px}
+  .kb-place-col h4{margin:0 0 7px;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);font-weight:700}
+  .kb-place-col ul{margin:0;padding-left:15px;font-size:.83rem;color:var(--text-soft);line-height:1.5}
+  .kb-place-col li{margin-bottom:3px}
+  .kb-place-col .kb-none{font-size:.83rem;color:var(--text-muted);margin:0}
+  .kb-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 0 10px}
+  .kb-day{border:1px solid var(--border);border-radius:9px;padding:9px 6px;text-align:center;background:var(--surface-2)}
+  .kb-day b{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);font-weight:700;margin-bottom:4px}
+  .kb-day span{display:block;font-size:.78rem;line-height:1.3;color:var(--text-soft)}
+  .kb-day.is-retinol{border-color:var(--bad);background:var(--bad-soft)}
+  .kb-day.is-retinol span{color:var(--bad);font-weight:650}
+  .kb-day.is-acid{border-color:var(--warn);background:var(--warn-soft)}
+  .kb-day.is-acid span{color:var(--warn);font-weight:650}
+  .kb-routine td:first-child{white-space:nowrap;font-weight:600;color:var(--text)}
+  .kb-routine td:nth-child(2){text-align:left;white-space:normal;min-width:150px}
+  .kb-routine td:nth-child(3){text-align:left;white-space:normal;min-width:190px;color:var(--text-soft)}
+  .kb-routine td:nth-child(4){white-space:normal;min-width:110px;font-size:.8rem;color:var(--text-muted)}
+  .kb-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+  .kb-warnrow td{background:var(--warn-soft)}
+  @media (max-width:720px){
+    .kb-place{grid-template-columns:1fr}
+    .kb-week{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"K-Beauty Ingredient Conflict Checker & AM/PM Routine Builder","url":"https://kitledger-app.github.io/kbeauty-routine-ingredient-checker.html","applicationCategory":"LifestyleApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"An educational checker for 14 common skincare actives: flag pairs that sting or cancel each other out, suggest a morning, evening or alternate-night placement, and build a thinnest-to-thickest layering order with a seven-night plan. Not medical or dermatological advice.","dateModified":"2026-12-08","inLanguage":"en","isAccessibleForFree":true}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is niacinamide and vitamin C really a conflict?","acceptedAnswer":{"@type":"Answer","text":"Probably not, in the form you can buy today. The claim is usually traced to a study from the 1960s in which the two were heated together and the vitamin C converted into nicotinic acid, which can cause flushing; that reaction needs heat and time that a shelf product and a face do not provide. Modern formulations combine them routinely. The practical caveat is strength: a high-percentage L-ascorbic acid serum applied directly under a high-percentage niacinamide serum can sting on sensitive skin, so if it tingles, separate them into morning and evening rather than giving one up."}},
+{"@type":"Question","name":"Can I use retinol and salicylic acid in the same routine?","acceptedAnswer":{"@type":"Answer","text":"You can use both in the same week, but not usually on the same night. They push the same surface in two ways at once — salicylic acid loosens the plug inside the pore while retinol accelerates how fast the skin replaces itself — and the result is often stinging, flaking and a barrier that takes a week to settle. The common arrangement is retinol on two or three nights, the acid on two other nights, and barrier-only nights in between, which is the split this page generates. If your skin is sensitive, start with one active and add the second after a month."}},
+{"@type":"Question","name":"Does the order of layers actually matter, or is it just marketing?","acceptedAnswer":{"@type":"Answer","text":"Order matters for three reasons, and only one of them is about absorption. First, several actives only work at their own pH, so a hydrating toner applied first can raise the surface pH and blunt an acid that follows. Second, water-based products need to sit under richer ones: a serum applied over a cream mostly stays on the cream. Third, the last layer is a film — sunscreen especially — and anything rubbed on top of it disturbs it. Within those rules the exact minute-by-minute ritual is mostly preference; a one- to two-minute wait between actives and the next layer is enough for most people."}},
+{"@type":"Question","name":"How do I start a new active without wrecking my skin?","acceptedAnswer":{"@type":"Answer","text":"One new product at a time, two or three nights a week, for two to four weeks before adding frequency or another active. Apply it to a small area first and wait 24 to 48 hours to see how the skin responds, keep a plain moisturiser on top, and keep sunscreen in the morning routine. Stop and go back to barrier-only care if you get burning rather than a light tingle, or if flaking spreads outside the areas you applied it to. If you are using a prescription retinoid or another prescribed topical, follow the prescriber's instructions rather than the schedule on this page."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="youtube-rpm-calculator.html">YouTube RPM</a>
+      <a href="sponsor-rate-calculator.html">Sponsor Rate</a>
+      <a href="freelance-margin-tax-calculator.html">Net Margin</a>
+      <a href="timezone-planner.html">Timezone</a>
+      <a href="video-aspect-bitrate.html">Video Size</a>
+      <a href="password-entropy-tool.html">Password</a>
+      <a href="kpop-goods-customs-calculator.html">K-Pop Duty</a>
+      <a href="kfood-menu-allergy-guide.html">K-Food Guide</a>
+      <a href="kbeauty-routine-ingredient-checker.html" aria-current="page">K-Beauty Checker</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span class="theme-icon-light" aria-hidden="true">☾</span><span class="theme-icon-dark" aria-hidden="true">☀</span>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span>K-Beauty Ingredient Checker</nav>
+    <h1>K-Beauty Ingredient Conflict Checker</h1>
+    <p class="lede">Pick the actives you use, see which pairs sting, cancel each other out or should never share a night — then get a sorted morning and evening layering order with a seven-night plan you can copy in one tap.</p>
+    <div class="meta-row">
+      <span class="badge badge-accent">14 actives · 7 steps</span>
+      <span class="badge">Reviewed December 2026</span>
+      <span class="badge badge-good">No sign-up · runs offline</span>
+    </div>
+    <p class="note note-info" style="margin-top:14px"><strong>Educational skincare layering guide only — not medical or dermatological advice.</strong> If a product stings, burns or leaves a rash, stop using it and see a pharmacist or doctor.</p>
+  </div>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="card" aria-labelledby="pick-heading">
+        <h2 class="panel-title" id="pick-heading">1 · What is in your routine</h2>
+        <p class="hint" style="margin:-8px 0 16px">Tick the actives you already use or are about to add. Ingredient names only — no brands, no products, nothing to look up.</p>
+
+        <div class="kb-toolbar">
+          <div class="field">
+            <label for="kb-preset">Start from a preset</label>
+            <select id="kb-preset">
+              <option value="">Choose a starting point…</option>
+              <option value="beginner">Beginner: vitamin C + niacinamide + centella</option>
+              <option value="acne">Acne: retinol + BHA + benzoyl peroxide</option>
+              <option value="sensitive">Sensitive: centella + snail mucin + ceramides</option>
+              <option value="brightening">Brightening stack: vitamin C + niacinamide + azelaic + tranexamic</option>
+              <option value="mature">Mature skin: retinol + peptides + copper peptides</option>
+            </select>
+          </div>
+          <button class="btn btn-sm" id="kb-clear" type="button">Clear all</button>
+        </div>
+
+        <div class="kb-group">
+          <h3>Renewing &amp; exfoliating</h3>
+          <div class="kb-check"><input type="checkbox" id="kb-in-retinol"><label for="kb-in-retinol"><strong>Retinol</strong>Vitamin A that speeds surface renewal. Night use, two or three nights a week to start.<span class="kb-sub">Dry, flaky, stings on bare skin</span></label></div>
+          <div class="kb-check"><input type="checkbox" id="kb-in-glycolic"><label for="kb-in-glycolic"><strong>Glycolic Acid (AHA)</strong>The smallest alpha-hydroxy acid; dissolves the glue between dead surface cells.<span class="kb-sub">Low pH, evening use, sun sensitivity afterwards</span></label></div>
+          <div class="kb-check"><input type="checkbox" id="kb-in-salicylic"><label for="kb-in-salicylic"><strong>Salicylic Acid (BHA)</strong>Oil-soluble acid that works inside the pore rather than on the surface.<span class="kb-sub">Low pH, drying at higher strengths</span></label></div>
+        </div>
+
+        <div class="kb-group">
+          <h3>Brightening &amp; blemish</h3>
+          <div class="kb-check"><input type="checkbox" id="kb-in-vitc"><label for="kb-in-vitc"><strong>Vitamin C (L-Ascorbic Acid)</strong>Antioxidant commonly used for uneven tone. Needs a low pH, so it goes on first.<span class="kb-sub">May sting; oxidises when exposed to air and light</span></label></div>
+          <div class="kb-check"><input type="checkbox" id="kb-in-benzoyl"><label for="kb-in-benzoyl"><strong>Benzoyl Peroxide</strong>An oxidiser used on blemish-prone skin; the strongest drying step here.<span class="kb-sub">Drying, bleaching, and it oxidises other actives</span></label></div>
+          <div class="kb-check"><input type="checkbox" id="kb-in-niacinamide"><label for="kb-in-niacinamide"><strong>Niacinamide</strong>Vitamin B3; supports the barrier and evens tone. Comfortable at 2–10%.<span class="kb-sub">Rare flushing at very high percentages</span></label></div>
+          <div class="kb-check"><input type="checkbox" id="kb-in-azelaic"><label for="kb-in-azelaic"><strong>Azelaic Acid</strong>Mild acid used for redness and uneven tone; pairs with most things.<span class="kb-sub">Can tingle on damp, bare skin</span></label></div>
+          <div class="kb-check"><input type="checkbox" id="kb-in-tranexamic"><label for="kb-in-tranexamic"><strong>Tranexamic Acid</strong>Brightening acid that layers happily with vitamin C and niacinamide.<span class="kb-sub">Very few known conflicts</span></label></div>
+        </div>
+
+        <div class="kb-group">
+          <h3>Soothing &amp; hydrating</h3>
+          <div class="kb-check"><input type="checkbox" id="kb-in-centella"><label for="kb-in-centella"><strong>Centella Asiatica</strong>Soothing plant extract; the classic “calm the skin down” ingredient.<span class="kb-sub">Pairs with everything, including acids</span></label></div>
+          <div class="kb-check"><input type="checkbox" id="kb-in-snail"><label for="kb-in-snail"><strong>Snail Mucin</strong>Film-forming humectant; hydrating and slightly soothing.<span class="kb-sub">Does not neutralise acids — no need to wait</span></label></div>
+          <div class="kb-check"><input type="checkbox" id="kb-in-hyaluronic"><label for="kb-in-hyaluronic"><strong>Hyaluronic Acid</strong>Humectant that holds water in the upper layers; needs a moisturiser on top.<span class="kb-sub">In dry air it can pull water from the skin</span></label></div>
+        </div>
+
+        <div class="kb-group" style="margin-bottom:0">
+          <h3>Barrier &amp; firming</h3>
+          <div class="kb-check"><input type="checkbox" id="kb-in-ceramides"><label for="kb-in-ceramides"><strong>Ceramides</strong>Barrier lipids; the ingredient that turns a lotion into a moisturiser.<span class="kb-sub">Best applied after actives, not before</span></label></div>
+          <div class="kb-check"><input type="checkbox" id="kb-in-peptides"><label for="kb-in-peptides"><strong>Peptides</strong>Short amino-acid chains used for texture and firmness.<span class="kb-sub">Very low pH can reduce their benefit</span></label></div>
+          <div class="kb-check"><input type="checkbox" id="kb-in-copper"><label for="kb-in-copper"><strong>Copper Peptides</strong>Peptides bound to a copper ion; usually amber or blue.<span class="kb-sub">Keep away from strong acids and benzoyl peroxide</span></label></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="result-heading" aria-live="polite">
+        <h2 class="panel-title" id="result-heading">2 · What the tool finds</h2>
+        <p class="kb-count" id="kb-count">Pick at least two actives to see conflicts.</p>
+        <div id="kb-conflict-list"></div>
+        <div id="kb-conflict-summary" hidden>
+          <h3 style="font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin:16px 0 8px;font-weight:700">Suggested split</h3>
+          <div class="kb-place">
+            <div class="kb-place-col"><h4>Morning</h4><ul id="kb-place-am"></ul></div>
+            <div class="kb-place-col"><h4>Evening</h4><ul id="kb-place-pm"></ul></div>
+            <div class="kb-place-col"><h4>Alternate nights</h4><ul id="kb-place-alt"></ul></div>
+          </div>
+        </div>
+        <div id="kb-advisories"></div>
+        <p class="note note-warn" style="margin-top:14px;font-size:.8rem">Educational skincare layering guide only — not medical or dermatological advice. Patch-test anything new and stop if it burns.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+  </div>
+
+  <div class="wrap section">
+    <div class="card">
+      <h2 class="mt-0" id="build-heading">3 · Build the layering order</h2>
+      <p class="lede" style="margin-bottom:18px">Choose your skin type and the steps you actually own. The builder sorts each step thinnest to thickest, puts pH-dependent actives first, and spreads the ones that should not share a night across the week.</p>
+
+      <div class="grid-2">
+        <div>
+          <div class="field">
+            <label for="kb-skin">Skin type</label>
+            <select id="kb-skin">
+              <option value="normal" selected>Normal — comfortable, rarely reacts</option>
+              <option value="dry">Dry — tight, flakes, drinks moisturiser</option>
+              <option value="oily">Oily — shine by midday, visible pores</option>
+              <option value="combination">Combination — oily T-zone, dry cheeks</option>
+              <option value="sensitive">Sensitive — stings easily, redness, reacts to new products</option>
+            </select>
+            <p class="hint">Sensitive skin gets fewer active nights and a longer ramp; oily skin gets the fuller schedule.</p>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <span class="field-label">Steps you own</span>
+            <div class="check-row"><input type="checkbox" id="kb-step-oil" checked><label for="kb-step-oil" style="margin:0;font-weight:500">Oil Cleanser (first cleanse, evening)</label></div>
+            <div class="check-row"><input type="checkbox" id="kb-step-water" checked><label for="kb-step-water" style="margin:0;font-weight:500">Water Cleanser</label></div>
+            <div class="check-row"><input type="checkbox" id="kb-step-toner" checked><label for="kb-step-toner" style="margin:0;font-weight:500">Toner</label></div>
+            <div class="check-row"><input type="checkbox" id="kb-step-essence" checked><label for="kb-step-essence" style="margin:0;font-weight:500">Essence</label></div>
+            <div class="check-row"><input type="checkbox" id="kb-step-serum" checked><label for="kb-step-serum" style="margin:0;font-weight:500">Serum</label></div>
+            <div class="check-row"><input type="checkbox" id="kb-step-moist" checked><label for="kb-step-moist" style="margin:0;font-weight:500">Moisturizer</label></div>
+            <div class="check-row"><input type="checkbox" id="kb-step-sun" checked><label for="kb-step-sun" style="margin:0;font-weight:500">Sunscreen</label></div>
+          </div>
+        </div>
+        <div>
+          <div class="note note-info" style="margin-top:0">
+            <strong>How the order is decided</strong>
+            <ul style="margin:8px 0 0;padding-left:18px;font-size:.86rem;line-height:1.55">
+              <li><strong>pH-dependent actives first</strong> — a low-pH acid or L-ascorbic acid goes on bare skin, before anything that raises the surface pH.</li>
+              <li><strong>Water before oil</strong> — thinnest texture to thickest, so a serum is not asked to cross a cream.</li>
+              <li><strong>Humectants, then emollients, then occlusives</strong> — hydration, then barrier lipids, then a seal.</li>
+              <li><strong>Sunscreen last in the morning</strong> — it is a film, and everything goes under it.</li>
+            </ul>
+          </div>
+          <div class="field" style="margin:14px 0 0">
+            <span class="field-label">Your routine at a glance</span>
+            <p class="hint" id="kb-routine-summary" style="margin:0">—</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:26px">Morning</h3>
+      <div class="table-wrap">
+        <table class="kb-routine">
+          <caption>AM order: cleanse, treat, hydrate, seal, protect. Rows marked “add” are steps the actives you chose make necessary.</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col">What to use</th><th scope="col">Why here</th><th scope="col">When</th></tr></thead>
+          <tbody id="kb-am-body"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:22px">Evening</h3>
+      <div class="table-wrap">
+        <table class="kb-routine">
+          <caption>PM order. The “When” column says which nights a row belongs to; rows without a night label are every night.</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col">What to use</th><th scope="col">Why here</th><th scope="col">When</th></tr></thead>
+          <tbody id="kb-pm-body"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:22px">Seven-night plan</h3>
+      <p class="hint" style="margin-top:-4px" id="kb-week-note">—</p>
+      <div class="kb-week" id="kb-week"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" type="button" data-copy="kb-copy">Copy the full routine</button>
+        <button class="btn" type="button" data-copy="kb-copy-conflicts">Copy conflicts only</button>
+      </div>
+      <textarea id="kb-copy" class="sr-only" readonly aria-hidden="true"></textarea>
+      <textarea id="kb-copy-conflicts" class="sr-only" readonly aria-hidden="true"></textarea>
+      <p class="note note-warn" style="margin-top:16px;font-size:.8rem">Educational skincare layering guide only — not medical or dermatological advice. A routine that suits your skin may look nothing like this one; formulation, concentration and your own history matter more than the ingredient names.</p>
+    </div>
+  </div>
+
+  <div class="wrap prose section">
+    <h2 id="what">What this tool does, and what it refuses to do</h2>
+    <p>A shelf of skincare is really an ingredient list wearing several labels. Two products can each be perfectly good and still be a poor combination: a low-pH acid that needs bare skin, a peptide serum that is happiest at a neutral pH, a sunscreen that has to sit on top of everything. Nothing on a bottle tells you that, because each bottle only describes itself. The gap between “these are all good products” and “these work in one routine” is where most irritation begins — and it is the gap this page fills.</p>
+    <p>There are two halves. The first is a <strong>conflict checker</strong> for 14 common actives, from retinol and the two direct acids through vitamin C, benzoyl peroxide, niacinamide, azelaic and tranexamic acid to centella, snail mucin, hyaluronic acid, ceramides and peptides. Tick what you use and the page names every pair that stings, cancels out or should not share a night, says in one line <em>why</em>, and then proposes a split: this one in the morning, this one in the evening, these two on alternate nights.</p>
+    <p>The second is a <strong>layering builder</strong>. It takes your skin type and the steps you actually own — oil cleanser, water cleanser, toner, essence, serum, moisturiser, sunscreen — and returns a morning table and an evening table in the order the products should go on, each row explaining why it sits where it does. When two actives need separating, it does not just say “alternate”: it lays out a seven-night week with the active nights marked, and you can copy the whole thing into a note on your phone.</p>
+    <p>The ordering rules are the ordinary ones, applied consistently. pH-dependent actives go first, because they only do their work at their own acidity and a hydrating layer underneath can raise the surface pH enough to blunt them. Water-based textures go before oil-based ones, because a water-soluble serum applied over a cream mostly stays on the cream. Humectants go before emollients, emollients before occlusives, and sunscreen goes last in the morning because it is a film rather than a treatment. Thinnest to thickest, acid before cream, protect at the end.</p>
+    <p>Two deliberate decisions shape the page. First, <strong>there are no brands and no products on it</strong> — only generic ingredient names and the seven ordinary step names, so nothing here can be read as an endorsement or a recommendation to buy anything. Second, <strong>nothing is sent anywhere</strong>: the checker and the builder are a few hundred lines of JavaScript in this page, which means they work on a plane, in a bathroom with bad signal, or years from now when some of today's products have been discontinued.</p>
+    <p>What it will not do is diagnose your skin or promise that a combination is safe for you. An ingredient name is not a formulation: 5% niacinamide and 20% niacinamide behave differently, a buffered acid is not the same as a free acid, and a product that has oxidised in a warm bathroom is not the product the label describes. The page is a way to reason about a routine before you put it on your face — a starting point to patch-test from, not a clearance.</p>
+
+    <h2 id="rules">Layering rules, pH, and which conflicts are real</h2>
+    <p>Three rules settle most ordering questions, and every one of them is a physical constraint rather than a brand ritual.</p>
+    <p><strong>Rule one: an active that depends on pH must reach the skin at its own pH.</strong> L-ascorbic acid is formulated below roughly pH 3.5 and is most stable and most useful in that range; alpha-hydroxy and beta-hydroxy acids are typically buffered to pH 3–4; niacinamide, peptides and most humectants sit near pH 5–7. Apply a neutral hydrating toner first and you have changed the surface the acid lands on. That is why the builder puts a low-pH step immediately after cleansing, and why it puts everything else after it.</p>
+    <p><strong>Rule two: water before oil, thin before thick.</strong> Water-based serums are formulated to cross a hydrated surface; a rich cream is formulated to sit on it. Put the cream on first and the serum has nowhere to go, which is why “serum after moisturiser” wastes the serum rather than doing harm — a waste, not a crisis, but a waste nonetheless.</p>
+    <p><strong>Rule three: the last layer is a film.</strong> Sunscreen is designed to stay on the surface and to be disturbed as little as possible; anything applied over it moves it around. Occlusives such as a heavy balm at night work the same way — they seal what is underneath, so they go last, and there is no point putting an active on top of them.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>The four ordering rules as the builder applies them, with the mistake each one prevents.</caption>
+        <thead><tr><th scope="col">Rule</th><th scope="col">What it means on your face</th><th scope="col">The mistake it prevents</th></tr></thead>
+        <tbody style="white-space:normal">
+          <tr><td>pH first</td><td>Low-pH acid or L-ascorbic acid goes on bare, dry skin, then wait a minute or two</td><td>A pH 6 toner or essence applied first, which raises the surface pH and makes the acid sting without working as well</td></tr>
+          <tr><td>Thinnest to thickest</td><td>Toner, essence, serum, lotion, cream, balm — in that order</td><td>A serum applied over a cream, where it sits on top and does very little</td></tr>
+          <tr><td>Actives before hydrators</td><td>Treatments first, then centella, snail mucin, hyaluronic acid and ceramides</td><td>Buffering an acid so heavily that it no longer exfoliates — soothing layers go after, not before</td></tr>
+          <tr><td>Protect last</td><td>Sunscreen is the final morning step and is not rubbed over</td><td>A moisturiser applied over sunscreen, which dilutes the film and the stated SPF</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Conflicts are a different question: not <em>where</em> a product goes but <em>whether</em> it should be there at all. There are four mechanisms behind the warnings on this page, and it helps to know which one you are looking at.</p>
+    <ul>
+      <li><strong>The same target hit twice.</strong> Retinol accelerates how quickly the surface renews itself; an AHA dissolves the bonds holding dead cells together. Each is fine alone; together, in one night, the skin is being remodelled from two directions and the usual result is stinging, flaking and a barrier that needs a week off. This is the most common real conflict in K-beauty routines, and the reason the builder's default answer is alternate nights rather than “stop using one”.</li>
+      <li><strong>Oxidation.</strong> Benzoyl peroxide is a strong oxidiser. Applied with or under L-ascorbic acid it can oxidise the vitamin C before it has done anything, and with retinol it can do the same to the retinoid. Chemical incompatibility, not a philosophical one: the ingredient is spent before it reaches the skin.</li>
+      <li><strong>An unstable complex.</strong> Copper peptides are a peptide chain holding a copper ion, and a strongly acidic environment can break that arrangement apart. Formulators keep them away from direct acids and from L-ascorbic acid for that reason. Nothing dramatic happens on your face — the peptide simply stops being the thing you paid for, and may tingle.</li>
+      <li><strong>Irritation load.</strong> Azelaic acid with an AHA, benzoyl peroxide with BHA, two exfoliants in one week: each pairing is used by some formulators, and each raises the chance of a sting on skin that is already dry or reactive. These are warnings, not prohibitions, and this page labels them as such.</li>
+    </ul>
+    <p>Just as important are the conflicts that are not conflicts. <strong>Niacinamide and vitamin C</strong> is the most repeated warning in skincare writing and the least supported: the claim is usually traced to a 1960s experiment in which the two were heated together, converting the vitamin C into nicotinic acid, which can flush the skin. Heat and time did that, not a face. Modern products combine them constantly. The practical caveat is strength — a high-percentage L-ascorbic acid serum under a high-percentage niacinamide serum can sting on sensitive skin, so separate them if it does. <strong>Retinol and niacinamide</strong> is another non-conflict, and a genuinely useful pairing: the niacinamide supports the barrier the retinol is working on. And <strong>the twenty-minute wait</strong> between layers is mostly mythology; a minute or two is enough for the water to settle, and the actives work over hours, not seconds.</p>
+    <p>The tool also encodes a less obvious rule: <strong>how many active nights a week a routine should have is a function of skin type</strong>. Sensitive skin gets one or two active nights and a longer ramp; oily skin can take three or four; dry skin gets fewer acid nights because the flaking afterwards costs more than the exfoliation gains. That is why the seven-night plan changes when you change the skin-type menu, and why the same set of actives can produce two different weeks.</p>
+
+    <h2 id="examples">Three worked examples</h2>
+    <div class="example">
+      <h3>Oily and blemish-prone: retinol, BHA and benzoyl peroxide</h3>
+      <p><strong>What they tick:</strong> retinol, salicylic acid, benzoyl peroxide, niacinamide. Skin type: oily.</p>
+      <p><strong>What the checker finds:</strong> two “separate them” warnings — retinol with salicylic acid, and retinol with benzoyl peroxide — plus a “use with care” for benzoyl peroxide with salicylic. All three are trying to dry the same spot at once, and benzoyl peroxide would oxidise the retinol anyway.</p>
+      <p><strong>What the builder does:</strong> benzoyl peroxide moves to the morning, retinol takes Monday, Wednesday and Friday nights, salicylic acid takes Tuesday and Saturday, and Thursday and Sunday are barrier-only. Niacinamide stays in both routines as the serum under the moisturiser, and sunscreen is added to the morning with a warning, because two of those actives raise sun sensitivity.</p>
+      <p><strong>How to read it:</strong> this is a routine for skin that has already settled on each active. Starting all three in one week is the classic way to end up with a face that stings — add one, wait a fortnight, then the next.</p>
+    </div>
+    <div class="example">
+      <h3>Sensitive, new to actives: vitamin C, niacinamide and centella</h3>
+      <p><strong>What they tick:</strong> vitamin C (L-ascorbic acid), niacinamide, centella asiatica, hyaluronic acid. Skin type: sensitive.</p>
+      <p><strong>What the checker finds:</strong> no real conflicts. Vitamin C with niacinamide comes back as a fine pairing with a note about strength, not a warning to separate.</p>
+      <p><strong>What the builder does:</strong> vitamin C in the morning on bare skin, after a rinse and before the hydrating layers; niacinamide in the evening; centella as the toner in both routines; hyaluronic acid under the moisturiser; sunscreen last in the morning. No acid nights at all, so the seven-night plan is the same every night — hydrating and barrier work.</p>
+      <p><strong>How to read it:</strong> the routine is deliberately boring, which is the point. For sensitive skin the useful test is whether the vitamin C stings for more than a moment; if it does, move it to a lower percentage or swap it for a gentler derivative rather than adding a soothing layer on top to hide the sting.</p>
+    </div>
+    <div class="example">
+      <h3>Dry and mature: retinol, peptides, copper peptides and an AHA</h3>
+      <p><strong>What they tick:</strong> retinol, glycolic acid, peptides, copper peptides, ceramides. Skin type: dry.</p>
+      <p><strong>What the checker finds:</strong> retinol with glycolic acid as a “separate them”; copper peptides with glycolic acid as a second; and peptides with glycolic acid as a “use with care”. Three warnings from five ingredients, which is normal when two exfoliating paths meet two peptide serums.</p>
+      <p><strong>What the builder does:</strong> retinol on Monday and Thursday, glycolic acid on Tuesday and Saturday, copper peptides on the recovery nights rather than on acid nights, plain peptides as the evening serum on the other nights, and ceramides in the moisturiser every night. Dry skin gets two acid nights instead of three, because the flaking afterwards costs more than the exfoliation gains.</p>
+      <p><strong>How to read it:</strong> the copper peptide serum is not wasted, it is delayed. The recovery-night slot is where a barrier product earns its price, and it is also what makes three active nights a week survivable on dry skin.</p>
+    </div>
+
+    <h2 id="limits">Limits, patch testing, and when to ask a professional</h2>
+    <p>This page reasons about ingredients. Your skin responds to formulations, and the gap between the two is large enough to state plainly.</p>
+    <ul>
+      <li><strong>An ingredient name is not a formulation.</strong> Concentration, pH, the vehicle that carries it, the preservative system and the packaging all change what a product does. A 20% L-ascorbic acid serum at pH 2.5 and a 5% derivative at pH 5 share a word and little else. Two products with identical ingredient lists can behave differently on the same face.</li>
+      <li><strong>Patch-test before you commit.</strong> Apply a small amount behind the ear or on the inner forearm, leave it 24 to 48 hours, and check. It is a crude test that misses delayed reactions and says nothing about how a product layers with others, but it catches the obvious ones before they happen on your face.</li>
+      <li><strong>Irritation is not purging.</strong> A retinoid can bring existing congestion to the surface in the first weeks, mostly where you normally break out. Burning, itching, spreading redness or flaking outside those areas is irritation, and the answer is fewer nights and more moisturiser — not another active on top.</li>
+      <li><strong>Stop rules.</strong> Stop a product if it stings for more than a minute, if the skin stays red the next morning, or if a rash spreads. Go back to a plain cleanser and moisturiser for a week before reintroducing anything, one product at a time.</li>
+      <li><strong>Prescriptions and pregnancy.</strong> If you use a prescribed retinoid, adapalene, hydroquinone or a medicated acne treatment, the prescriber's schedule outranks anything here. Retinoids and several other actives have specific guidance in pregnancy and breastfeeding that belongs with a clinician, not a web page.</li>
+      <li><strong>Sun and expiry.</strong> Actives that increase sun sensitivity — retinoids, AHAs, benzoyl peroxide — make morning sunscreen non-negotiable rather than optional. And an oxidised vitamin C serum (orange-brown rather than pale) or a retinol that has sat in a warm bathroom is not the product the label promised.</li>
+    </ul>
+    <p>None of this is a diagnosis, and a tool that told you otherwise would be lying. If you have a persistent rash, cystic acne, rosacea, eczema or a reaction that is spreading, the person to see is a pharmacist or a doctor, and the useful thing to bring is the ingredient list of everything you have used — not a screenshot of a routine builder.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Is niacinamide and vitamin C really a conflict?</summary>
+        <div>
+          <p>Probably not, in the form you can buy today. The claim is usually traced to a study from the 1960s in which the two were heated together and the vitamin C converted into nicotinic acid, which can cause flushing — a reaction that needs heat and time a shelf product and a face do not provide. Modern formulations combine them routinely, and the page flags the pair as fine.</p>
+          <p>The practical caveat is strength rather than chemistry. A high-percentage L-ascorbic acid serum applied directly under a high-percentage niacinamide serum can sting on sensitive skin. If it does, move one of them to the evening instead of giving either up — the same advice applies to most “they might react” pairs.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Can I use retinol and salicylic acid in the same routine?</summary>
+        <div>
+          <p>In the same week, yes; on the same night, usually not. They push the same surface in two ways at once — salicylic acid loosens the plug inside the pore while retinol accelerates how fast the skin replaces itself — and together they commonly produce stinging, flaking and a barrier that takes a week to settle. The checker marks this pair as one to separate.</p>
+          <p>The usual arrangement is retinol on two or three nights, the acid on two other nights, and barrier-only nights in between; that is exactly the split the builder generates, and it changes with skin type. If you are sensitive, start with one of them and add the second after a month rather than starting both at once.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does the order of layers actually matter, or is it just marketing?</summary>
+        <div>
+          <p>Order matters for three reasons, and only one of them is about absorption. Several actives only work at their own pH, so a hydrating toner applied first can raise the surface pH and blunt the acid that follows. Water-based products need to sit under richer ones, because a serum applied over a cream mostly stays on the cream. And the last layer is a film — sunscreen especially — which anything rubbed on top of it disturbs.</p>
+          <p>Within those rules the minute-by-minute ritual is mostly preference. A one- to two-minute wait between an active and the next layer is enough for most people; the twenty-minute wait that circulates online is not supported by much, and the actives keep working for hours regardless.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How do I start a new active without wrecking my skin?</summary>
+        <div>
+          <p>One new product at a time, two or three nights a week, for two to four weeks before you add frequency or another active. Patch-test on the inner forearm or behind the ear and wait 24 to 48 hours, keep a plain moisturiser on top, and keep sunscreen in the morning routine from day one.</p>
+          <p>Stop and return to barrier-only care if you get burning rather than a light tingle, or if flaking spreads beyond the areas you applied it to. And if you are using a prescription retinoid or another prescribed topical, follow the prescriber's instructions rather than any schedule on this page — the schedule here is a general starting point, not a plan that knows your history.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="sources">Sources and how to check the details</h2>
+    <p>The pH ranges, layering conventions and conflict notes are working knowledge of cosmetic formulation, checked against the reference material below in December 2026. Where a claim depends on a specific product's formulation rather than a general rule, the page says so instead of stating it as certain.</p>
+    <ul>
+      <li><strong>Ingredient names and regulatory functions:</strong> CosIng, the European Commission's cosmetics ingredient database. <a href="https://ec.europa.eu/growth/tools-databases/cosing/" rel="nofollow noopener">ec.europa.eu — CosIng</a></li>
+      <li><strong>Cosmetics labelling, safety and sunscreen claims:</strong> U.S. Food and Drug Administration. <a href="https://www.fda.gov/cosmetics" rel="nofollow noopener">fda.gov/cosmetics</a></li>
+      <li><strong>Patch testing and skin-care guidance for the public:</strong> American Academy of Dermatology. <a href="https://www.aad.org/public" rel="nofollow noopener">aad.org/public</a></li>
+    </ul>
+    <p class="note note-warn"><strong>Not medical advice.</strong> This page describes general layering conventions and commonly reported ingredient interactions. It cannot tell you whether a product is safe for your skin, and it is not a substitute for a pharmacist, doctor or dermatologist — especially for a diagnosed condition, a prescription routine, or pregnancy.</p>
+    <p class="note">This page is an independent, unofficial guide. It is not affiliated with, endorsed by or sponsored by any cosmetics brand, retailer or manufacturer, and it names no brands, products or people. Every ingredient and step name on it is an ordinary generic term.</p>
+
+    <h2 id="related">Related tools</h2>
+    <ul class="related">
+      <li><a href="kpop-goods-customs-calculator.html"><strong>K-Pop Goods Customs Calculator</strong><span>Ordering a haul from Korea? Work out the duty and carrier fees before you fill the cart.</span></a></li>
+      <li><a href="kfood-menu-allergy-guide.html"><strong>Korean Food Spice &amp; Allergy Card</strong><span>Reactions are not always topical. Build a Korean card for what you cannot eat, too.</span></a></li>
+      <li><a href="timezone-planner.html"><strong>Timezone &amp; Stream Scheduler</strong><span>Flying long-haul? See what your morning and evening routine become at the other end.</span></a></li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+      <p>Free, ad-supported calculators for creators, freelancers, and anyone who would rather check the math than trust a headline number.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="youtube-rpm-calculator.html">YouTube RPM calculator</a></li>
+        <li><a href="sponsor-rate-calculator.html">Sponsorship rate</a></li>
+        <li><a href="freelance-margin-tax-calculator.html">Freelance net margin</a></li>
+        <li><a href="timezone-planner.html">Timezone planner</a></li>
+        <li><a href="video-aspect-bitrate.html">Video file size</a></li>
+        <li><a href="password-entropy-tool.html">Password entropy</a></li>
+        <li><a href="kpop-goods-customs-calculator.html">K-pop goods customs</a></li>
+        <li><a href="kfood-menu-allergy-guide.html">K-food allergy card</a></li>
+        <li><a href="kbeauty-routine-ingredient-checker.html">K-beauty ingredient checker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> KitLedger. All calculations run on your device.</span>
+    <span>Educational skincare guide only — not medical advice.</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var DISCLAIMER = 'Educational skincare layering guide only — not medical or dermatological advice.';
+  var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+  /* ---------- Ingredient data -------------------------------------------------
+     slot  = preferred step; rank = order inside a step (lower goes on first);
+     night = 'retinol' | 'acid' | 'recovery' when the active belongs to a subset of nights. */
+  var ING = [
+    { id: 'retinol', name: 'Retinol', slot: 'Serum', rank: 5, am: false, pm: true, night: 'retinol',
+      apply: 'Retinol — a pea-sized amount for the whole face, on dry skin',
+      why: 'Night only: daylight degrades it, and it makes skin more sun-sensitive.' },
+    { id: 'glycolic', name: 'Glycolic Acid (AHA)', slot: 'Serum', rank: 1, am: false, pm: true, night: 'acid',
+      apply: 'Glycolic Acid (AHA) — a thin layer, avoiding the eye area',
+      why: 'pH-dependent, so it needs bare skin; everything else waits a minute.' },
+    { id: 'salicylic', name: 'Salicylic Acid (BHA)', slot: 'Serum', rank: 1.5, am: false, pm: true, night: 'acid',
+      apply: 'Salicylic Acid (BHA) — a thin layer over the oily areas',
+      why: 'Oil-soluble and pH-dependent: it goes on before anything water-rich.' },
+    { id: 'vitc', name: 'Vitamin C (L-Ascorbic Acid)', slot: 'Serum', rank: 2, am: true, pm: false, night: null,
+      apply: 'Vitamin C (L-Ascorbic Acid) — 3–4 drops, patted in',
+      why: 'A low-pH antioxidant, so it is the first thing on bare skin in the morning.' },
+    { id: 'benzoyl', name: 'Benzoyl Peroxide', slot: 'Serum', rank: 4, am: true, pm: false, night: null,
+      apply: 'Benzoyl Peroxide — a thin layer, or a five-minute spot treatment',
+      why: 'An oxidiser: kept away from retinol and vitamin C, and it bleaches fabric.' },
+    { id: 'niacinamide', name: 'Niacinamide', slot: 'Serum', rank: 6, am: true, pm: true, night: null,
+      apply: 'Niacinamide serum — 2–3 drops',
+      why: 'Comfortable near neutral pH, so it sits after any low-pH step.' },
+    { id: 'azelaic', name: 'Azelaic Acid', slot: 'Serum', rank: 3, am: true, pm: true, night: null,
+      apply: 'Azelaic Acid — a thin layer',
+      why: 'A mild acid, so it follows the stronger low-pH step and precedes hydrators.' },
+    { id: 'tranexamic', name: 'Tranexamic Acid', slot: 'Toner', rank: 9, am: true, pm: true, night: null,
+      apply: 'Tranexamic Acid — as a toner or serum step',
+      why: 'Water-soluble and easy-going: almost no pH demands, so it can go early.' },
+    { id: 'centella', name: 'Centella Asiatica', slot: 'Toner', rank: 11, am: true, pm: true, night: null,
+      apply: 'Centella Asiatica toner — patted in',
+      why: 'Soothing and pH-neutral: it belongs after the actives, not before them.' },
+    { id: 'snail', name: 'Snail Mucin', slot: 'Essence', rank: 12, am: true, pm: true, night: null,
+      apply: 'Snail Mucin essence — pressed in',
+      why: 'A film-forming humectant: it seals in the watery layers and neutralises nothing.' },
+    { id: 'hyaluronic', name: 'Hyaluronic Acid', slot: 'Essence', rank: 13, am: true, pm: true, night: null,
+      apply: 'Hyaluronic Acid — on skin that is still slightly damp',
+      why: 'Holds water in the upper layers; it needs a moisturiser on top of it.' },
+    { id: 'ceramides', name: 'Ceramides', slot: 'Moisturizer', rank: 30, am: true, pm: true, night: null,
+      apply: 'Ceramide moisturiser — a generous layer',
+      why: 'Barrier lipids go over everything water-based: they are the seal, not the treatment.' },
+    { id: 'peptides', name: 'Peptides', slot: 'Serum', rank: 7, am: true, pm: true, night: null,
+      apply: 'Peptide serum — 2–3 drops',
+      why: 'Happiest near neutral pH, so after any acid step; a very low pH can blunt it.' },
+    { id: 'copper', name: 'Copper Peptides', slot: 'Serum', rank: 8, am: false, pm: true, night: 'recovery',
+      apply: 'Copper Peptide serum — 2–3 drops',
+      why: 'Its copper complex is unstable at low pH, so it takes the nights without acid.' }
+  ];
+
+  /* ---------- Conflict rules -------------------------------------------------
+     sev: high = do not use in the same session; caution = usable but watch for sting;
+     info = commonly called a conflict, and is not one. */
+  var RULES = [
+    { a: 'retinol', b: 'glycolic', sev: 'high', title: 'Retinol + Glycolic Acid (AHA)',
+      why: 'Both remodel the surface: the acid dissolves the glue between dead cells while retinol speeds up how fast new ones arrive. In one night that usually means stinging, flaking and a barrier that takes days to settle.',
+      fix: 'Retinol on two or three nights, the AHA on two others, barrier-only in between — the week below is built that way.' },
+    { a: 'retinol', b: 'salicylic', sev: 'high', title: 'Retinol + Salicylic Acid (BHA)',
+      why: 'The same double hit, with BHA adding its own drying effect inside the pore. Together they tend to leave skin tight and flaky rather than clear.',
+      fix: 'Keep them on different nights, with a plain moisturiser on both.' },
+    { a: 'retinol', b: 'benzoyl', sev: 'high', title: 'Retinol + Benzoyl Peroxide',
+      why: 'Benzoyl peroxide is an oxidiser and can oxidise the retinol before it has done anything, while both dry the same areas.',
+      fix: 'Benzoyl peroxide in the morning (or as a short-contact spot treatment); retinol at night.' },
+    { a: 'vitc', b: 'benzoyl', sev: 'high', title: 'Vitamin C (L-Ascorbic Acid) + Benzoyl Peroxide',
+      why: 'Benzoyl peroxide oxidises L-ascorbic acid on contact, so the vitamin C is spent before it reaches the skin — and the pair often stings.',
+      fix: 'Vitamin C in the morning, benzoyl peroxide in the evening, or the peroxide as a spot treatment away from the vitamin C.' },
+    { a: 'copper', b: 'vitc', sev: 'high', title: 'Copper Peptides + Vitamin C (L-Ascorbic Acid)',
+      why: 'A low-pH environment can break apart the copper-peptide complex, so the peptide stops being the thing you paid for.',
+      fix: 'Vitamin C in the morning; copper peptides at night on the nights without an acid.' },
+    { a: 'copper', b: 'glycolic', sev: 'high', title: 'Copper Peptides + Glycolic Acid (AHA)',
+      why: 'The acid’s low pH destabilises the copper complex, and the two together often tingle.',
+      fix: 'The acid on its own nights, copper peptides on the recovery nights.' },
+    { a: 'copper', b: 'salicylic', sev: 'high', title: 'Copper Peptides + Salicylic Acid (BHA)',
+      why: 'The same pH problem as with any direct acid: the copper-peptide complex is happiest near neutral pH.',
+      fix: 'BHA on its nights, copper peptides on the nights off.' },
+    { a: 'copper', b: 'benzoyl', sev: 'high', title: 'Copper Peptides + Benzoyl Peroxide',
+      why: 'Benzoyl peroxide oxidises the peptide, and the pairing is a common source of stinging.',
+      fix: 'Peroxide in the morning, copper peptides at night.' },
+    { a: 'vitc', b: 'glycolic', sev: 'caution', title: 'Vitamin C (L-Ascorbic Acid) + Glycolic Acid (AHA)',
+      why: 'Both want a low pH, and neither works better for being layered on the other; the stack mainly raises the chance of stinging.',
+      fix: 'Vitamin C in the morning, AHA at night — which is where this tool puts them anyway.' },
+    { a: 'vitc', b: 'salicylic', sev: 'caution', title: 'Vitamin C (L-Ascorbic Acid) + Salicylic Acid (BHA)',
+      why: 'Same story as with an AHA: two low-pH products in one session, added sting and no extra benefit.',
+      fix: 'Vitamin C in the morning, BHA at night.' },
+    { a: 'glycolic', b: 'salicylic', sev: 'caution', title: 'Glycolic Acid (AHA) + Salicylic Acid (BHA)',
+      why: 'Two exfoliants in one session: the exfoliation is not additive, but the dryness and stinging usually are. Plenty of routines use both — on different nights.',
+      fix: 'Use one acid per acid night rather than layering both; alternate them week to week.' },
+    { a: 'azelaic', b: 'retinol', sev: 'caution', title: 'Azelaic Acid + Retinol',
+      why: 'Not a chemical conflict — the two are often prescribed together — but stacked on bare skin they tend to sting, and both can dry the same areas.',
+      fix: 'Azelaic acid in the morning, retinol at night, with a moisturiser between them.' },
+    { a: 'azelaic', b: 'glycolic', sev: 'caution', title: 'Azelaic Acid + Glycolic Acid (AHA)',
+      why: 'Two acids on the same skin: the exfoliation is not additive and the irritation often is.',
+      fix: 'Pick one acid per session; azelaic acid is gentler in the morning on the days off.' },
+    { a: 'azelaic', b: 'salicylic', sev: 'caution', title: 'Azelaic Acid + Salicylic Acid (BHA)',
+      why: 'Mild on its own, but two acid layers on the same evening are a common cause of a persistent tingle.',
+      fix: 'One in the morning and one at night, or alternate the nights.' },
+    { a: 'peptides', b: 'glycolic', sev: 'caution', title: 'Peptides + Glycolic Acid (AHA)',
+      why: 'A very low pH can reduce the benefit of some peptides, which is why formulators usually keep them in separate products.',
+      fix: 'The acid on its night, peptides on the other nights — or a peptide moisturiser once the acid has dried.' },
+    { a: 'peptides', b: 'salicylic', sev: 'caution', title: 'Peptides + Salicylic Acid (BHA)',
+      why: 'Same caution as with an AHA: the acid’s pH is not friendly to every peptide, so the pairing is wasted money more than it is dangerous.',
+      fix: 'BHA on its night, peptides on the nights off.' },
+    { a: 'benzoyl', b: 'salicylic', sev: 'caution', title: 'Benzoyl Peroxide + Salicylic Acid (BHA)',
+      why: 'Both dry and both irritate. Some products combine them, but stacking two separate ones on the same area is a common cause of peeling.',
+      fix: 'One in the morning and one at night, or the peroxide only as a spot treatment.' },
+    { a: 'niacinamide', b: 'vitc', sev: 'info', title: 'Niacinamide + Vitamin C (L-Ascorbic Acid)',
+      why: 'The most repeated warning in skincare writing, usually traced to a 1960s experiment in which the two were heated together and the vitamin C turned into nicotinic acid. Heat did that, not a face: modern products combine them constantly.',
+      fix: 'Use them in the same routine. Separate them only if a very high percentage of either stings.' },
+    { a: 'retinol', b: 'niacinamide', sev: 'info', title: 'Retinol + Niacinamide',
+      why: 'A useful pairing rather than a conflict: niacinamide supports the barrier the retinol is working on.',
+      fix: 'Either together in the evening, or niacinamide in the morning if the retinol stings.' },
+    { a: 'retinol', b: 'hyaluronic', sev: 'info', title: 'Retinol + Hyaluronic Acid',
+      why: 'Hyaluronic acid neutralises nothing; it simply makes a retinoid easier to tolerate.',
+      fix: 'Hyaluronic acid after the retinol, then a moisturiser.' },
+    { a: 'retinol', b: 'ceramides', sev: 'info', title: 'Retinol + Ceramides',
+      why: 'Ceramides are what makes a retinoid routine survivable — the barrier layer that keeps the flaking manageable.',
+      fix: 'A ceramide moisturiser every night, including retinol nights.' },
+    { a: 'retinol', b: 'centella', sev: 'info', title: 'Retinol + Centella Asiatica',
+      why: 'Centella soothes without neutralising the retinol, so it is a sensible layer after it.',
+      fix: 'Centella in the toner step after the retinol has dried.' },
+    { a: 'snail', b: 'glycolic', sev: 'info', title: 'Snail Mucin + Glycolic Acid (AHA)',
+      why: 'Snail mucin does not buffer an acid and does not raise the pH enough to matter — the acid still needs bare skin first, and the mucin goes after.',
+      fix: 'Acid first, snail mucin as the essence afterwards.' },
+    { a: 'snail', b: 'salicylic', sev: 'info', title: 'Snail Mucin + Salicylic Acid (BHA)',
+      why: 'No conflict: the mucin is a humectant film, applied after the acid rather than underneath it.',
+      fix: 'BHA first, snail mucin after.' },
+    { a: 'hyaluronic', b: 'glycolic', sev: 'info', title: 'Hyaluronic Acid + Glycolic Acid (AHA)',
+      why: 'A hydrating buffer after the acid, not a neutraliser — the acid has already done its work.',
+      fix: 'Acid first, hyaluronic acid on damp skin after.' },
+    { a: 'tranexamic', b: 'vitc', sev: 'info', title: 'Tranexamic Acid + Vitamin C (L-Ascorbic Acid)',
+      why: 'Two brighteners that are commonly formulated together; no pH or oxidation problem between them.',
+      fix: 'Either order in the morning; tranexamic acid is the more forgiving of the two.' },
+    { a: 'tranexamic', b: 'niacinamide', sev: 'info', title: 'Tranexamic Acid + Niacinamide',
+      why: 'A common brightening pair with no known interaction.',
+      fix: 'Layer in either order, before the moisturiser.' },
+    { a: 'azelaic', b: 'niacinamide', sev: 'info', title: 'Azelaic Acid + Niacinamide',
+      why: 'Comfortable together; niacinamide often softens the tingle from azelaic acid.',
+      fix: 'Azelaic acid first, niacinamide after.' },
+    { a: 'ceramides', b: 'hyaluronic', sev: 'info', title: 'Ceramides + Hyaluronic Acid',
+      why: 'The textbook pair: a humectant to hold water, then barrier lipids to seal it in.',
+      fix: 'Hyaluronic acid, then the ceramide moisturiser.' }
+  ];
+
+  /* ---------- Small helpers ------------------------------------------------- */
+  function el(id) { return document.getElementById(id); }
+  function box(id) { var n = el('kb-in-' + id); return !!(n && n.checked); }
+  function stepOn(id) { var n = el(id); return !!(n && n.checked); }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function selected() {
+    var out = [], i;
+    for (i = 0; i < ING.length; i++) if (box(ING[i].id)) out.push(ING[i]);
+    return out;
+  }
+  function nameOf(id) {
+    for (var i = 0; i < ING.length; i++) if (ING[i].id === id) return ING[i].name;
+    return id;
+  }
+  function skinType() {
+    var v = el('kb-skin') ? el('kb-skin').value : 'normal';
+    return v || 'normal';
+  }
+  function skinLabel() {
+    var map = { normal: 'Normal', dry: 'Dry', oily: 'Oily', combination: 'Combination', sensitive: 'Sensitive' };
+    return map[skinType()] || 'Normal';
+  }
+  function ownsSlot(kind) {
+    if (kind === 'Toner') return stepOn('kb-step-toner');
+    if (kind === 'Essence') return stepOn('kb-step-essence');
+    if (kind === 'Serum') return stepOn('kb-step-serum');
+    return true;
+  }
+  function assignSlot(g) {
+    if (g.slot === 'Toner' && !ownsSlot('Toner')) return 'Serum';
+    if (g.slot === 'Essence' && !ownsSlot('Essence')) return 'Serum';
+    return g.slot;
+  }
+  function byRank(a, b) { return a.rank - b.rank; }
+
+  /* ---------- The week ------------------------------------------------------ */
+  function buildWeek() {
+    var type = skinType();
+    var sel = selected();
+    var ret = false, acidIds = [], i;
+    for (i = 0; i < sel.length; i++) {
+      if (sel[i].id === 'retinol') ret = true;
+      if (sel[i].night === 'acid') acidIds.push(sel[i].id);
+    }
+    var acid = acidIds.length > 0;
+    var map = {};
+    for (i = 0; i < DAYS.length; i++) map[DAYS[i]] = 'recovery';
+    if (ret && acid) {
+      if (type === 'sensitive') { map.Mon = 'retinol'; map.Thu = 'retinol'; map.Sat = 'acid'; }
+      else if (type === 'dry') { map.Mon = 'retinol'; map.Thu = 'retinol'; map.Tue = 'acid'; map.Sat = 'acid'; }
+      else { map.Mon = 'retinol'; map.Wed = 'retinol'; map.Fri = 'retinol'; map.Tue = 'acid'; map.Sat = 'acid'; }
+    } else if (ret) {
+      if (type === 'sensitive' || type === 'dry') { map.Mon = 'retinol'; map.Thu = 'retinol'; }
+      else { map.Mon = 'retinol'; map.Wed = 'retinol'; map.Fri = 'retinol'; }
+    } else if (acid) {
+      if (type === 'sensitive') { map.Wed = 'acid'; }
+      else if (type === 'dry') { map.Mon = 'acid'; map.Sat = 'acid'; }
+      else { map.Mon = 'acid'; map.Wed = 'acid'; map.Fri = 'acid'; }
+    }
+    var retDays = [], acidDays = [], recDays = [];
+    for (i = 0; i < DAYS.length; i++) {
+      if (map[DAYS[i]] === 'retinol') retDays.push(DAYS[i]);
+      else if (map[DAYS[i]] === 'acid') acidDays.push(DAYS[i]);
+      else recDays.push(DAYS[i]);
+    }
+    return { map: map, retDays: retDays, acidDays: acidDays, recDays: recDays,
+      hasRet: ret, hasAcid: acid, acidIds: acidIds, type: type };
+  }
+
+  /* ---------- Conflicts ----------------------------------------------------- */
+  function findConflicts() {
+    var out = { high: [], caution: [], info: [] }, i, r;
+    for (i = 0; i < RULES.length; i++) {
+      r = RULES[i];
+      if (box(r.a) && box(r.b)) out[r.sev].push(r);
+    }
+    return out;
+  }
+
+  function whenFor(g, plan) {
+    if (g.night === 'retinol') return 'Retinol nights (' + plan.retDays.join(' · ') + ')';
+    if (g.night === 'acid') return 'Acid nights (' + plan.acidDays.join(' · ') + ')';
+    if (g.night === 'recovery') {
+      if (plan.hasRet || plan.hasAcid) return 'Recovery nights (' + plan.recDays.join(' · ') + ')';
+      return 'Every night';
+    }
+    return 'Every night';
+  }
+
+  function renderConflicts() {
+    var sel = selected();
+    var c = findConflicts();
+    var plan = buildWeek();
+    var list = el('kb-conflict-list');
+    var count = el('kb-count');
+    var h = '', i, r;
+
+    if (sel.length === 0) {
+      count.textContent = 'Pick at least two actives to see conflicts.';
+    } else if (sel.length === 1) {
+      count.textContent = '1 active selected — add another to check how they sit together.';
+    } else {
+      var parts = [];
+      if (c.high.length) parts.push(c.high.length + ' to separate');
+      if (c.caution.length) parts.push(c.caution.length + ' to use with care');
+      if (c.info.length) parts.push(c.info.length + ' fine together');
+      count.textContent = sel.length + ' actives · ' + (parts.length ? parts.join(' · ') : 'no known conflicts');
+    }
+
+    var groups = [
+      { sev: 'high', label: 'Separate them', rows: c.high },
+      { sev: 'caution', label: 'Use with care', rows: c.caution },
+      { sev: 'info', label: 'Fine together', rows: c.info }
+    ];
+    for (var k = 0; k < groups.length; k++) {
+      var g = groups[k];
+      if (!g.rows.length) continue;
+      for (i = 0; i < g.rows.length; i++) {
+        r = g.rows[i];
+        h += '<div class="kb-conflict kb-' + g.sev + '">' +
+          '<div class="kb-conflict-head"><span class="kb-sev">' + esc(g.label) + '</span>' +
+          '<strong>' + esc(r.title) + '</strong></div>' +
+          '<p>' + esc(r.why) + '</p>' +
+          '<p class="kb-fix"><strong>What to do:</strong> ' + esc(r.fix) + '</p>' +
+          '</div>';
+      }
+    }
+    if (sel.length >= 2 && !c.high.length && !c.caution.length && !c.info.length) {
+      h = '<p class="hint">None of the pairs in this set are known to clash. The order still matters — the builder below sorts it.</p>';
+    }
+    if (sel.length === 0) {
+      h = '<p class="hint">Nothing ticked yet. A single active cannot conflict with itself, so the checker waits for a second one — the routine builder below still works.</p>';
+    } else if (sel.length === 1) {
+      h = '<p class="hint">One active selected. Tick a second to see whether the two sit together or want different times of day.</p>';
+    }
+    list.innerHTML = h;
+
+    /* Placement summary */
+    var am = [], pm = [], alt = [];
+    for (i = 0; i < sel.length; i++) {
+      var it = sel[i];
+      if (it.id === 'retinol') { alt.push('Retinol · ' + plan.retDays.join(' · ')); continue; }
+      if (it.night === 'acid') { alt.push(it.name + ' · ' + plan.acidDays.join(' · ')); continue; }
+      if (it.id === 'copper' && (plan.hasRet || plan.hasAcid)) {
+        alt.push('Copper Peptides · ' + plan.recDays.join(' · '));
+        continue;
+      }
+      if (it.id === 'benzoyl') { am.push(it.name + ' (or a spot treatment)'); continue; }
+      if (it.am) am.push(it.name);
+      if (it.pm) pm.push(it.name);
+    }
+    function fillList(id, items) {
+      var node = el(id);
+      if (!node) return;
+      if (!items.length) { node.innerHTML = '<li class="kb-none" style="list-style:none;margin-left:-15px">—</li>'; return; }
+      var out = '';
+      for (var j = 0; j < items.length; j++) out += '<li>' + esc(items[j]) + '</li>';
+      node.innerHTML = out;
+    }
+    fillList('kb-place-am', am);
+    fillList('kb-place-pm', pm);
+    fillList('kb-place-alt', alt);
+    el('kb-conflict-summary').hidden = sel.length === 0;
+
+    /* Advisories */
+    var adv = [];
+    var sun = stepOn('kb-step-sun'), moist = stepOn('kb-step-moist');
+    var sunSensitive = box('retinol') || box('glycolic') || box('salicylic') || box('benzoyl') || box('vitc');
+    if (!sun && sunSensitive) {
+      adv.push(['warn', 'Add a sunscreen. Retinoids, direct acids and benzoyl peroxide all raise sun sensitivity, so the morning step matters more than usual.']);
+    }
+    if (!moist && (box('retinol') || box('glycolic') || box('salicylic'))) {
+      adv.push(['warn', 'Add a moisturiser. Every active here works better — and stings less — with a barrier layer on top of it.']);
+    }
+    if (plan.acidIds.length > 1) {
+      adv.push(['info', 'Two exfoliating acids are selected. Use one per acid night rather than layering both; alternate them from week to week.']);
+    }
+    if (box('retinol') && plan.type === 'sensitive') {
+      adv.push(['info', 'Sensitive skin: ' + plan.retDays.length + ' retinol night' + (plan.retDays.length === 1 ? '' : 's') + ' is the starting point here. If it stings, drop a night before you drop the product.']);
+    }
+    if (box('retinol') && !box('ceramides') && !box('hyaluronic') && !box('peptides')) {
+      adv.push(['info', 'Retinol with no barrier support is the most common reason a routine fails. A ceramide moisturiser is the cheapest fix on this page.']);
+    }
+    if (box('copper') && !plan.hasRet && !plan.hasAcid) {
+      adv.push(['info', 'Copper peptides with no acids in the routine: nightly use is fine. Keep them away from benzoyl peroxide if you add it later.']);
+    }
+    if (sel.length === 0) {
+      adv.push(['info', 'Nothing selected yet. The tables below show a plain five-step routine you can build on.']);
+    }
+    var ah = '';
+    for (i = 0; i < adv.length; i++) {
+      ah += '<p class="note note-' + (adv[i][0] === 'warn' ? 'warn' : 'info') + '" style="font-size:.82rem;margin-top:10px">' + esc(adv[i][1]) + '</p>';
+    }
+    el('kb-advisories').innerHTML = ah;
+  }
+
+  /* ---------- Routine ------------------------------------------------------- */
+  function buildAM(sel, plan) {
+    var rows = [];
+    rows.push({ base: 'Cleanse',
+      what: stepOn('kb-step-water') ? 'Water Cleanser' : 'Rinse with lukewarm water',
+      why: stepOn('kb-step-water') ? 'A gentle water cleanser lifts the night’s residue without stripping the barrier.' : 'No cleanser in the morning for most skin: a lukewarm rinse is enough.',
+      when: 'Every morning' });
+
+    var ph = [], rest = [], i;
+    for (i = 0; i < sel.length; i++) {
+      if (!sel[i].am) continue;
+      if (sel[i].rank <= 4) ph.push(sel[i]); else rest.push(sel[i]);
+    }
+    ph.sort(byRank);
+    if (ph.length) {
+      var what = [], why = '';
+      for (i = 0; i < ph.length; i++) {
+        what.push(ph[i].apply);
+        if (i === 0) why = ph[i].why;
+      }
+      rows.push({ base: 'Treat (bare skin)', what: what.join(' + '), why: why, when: 'Every morning' });
+    }
+
+    var slots = ['Toner', 'Essence', 'Serum'];
+    for (var s = 0; s < slots.length; s++) {
+      var slot = slots[s];
+      if (slot !== 'Serum' && !ownsSlot(slot)) continue;
+      var group = [];
+      for (i = 0; i < rest.length; i++) if (assignSlot(rest[i]) === slot) group.push(rest[i]);
+      group.sort(byRank);
+      if (!group.length) {
+        if (slot === 'Toner') rows.push({ base: 'Toner', what: 'Hydrating toner', why: 'The water layer that makes the next steps spread further; optional but useful.', when: 'Every morning' });
+        if (slot === 'Essence') rows.push({ base: 'Essence', what: 'Hydrating essence', why: 'A light water layer before the moisturiser; optional.', when: 'Every morning' });
+        continue;
+      }
+      for (i = 0; i < group.length; i++) {
+        rows.push({ base: slot, what: group[i].apply, why: group[i].why, when: 'Every morning' });
+      }
+    }
+
+    rows.push({ base: 'Moisturizer',
+      what: box('ceramides') ? 'Ceramide moisturiser' : 'Moisturizer',
+      why: box('ceramides') ? 'Barrier lipids over everything water-based: they are the seal, not the treatment.' : 'Seals the water layers in and keeps the barrier intact.',
+      when: 'Every morning' });
+
+    rows.push({ base: 'Sunscreen',
+      what: stepOn('kb-step-sun') ? 'Sunscreen, SPF 30–50' : 'Sunscreen — add one',
+      why: stepOn('kb-step-sun') ? 'A film on top: it is the last step and nothing goes over it.' : 'Your actives raise sun sensitivity; this is the one step worth buying for.',
+      when: 'Every morning', warn: !stepOn('kb-step-sun') });
+    return rows;
+  }
+
+  function buildPM(sel, plan) {
+    var rows = [], i;
+    if (stepOn('kb-step-oil')) {
+      rows.push({ base: 'Cleanse 1', what: 'Oil Cleanser', why: 'The first cleanse dissolves sunscreen and sebum so the water cleanser can do its job.', when: 'Every night' });
+    }
+    rows.push({ base: stepOn('kb-step-oil') ? 'Cleanse 2' : 'Cleanse',
+      what: stepOn('kb-step-water') ? 'Water Cleanser' : 'Rinse with lukewarm water',
+      why: 'The second cleanse takes off what the oil left behind; keep it gentle.',
+      when: 'Every night' });
+
+    var treat = [], rest = [];
+    for (i = 0; i < sel.length; i++) {
+      if (!sel[i].pm) continue;
+      if (sel[i].rank <= 5) treat.push(sel[i]); else rest.push(sel[i]);
+    }
+    treat.sort(byRank);
+    for (i = 0; i < treat.length; i++) {
+      rows.push({ base: 'Treat (bare skin)', what: treat[i].apply, why: treat[i].why,
+        when: whenFor(treat[i], plan), warn: false });
+    }
+
+    var slots = ['Toner', 'Essence', 'Serum'];
+    for (var s = 0; s < slots.length; s++) {
+      var slot = slots[s];
+      if (slot !== 'Serum' && !ownsSlot(slot)) continue;
+      var group = [];
+      for (i = 0; i < rest.length; i++) if (assignSlot(rest[i]) === slot) group.push(rest[i]);
+      group.sort(byRank);
+      if (!group.length) {
+        if (slot === 'Toner') rows.push({ base: 'Toner', what: 'Hydrating toner', why: 'Soothes after the active and adds water before the cream.', when: 'Every night' });
+        if (slot === 'Essence') rows.push({ base: 'Essence', what: 'Hydrating essence', why: 'A light water layer before the moisturiser.', when: 'Every night' });
+        continue;
+      }
+      for (i = 0; i < group.length; i++) {
+        rows.push({ base: slot, what: group[i].apply, why: group[i].why, when: whenFor(group[i], plan) });
+      }
+    }
+
+    rows.push({ base: 'Moisturizer',
+      what: box('ceramides') ? 'Ceramide moisturiser — a generous layer' : 'Moisturizer — a generous layer',
+      why: 'Every active here is easier on skin that is sealed in afterwards.',
+      when: 'Every night' });
+
+    if (plan.type === 'dry' || plan.type === 'sensitive') {
+      rows.push({ base: 'Seal (optional)', what: 'A thin layer of an occlusive balm on the dry patches',
+        why: 'Dry and reactive skin loses water overnight; an occlusive on the cheeks and around the mouth is usually enough.',
+        when: 'Every night' });
+    }
+    return rows;
+  }
+
+  function rowsHtml(rows) {
+    var h = '';
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      h += '<tr' + (r.warn ? ' class="kb-warnrow"' : '') + '>' +
+        '<td>' + (i + 1) + ' · ' + esc(r.base) + '</td>' +
+        '<td>' + esc(r.what) + '</td>' +
+        '<td>' + esc(r.why) + '</td>' +
+        '<td>' + esc(r.when) + '</td>' +
+        '</tr>';
+    }
+    return h;
+  }
+
+  function renderWeek(plan) {
+    var h = '', i;
+    for (i = 0; i < DAYS.length; i++) {
+      var kind = plan.map[DAYS[i]];
+      var cls = kind === 'retinol' ? ' is-retinol' : (kind === 'acid' ? ' is-acid' : '');
+      var label;
+      if (kind === 'retinol') label = 'Retinol';
+      else if (kind === 'acid') label = plan.acidIds.length > 1 ? 'BHA or AHA' : (plan.acidIds[0] === 'glycolic' ? 'AHA' : 'BHA');
+      else label = (plan.hasRet || plan.hasAcid) ? 'Recovery' : 'Hydrate';
+      h += '<div class="kb-day' + cls + '"><b>' + DAYS[i] + '</b><span>' + esc(label) + '</span></div>';
+    }
+    el('kb-week').innerHTML = h;
+    var note;
+    if (plan.hasRet && plan.hasAcid) {
+      note = 'Retinol lands on ' + plan.retDays.join(', ') + '; the acid on ' + plan.acidDays.join(', ') + '. The other nights are barrier-only — that is where the routine is actually earned.';
+    } else if (plan.hasRet) {
+      note = 'Retinol on ' + plan.retDays.join(', ') + ', and every other night is hydration and barrier work. Build up to more nights only if the skin stays calm.';
+    } else if (plan.hasAcid) {
+      note = 'The acid runs on ' + plan.acidDays.join(', ') + ', with plain hydrating nights in between. Fewer nights is the correct answer when skin is flaky, not more.';
+    } else {
+      note = 'No exfoliating or retinoid nights in this routine, so every night is the same: cleanse, hydrate, seal.';
+    }
+    el('kb-week-note').textContent = note;
+  }
+
+  function renderRoutine() {
+    var sel = selected();
+    var plan = buildWeek();
+    var am = buildAM(sel, plan);
+    var pm = buildPM(sel, plan);
+    el('kb-am-body').innerHTML = rowsHtml(am);
+    el('kb-pm-body').innerHTML = rowsHtml(pm);
+    renderWeek(plan);
+
+    var summary;
+    if (sel.length === 0) {
+      summary = 'No actives selected: a plain cleanse–hydrate–seal routine for ' + skinLabel().toLowerCase() + ' skin.';
+    } else {
+      var bits = [sel.length + ' actives', skinLabel().toLowerCase() + ' skin'];
+      if (plan.hasRet) bits.push(plan.retDays.length + ' retinol night' + (plan.retDays.length === 1 ? '' : 's'));
+      if (plan.hasAcid) bits.push(plan.acidDays.length + ' acid night' + (plan.acidDays.length === 1 ? '' : 's'));
+      summary = bits.join(' · ') + '.';
+    }
+    el('kb-routine-summary').textContent = summary;
+
+    /* copy buffers */
+    var out = [];
+    out.push('KitLedger — K-Beauty ingredient check and routine');
+    out.push(skinLabel() + ' skin · ' + sel.length + ' actives · built ' + new Date().toISOString().slice(0, 10));
+    out.push('');
+    out.push('CONFLICTS');
+    var c = findConflicts();
+    var n = 0, i;
+    for (i = 0; i < c.high.length; i++) { n++; out.push(n + '. ' + c.high[i].title + ' — do not use in the same session. ' + c.high[i].fix); }
+    for (i = 0; i < c.caution.length; i++) { n++; out.push(n + '. ' + c.caution[i].title + ' — watch for stinging. ' + c.caution[i].fix); }
+    if (!n) out.push(c.info.length ? 'Nothing to separate. ' + c.info.length + ' of the pairs found are fine together.' : 'None in this set.');
+    out.push('');
+    out.push('MORNING');
+    for (i = 0; i < am.length; i++) out.push((i + 1) + '. ' + am[i].what + ' — ' + am[i].why);
+    out.push('');
+    out.push('EVENING');
+    for (i = 0; i < pm.length; i++) out.push((i + 1) + '. ' + pm[i].what + ' [' + pm[i].when + '] — ' + pm[i].why);
+    out.push('');
+    out.push('SEVEN-NIGHT PLAN');
+    for (i = 0; i < DAYS.length; i++) {
+      var kind = plan.map[DAYS[i]];
+      out.push(DAYS[i] + ': ' + (kind === 'retinol' ? 'Retinol' : kind === 'acid' ? 'Acid' : 'Recovery / hydration'));
+    }
+    out.push('');
+    out.push(DISCLAIMER);
+    el('kb-copy').value = out.join('\n');
+
+    var co = ['KitLedger — conflicts only'];
+    var m = 0;
+    for (i = 0; i < c.high.length; i++) { m++; co.push(m + '. ' + c.high[i].title + ' — separate them. ' + c.high[i].why); }
+    for (i = 0; i < c.caution.length; i++) { m++; co.push(m + '. ' + c.caution[i].title + ' — use with care. ' + c.caution[i].why); }
+    if (!m) co.push(c.info.length ? 'None of the selected pairs need separating.' : 'None in this set.');
+    co.push('');
+    co.push(DISCLAIMER);
+    el('kb-copy-conflicts').value = co.join('\n');
+  }
+
+  function renderAll() {
+    renderConflicts();
+    renderRoutine();
+  }
+
+  /* ---------- Wiring -------------------------------------------------------- */
+  var i;
+  for (i = 0; i < ING.length; i++) {
+    (function (g) {
+      var node = el('kb-in-' + g.id);
+      if (node) node.addEventListener('change', renderAll);
+    })(ING[i]);
+  }
+  var stepIds = ['kb-skin', 'kb-step-oil', 'kb-step-water', 'kb-step-toner', 'kb-step-essence',
+    'kb-step-serum', 'kb-step-moist', 'kb-step-sun'];
+  for (i = 0; i < stepIds.length; i++) {
+    (function (id) {
+      var node = el(id);
+      if (!node) return;
+      node.addEventListener('change', renderAll);
+      node.addEventListener('input', renderAll);
+    })(stepIds[i]);
+  }
+
+  var PRESETS = {
+    beginner: ['vitc', 'niacinamide', 'centella'],
+    acne: ['retinol', 'salicylic', 'benzoyl', 'niacinamide'],
+    sensitive: ['centella', 'snail', 'ceramides'],
+    brightening: ['vitc', 'niacinamide', 'azelaic', 'tranexamic'],
+    mature: ['retinol', 'peptides', 'copper', 'ceramides']
+  };
+  el('kb-preset').addEventListener('change', function () {
+    var key = this.value;
+    var ids = PRESETS[key];
+    if (!ids) return;
+    for (var j = 0; j < ING.length; j++) {
+      var node = el('kb-in-' + ING[j].id);
+      if (node) node.checked = false;
+    }
+    for (j = 0; j < ids.length; j++) {
+      var n2 = el('kb-in-' + ids[j]);
+      if (n2) n2.checked = true;
+    }
+    renderAll();
+    el('kb-count').scrollIntoView({ block: 'center' });
+  });
+  el('kb-clear').addEventListener('click', function () {
+    for (var j = 0; j < ING.length; j++) {
+      var node = el('kb-in-' + ING[j].id);
+      if (node) node.checked = false;
+    }
+    el('kb-preset').value = '';
+    renderAll();
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

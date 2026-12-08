@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Net Margin &amp; Tax Reserve Calculator — Fees, W-8BEN | KitLedger</title>
+<meta name="description" content="Free calculator for creators and freelancers: subtract platform fees (Gumroad, Stripe, Fiverr, YouTube), refunds, expenses, US withholding with W-8BEN and an income-tax reserve to see what you actually keep.">
+<link rel="canonical" href="https://kitledger-app.github.io/freelance-margin-tax-calculator.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KitLedger">
+<meta property="og:title" content="Creator &amp; Freelancer Net Margin, Fee &amp; Tax Reserve Calculator">
+<meta property="og:description" content="From gross revenue to money in your pocket: platform and processing fees, refunds, expenses, W-8BEN withholding and the tax you should not spend.">
+<meta property="og:url" content="https://kitledger-app.github.io/freelance-margin-tax-calculator.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080c16" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 20.5 16 9l8 11.5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Creator & Freelancer Net Margin, Fee & Tax Reserve Calculator","url":"https://kitledger-app.github.io/freelance-margin-tax-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate take-home income for creators and freelancers after platform and payment fees, refunds, business expenses, US tax withholding and an income-tax reserve."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much should a freelancer set aside for tax?","acceptedAnswer":{"@type":"Answer","text":"In most countries, 20–30% of profit is a reasonable reserve for income tax and social contributions, plus any local surtax. A general starting point is 25% of profit before tax, rising to 35–40% above roughly $100,000 of annual profit in high-tax jurisdictions. Reserve from each payment rather than at year end, and remember that US withholding already taken is a prepayment toward that bill, not an extra one."}},
+{"@type":"Question","name":"What does W-8BEN change for a non-US creator?","acceptedAnswer":{"@type":"Answer","text":"Platforms such as YouTube, Gumroad and Patreon withhold US tax on income attributable to US customers or viewers. Without a W-8BEN on file the statutory rate is 30%. With the form and a treaty claim, the rate falls — commonly to 10% for royalty income from a country with a US tax treaty, which is the rate used here. The withheld amount can usually be credited against your home-country tax, so it is a prepayment rather than a pure loss."}},
+{"@type":"Question","name":"Do platform fees count as business expenses?","acceptedAnswer":{"@type":"Answer","text":"They are a cost of doing business and reduce your profit, but whether they are separately deductible depends on jurisdiction. Report gross revenue and deduct the fees as an expense; that is how most tax authorities expect a marketplace sale to be recorded, and it keeps your numbers consistent with the 1099-K or platform statement. The calculator subtracts them before expenses, so its profit figure already accounts for them."}},
+{"@type":"Question","name":"Why is my take-home so much lower than my gross revenue?","acceptedAnswer":{"@type":"Answer","text":"Because gross revenue is not income. On a $4,000 month, a 10% platform fee, 2% refunds, $600 of expenses and a 25% tax reserve can leave around $2,200 — about 55%. The gap is normal for solo creators: there is no employer paying half of social contributions, no paid leave, and no one else absorbing processing costs. The useful response is to price with the gap in mind, not to be surprised by it in April."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="youtube-rpm-calculator.html">YouTube RPM</a>
+      <a href="sponsor-rate-calculator.html">Sponsor Rate</a>
+      <a href="freelance-margin-tax-calculator.html" aria-current="page">Net Margin</a>
+      <a href="timezone-planner.html">Timezone</a>
+      <a href="video-aspect-bitrate.html">Video Size</a>
+      <a href="password-entropy-tool.html">Password</a>
+      <a href="kpop-goods-customs-calculator.html">K-Pop Duty</a>
+      <a href="kfood-menu-allergy-guide.html">K-Food Guide</a>
+      <a href="kbeauty-routine-ingredient-checker.html">K-Beauty Checker</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span class="theme-icon-light" aria-hidden="true">☾</span><span class="theme-icon-dark" aria-hidden="true">☀</span>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span>Net Margin &amp; Tax Reserve Calculator</nav>
+    <h1>Creator &amp; Freelancer Net Margin &amp; Tax Reserve Calculator</h1>
+    <p class="lede">Gross revenue is the number platforms show you. This page walks from there to the money you can actually spend: platform and payment fees, refunds, business expenses, the US tax already withheld on your behalf, and the income-tax reserve you should not touch.</p>
+    <div class="meta-row">
+      <span class="badge badge-accent">Freelance money</span>
+      <span class="badge">Updated December 2026</span>
+      <span class="badge badge-good">No sign-up · runs offline</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <div class="tool-shell">
+      <section class="card" aria-labelledby="inputs-heading">
+        <h2 class="panel-title" id="inputs-heading">One month of work</h2>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="gross">Gross revenue</label>
+            <div class="input-wrap"><span class="unit unit-left">$</span><input id="gross" type="number" min="0" step="50" value="4000" inputmode="decimal"><span class="unit">/ month</span></div>
+            <p class="hint">What the customer pays or the platform reports, before any fee.</p>
+          </div>
+          <div class="field">
+            <label for="hours">Hours worked</label>
+            <div class="input-wrap"><input id="hours" type="number" min="1" max="400" step="5" value="110" inputmode="numeric"><span class="unit">h</span></div>
+            <p class="hint">Everything: client work, admin, editing, marketing.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="platform">Where the money arrives</label>
+          <select id="platform">
+            <option value="direct|0|0">Direct invoice / bank transfer</option>
+            <option value="stripe|2.9|0.30">Stripe</option>
+            <option value="paypal|3.49|0.49">PayPal</option>
+            <option value="gumroad|10|0" selected>Gumroad</option>
+            <option value="lemonsqueezy|5|0.50">Lemon Squeezy</option>
+            <option value="patreon|11|0.30">Patreon (8–12% platform + processing)</option>
+            <option value="fiverr|20|0">Fiverr</option>
+            <option value="upwork|10|0">Upwork</option>
+            <option value="etsy|9.5|0.25">Etsy</option>
+            <option value="shopify|2.9|0.30">Shopify Payments</option>
+            <option value="kofi|5|0">Ko-fi</option>
+            <option value="adsense|0|0">YouTube AdSense payout (already net of 45%)</option>
+          </select>
+          <p class="hint">Choosing a platform fills the two fields below; edit them for a negotiated rate.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="fee-pct">Platform fee</label>
+            <div class="input-wrap"><input id="fee-pct" type="number" min="0" max="90" step="0.1" value="10" inputmode="decimal"><span class="unit">%</span></div>
+          </div>
+          <div class="field">
+            <label for="fee-fixed">Per-transaction fee</label>
+            <div class="input-wrap"><span class="unit unit-left">$</span><input id="fee-fixed" type="number" min="0" step="0.05" value="0" inputmode="decimal"><span class="unit">each</span></div>
+          </div>
+          <div class="field">
+            <label for="txns">Transactions</label>
+            <div class="input-wrap"><input id="txns" type="number" min="1" max="2000" step="1" value="60" inputmode="numeric"><span class="unit">/ month</span></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="refund">Refunds &amp; chargebacks</label>
+            <div class="input-wrap"><input id="refund" type="number" min="0" max="50" step="0.5" value="2" inputmode="decimal"><span class="unit">%</span></div>
+            <p class="hint">Share of gross refunded. Charged back and lost, not just delayed.</p>
+          </div>
+          <div class="field">
+            <label for="var-exp">Variable costs</label>
+            <div class="input-wrap"><input id="var-exp" type="number" min="0" max="80" step="0.5" value="5" inputmode="decimal"><span class="unit">% of sales</span></div>
+            <p class="hint">Materials, contractors, per-project tooling.</p>
+          </div>
+        </div>
+
+        <h3 style="font-size:.95rem;margin-top:22px">Costs and tax</h3>
+        <div class="grid-2">
+          <div class="field">
+            <label for="fixed-exp">Fixed business costs</label>
+            <div class="input-wrap"><span class="unit unit-left">$</span><input id="fixed-exp" type="number" min="0" step="25" value="600" inputmode="decimal"><span class="unit">/ month</span></div>
+            <p class="hint">Software, hosting, equipment, insurance, accounting.</p>
+          </div>
+          <div class="field">
+            <label for="tax">Income tax &amp; social contributions</label>
+            <div class="input-wrap"><input id="tax" type="number" min="0" max="70" step="0.5" value="25" inputmode="decimal"><span class="unit">% of profit</span></div>
+            <p class="hint">Your effective rate, not the top bracket. 20–30% is a common default.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="us-share">Revenue from US customers / viewers</label>
+            <div class="input-wrap"><input id="us-share" type="number" min="0" max="100" step="1" value="40" inputmode="numeric"><span class="unit">%</span></div>
+            <p class="hint">Analytics → geography, or the share of customers with US billing addresses.</p>
+          </div>
+          <div class="field">
+            <label for="us-rate">US withholding rate</label>
+            <div class="input-wrap"><input id="us-rate" type="number" min="0" max="30" step="1" value="10" inputmode="numeric"><span class="unit">%</span></div>
+            <p class="hint">10% with a W-8BEN and a treaty claim; 30% without. Set 0 if none applies.</p>
+          </div>
+        </div>
+        <p class="hint">US withholding is treated as a prepayment of the tax above, so the reserve line adds only what is still missing. See the methodology section.</p>
+      </section>
+
+      <section class="card" aria-labelledby="results-heading">
+        <h2 class="panel-title" id="results-heading">What you keep</h2>
+        <div class="result-hero">
+          <span class="result-label">Take-home after everything</span>
+          <strong class="result-value" id="out-net">$0</strong>
+          <span class="result-sub" id="out-net-sub">— of gross · — per hour</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><span>Platform + processing</span><strong id="out-fees">$0</strong></div>
+          <div class="stat"><span>Expenses</span><strong id="out-exp">$0</strong></div>
+          <div class="stat"><span>Tax reserved</span><strong id="out-tax">$0</strong></div>
+          <div class="stat"><span>Keep rate</span><strong id="out-keep">0%</strong></div>
+        </div>
+
+        <div class="stat-list" style="margin-top:18px">
+          <div class="row"><span>Gross revenue</span><strong id="w-gross">$0</strong></div>
+          <div class="row"><span>Refunds</span><strong id="w-refund">−$0</strong></div>
+          <div class="row"><span>Platform and processing fees</span><strong id="w-fees">−$0</strong></div>
+          <div class="row"><span>Net revenue</span><strong id="w-netrev">$0</strong></div>
+          <div class="row"><span>Business expenses</span><strong id="w-exp">−$0</strong></div>
+          <div class="row"><span>Profit before tax</span><strong id="w-profit">$0</strong></div>
+          <div class="row"><span>Income tax and social contributions</span><strong id="w-taxdue">$0</strong></div>
+          <div class="row"><span>US tax already withheld</span><strong id="w-us">−$0</strong></div>
+          <div class="row"><span>Still to reserve</span><strong id="w-reserve">−$0</strong></div>
+          <div class="row total"><span>Take-home</span><strong id="w-take">$0</strong></div>
+        </div>
+
+        <div style="margin-top:18px">
+          <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--text-muted);margin-bottom:6px">
+            <span>Where the gross goes</span><span id="split-text">—</span>
+          </div>
+          <div style="display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--surface-3)" role="img" aria-label="Split of gross revenue between fees, expenses, tax and take-home">
+            <span id="bar-fees" style="display:block;background:#06b6d4;width:0"></span>
+            <span id="bar-exp" style="display:block;background:#f59e0b;width:0"></span>
+            <span id="bar-tax" style="display:block;background:#ef4444;width:0"></span>
+            <span id="bar-net" style="display:block;background:var(--accent);width:0"></span>
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:.78rem;color:var(--text-soft);margin-top:8px">
+            <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:#06b6d4;display:inline-block"></i>Fees</span>
+            <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:#f59e0b;display:inline-block"></i>Expenses</span>
+            <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:#ef4444;display:inline-block"></i>Tax</span>
+            <span style="display:inline-flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:var(--accent);display:inline-block"></i>Take-home</span>
+          </div>
+        </div>
+        <p class="note" id="margin-note">Margins below 50% are normal for solo creators. What matters is that the price covers the gap.</p>
+      </section>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h2 class="panel-title">Same month, projected</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Straight multiplication of one month — no growth, no seasonality, no change in tax brackets.</caption>
+          <thead>
+            <tr><th scope="col">Period</th><th scope="col">Gross</th><th scope="col">Fees</th><th scope="col">Expenses</th><th scope="col">Profit</th><th scope="col">Tax</th><th scope="col">Take-home</th></tr>
+          </thead>
+          <tbody id="period-body"></tbody>
+        </table>
+      </div>
+      <p class="hint">Use the yearly row as the figure to compare with a salary offer — then add whatever your employer would have paid for health cover and pension.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <aside class="ad-slot" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+    </aside>
+  </div>
+
+  <div class="wrap prose section">
+    <h2 id="what">What this tool does</h2>
+    <p>Freelance and creator income has a habit of looking bigger than it is. A store that reports $4,000 in sales, a channel that pays out $2,500, a marketplace that shows $6,000 of orders — each of those numbers is revenue, and none of them is money you can spend. This page follows the money through every deduction that sits between the sale and your account, in the order it actually happens.</p>
+    <p>The deductions are not exotic; they are just rarely shown together:</p>
+    <ul>
+      <li><strong>Platform commission and payment processing.</strong> Gumroad takes 10% flat; Stripe takes 2.9% plus 30 cents; Fiverr takes 20%; a Patreon page pays 8–12% plus card processing. The percentage matters less than the combination, and fixed per-transaction fees punish small sales.</li>
+      <li><strong>Refunds and chargebacks.</strong> A 2% refund rate on digital goods is ordinary, and a chargeback usually costs the fee twice — the product is gone and the payment is reversed.</li>
+      <li><strong>Business expenses.</strong> Software subscriptions, equipment, hosting, contractors, accounting. Fixed costs are easy to forget because they leave the account monthly whether or not anything sells.</li>
+      <li><strong>US tax withholding.</strong> If your platform is American — YouTube, Gumroad, Patreon and most US marketplaces — it withholds tax on the part of your income attributable to US customers. A W-8BEN with a treaty claim brings that from 30% down to 10% for many countries, including Korea.</li>
+      <li><strong>Income tax and social contributions.</strong> Nobody withholds this for you as a freelancer. The amount you owe is real from the day you earn it, so the calculator reserves it before calling anything "take-home".</li>
+    </ul>
+    <p>The result is three numbers worth knowing by heart: your <strong>keep rate</strong> (take-home ÷ gross), your <strong>effective hourly</strong> (take-home ÷ hours worked), and the <strong>amount to move to a tax account each month</strong>. With those, a pricing decision becomes arithmetic: if a project takes 30 hours and you need $40 an hour after everything, you can work backwards to the price.</p>
+
+    <h2 id="formula">Formula and methodology</h2>
+    <p>The waterfall runs in the order money actually moves, so each line can be checked against a real statement:</p>
+    <div class="formula">Net sales          = gross × (1 − refund rate)
+Processing         = net sales × fee % + per-transaction fee × transactions
+Net revenue        = net sales − processing
+Expenses           = fixed monthly costs + net sales × variable %
+Profit before tax  = net revenue − expenses
+Income tax due     = profit before tax × tax rate
+US withholding     = net sales × US share % × withholding rate %
+Tax reserved       = max(0, income tax due − US withholding)
+Take-home          = profit before tax − US withholding − tax reserved
+Keep rate          = take-home ÷ gross</div>
+
+    <h3>Why fees come before expenses</h3>
+    <p>Platform fees are charged on the sale, so they reduce revenue rather than adding to costs. That order matters for two reasons: the fixed per-transaction fee is applied to each sale regardless of size, and the variable expense percentage is calculated on net sales, because materials cost the same whether or not the platform took a cut. Keeping the order right is what makes the numbers reconcile with a Gumroad payout report or a Stripe balance.</p>
+    <p>The <strong>per-transaction</strong> field is where small-ticket sellers lose money without noticing. At 60 sales a month, a 30-cent fee is $18; at 600 sales it is $180, which on a $4,000 month is 4.5% of revenue that never appears in the headline percentage.</p>
+
+    <h3>US withholding and W-8BEN</h3>
+    <p>US platforms withhold on income attributable to US sources. The statutory rate is 30%, and it applies to creators who have not filed a W-8BEN or equivalent. Filing the form and claiming a treaty benefit reduces it: for royalty-type income from Korea the treaty rate is 10%, and several other countries have similar or lower rates. The withholding is taken from US-source revenue only, which is why the calculator multiplies by a US share rather than applying the rate to everything.</p>
+    <p>That withheld money is not simply lost. It is a prepayment of tax, and most countries allow it as a foreign tax credit against local income tax, up to the local tax on that income. The calculator therefore does not add withholding and local tax together. It estimates local tax on profit, subtracts what was already withheld, and reserves only the difference — with the floor at zero, because a credit rarely produces a refund. If your jurisdiction does not grant the credit, set the local tax rate high enough to cover both and read the withholding line as a cost.</p>
+
+    <h3>The income tax reserve</h3>
+    <p>Use an effective rate, not a bracket. A Korean sole proprietor pays income tax on business income at progressive rates from 6% to 45%, plus local income tax at 10% of the income tax, and additionally owes national pension and health insurance contributions that rise with reported income. In practice, 20–30% of profit is a sensible reserve for most solo operators below six figures, and 35–40% above it. The point of the reserve is behavioural: money that is never in the spending account cannot be spent.</p>
+
+    <h3>Where the model is approximate</h3>
+    <div class="formula">VAT / GST              not modelled — usually added on top and remitted separately
+Currency conversion    not modelled — assume you are working in one currency
+Refund timing          treated as lost revenue in the same month
+Withholding base       net sales × US share, an approximation of per-customer sourcing</div>
+    <p>Marketplace rules differ here in ways worth knowing: Gumroad and Lemon Squeezy act as merchant of record and handle sales tax themselves, while Stripe leaves VAT registration and collection to you. If you sell to the EU or UK through Stripe, the 10% platform fee comparison is misleading — the tax compliance work is yours and it costs either time or an accountant.</p>
+
+    <h2 id="examples">Examples and how to read the results</h2>
+    <div class="example">
+      <h3>Example 1 — Template designer selling on Gumroad</h3>
+      <p>$4,000 of sales in a month, 60 transactions, 10% platform fee, 2% refunds, $600 of fixed costs and 5% variable costs. Net sales $3,920, fees $392, net revenue <span class="num">$3,528</span>. Expenses are $796, leaving profit before tax of <span class="num">$2,732</span>. Income tax at 25% is $683; US withholding at 40% of net sales × 10% is $157, so the extra reserve is $526. Take-home: <span class="num">$2,049</span> — a keep rate of <span class="num">51.2%</span>, or <span class="num">$18.63</span> an hour across 110 hours.</p>
+      <p><strong>How to read it:</strong> the gap between $4,000 and $2,049 is not waste. Refunds, fees, tools and tax are the cost of running a one-person business. What matters is that the price of a template includes them — at a 51% keep rate, each hour of gross revenue is worth about half an hour of take-home, so netting a target of $20 an hour needs roughly $39 an hour in sales.</p>
+    </div>
+    <div class="example">
+      <h3>Example 2 — YouTube channel with AdSense income</h3>
+      <p>$2,500 of AdSense payout, already net of YouTube's 45% share, so the platform fee is zero. With no refunds, $450 of fixed costs, no variable costs and one transaction, net revenue is $2,500 and profit is <span class="num">$2,050</span>. At a 25% reserve the tax is $513; US withholding at 45% of revenue × 10% is $113, so $400 more should be set aside. Take-home is <span class="num">$1,537.50</span> — a <span class="num">61.5%</span> keep rate and <span class="num">$19.22</span> an hour across 80 hours.</p>
+      <p><strong>How to read it:</strong> the 45% YouTube cut already happened before the payout, which is why this channel's keep rate is higher than the store's. Counting the revenue share twice — deducting 45% again as a "platform fee" — is the most common mistake in creator bookkeeping; put the payout in gross and set the fee to zero.</p>
+    </div>
+    <div class="example">
+      <h3>Example 3 — Fiverr freelancer with heavy expenses</h3>
+      <p>$6,000 of orders, 20% marketplace fee, 40 orders, 3% refunds, $800 fixed costs, 8% variable costs and a 30% tax reserve. Net sales $5,820, fees $1,164, net revenue <span class="num">$4,656</span>. Expenses $1,266, profit <span class="num">$3,390</span>. Tax is $1,017; US withholding at 60% × 10% is $349, leaving $668 to reserve. Take-home: <span class="num">$2,373</span>, a keep rate of <span class="num">39.6%</span> and <span class="num">$14.83</span> an hour across 160 hours.</p>
+      <p><strong>How to read it:</strong> $6,000 of orders becomes less than $2,400 in hand. A 20% marketplace commission plus subcontractor costs is a structurally thin business; the fix is either to move repeat clients off the marketplace or to raise prices by the commission, not to work more hours at the same rate.</p>
+    </div>
+
+    <h2 id="limits">Limitations and edge cases</h2>
+    <ul>
+      <li><strong>It is a planning model, not a tax return.</strong> Deductions, allowances, loss carry-forwards, depreciation, pension contributions and local surcharges all change the real figure. Use it to know what to set aside, then file with an accountant.</li>
+      <li><strong>Withholding is modelled as a flat share.</strong> Platforms source income per customer, and the split between US and non-US customers changes month to month. A single "US share" input is an average; a month with one large US client can swing it sharply.</li>
+      <li><strong>The foreign tax credit is capped.</strong> Most countries credit foreign tax up to the local tax on the same income, so a low-profit year can leave withholding you cannot fully use. The zero floor on the reserve line assumes the credit is worth face value.</li>
+      <li><strong>VAT, GST and sales tax are excluded.</strong> If you are registered, tax collected from customers is not your revenue and must not be counted in gross here. Merchant-of-record platforms handle this for you; direct sales do not.</li>
+      <li><strong>Currency is ignored.</strong> If you earn in USD and spend in another currency, the exchange rate moves your real margin by several percent a year, and platform conversion spreads take another 1–3%.</li>
+      <li><strong>One month is not a year.</strong> The projection table multiplies a single month, which is fine for a run-rate and wrong for a business with a seasonal peak or a large one-off project. Averaging three months gives a far better number.</li>
+      <li><strong>Hours are self-reported and usually understated.</strong> Admin, marketing, email and learning are work. If the effective hourly rate looks great, count the hours again before believing it.</li>
+      <li><strong>Employer contributions have no equivalent.</strong> As a solo operator you pay both halves of social insurance, get no paid leave, and fund your own equipment. A salary comparison needs those added to the employee side before the two numbers are comparable.</li>
+    </ul>
+
+    <h2 id="faq">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How much should a freelancer set aside for tax?</summary>
+        <div>
+          <p>In most countries, 20–30% of profit is a reasonable reserve for income tax and social contributions, plus any local surtax. A general starting point is 25% of profit before tax, rising to 35–40% above roughly $100,000 of annual profit in high-tax jurisdictions.</p>
+          <p>Reserve from each payment rather than at year end. A separate account that receives the reserve the day the money lands removes the temptation entirely, and it turns a frightening annual bill into an administrative transfer.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What does W-8BEN change for a non-US creator?</summary>
+        <div>
+          <p>Platforms such as YouTube, Gumroad and Patreon withhold US tax on income attributable to US customers or viewers. Without a W-8BEN on file the statutory rate is 30%. With the form and a treaty claim, the rate falls — commonly to 10% for royalty income from a country with a US tax treaty, which is the default here.</p>
+          <p>The form is free, takes minutes to file in the platform's tax settings, and stays valid for three calendar years. Creators who never filed one are handing over 20 percentage points of their US income for nothing.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Do platform fees count as business expenses?</summary>
+        <div>
+          <p>They are a cost of doing business and reduce your profit, but whether they are separately deductible depends on jurisdiction. Report gross revenue and deduct the fees as an expense; that is how most tax authorities expect a marketplace sale to be recorded, and it keeps your books consistent with the platform statement.</p>
+          <p>This calculator subtracts fees before expenses, so its profit figure already accounts for them. When you file, do not deduct them twice.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Why is my take-home so much lower than my gross revenue?</summary>
+        <div>
+          <p>Because gross revenue is not income. On a $4,000 month, a 10% platform fee, 2% refunds, $600 of expenses and a 25% tax reserve leave around $2,050 — about 51%. The gap is normal for solo creators: there is no employer paying half of social contributions, no paid leave, and nobody else absorbing processing costs.</p>
+          <p>The useful response is to price with the gap in mind. Decide the take-home you need, divide by your keep rate, and that is the revenue target — which is a far better input to a rate card than a competitor's price.</p>
+        </div>
+      </details>
+    </div>
+
+    <h2 id="related">Related tools</h2>
+    <ul class="related">
+      <li><a href="sponsor-rate-calculator.html"><strong>Sponsorship Rate Calculator</strong><span>Price a brand deal before the platform fee and the tax reserve take their share.</span></a></li>
+      <li><a href="youtube-rpm-calculator.html"><strong>YouTube Revenue &amp; RPM Calculator</strong><span>Turn views into the payout figure that belongs in the gross revenue field.</span></a></li>
+      <li><a href="timezone-planner.html"><strong>Timezone &amp; Stream Scheduler</strong><span>Schedule client calls and streams without doing the offset in your head.</span></a></li>
+      <li><a href="kpop-goods-customs-calculator.html"><strong>K-Pop Goods Customs Calculator</strong><span>Run group orders? Price them after duty, reshipping and payment fees, not before.</span></a></li>
+    </ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◮</span><span>KitLedger<span class="brand-suffix">.tools</span></span></a>
+      <p>Free, ad-supported calculators for creators, freelancers, and anyone who would rather check the math than trust a headline number.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="youtube-rpm-calculator.html">YouTube RPM calculator</a></li>
+        <li><a href="sponsor-rate-calculator.html">Sponsorship rate</a></li>
+        <li><a href="freelance-margin-tax-calculator.html">Freelance net margin</a></li>
+        <li><a href="timezone-planner.html">Timezone planner</a></li>
+        <li><a href="video-aspect-bitrate.html">Video file size</a></li>
+        <li><a href="password-entropy-tool.html">Password entropy</a></li>
+        <li><a href="kpop-goods-customs-calculator.html">K-pop goods customs</a></li>
+        <li><a href="kfood-menu-allergy-guide.html">K-food allergy card</a></li>
+        <li><a href="kbeauty-routine-ingredient-checker.html">K-beauty ingredient checker</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> KitLedger. All calculations run on your device.</span>
+    <span>Not financial, tax, or legal advice.</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var ids = ['gross', 'hours', 'fee-pct', 'fee-fixed', 'txns', 'refund', 'var-exp', 'fixed-exp', 'tax', 'us-share', 'us-rate'];
+  var sel = document.getElementById('platform');
+
+  function money(n) { return TB.money(n); }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+  function readPreset() {
+    if (!sel) return;
+    var parts = String(sel.value).split('|');
+    if (parts.length !== 3) return;
+    document.getElementById('fee-pct').value = parts[1];
+    document.getElementById('fee-fixed').value = parts[2];
+  }
+
+  function calc() {
+    var gross = Math.max(0, TB.val('gross'));
+    var hours = Math.max(1, TB.val('hours', 1));
+    var refund = clamp(TB.val('refund'), 0, 50);
+    var feePct = clamp(TB.val('fee-pct'), 0, 90);
+    var feeFixed = Math.max(0, TB.val('fee-fixed'));
+    var txns = clamp(Math.round(TB.val('txns', 1)), 1, 2000);
+    var varExp = clamp(TB.val('var-exp'), 0, 80);
+    var fixedExp = Math.max(0, TB.val('fixed-exp'));
+    var taxRate = clamp(TB.val('tax'), 0, 70);
+    var usShare = clamp(TB.val('us-share'), 0, 100);
+    var usRate = clamp(TB.val('us-rate'), 0, 30);
+
+    var refunded = gross * refund / 100;
+    var netSales = gross - refunded;
+    var pctFee = netSales * feePct / 100;
+    var fixedFee = feeFixed * txns;
+    var fees = pctFee + fixedFee;
+    var netRevenue = netSales - fees;
+    var expVar = netSales * varExp / 100;
+    var expenses = fixedExp + expVar;
+    var profit = netRevenue - expenses;
+    var taxDue = Math.max(0, profit) * taxRate / 100;
+    var usWithheld = netSales * usShare / 100 * usRate / 100;
+    var reserve = Math.max(0, taxDue - usWithheld);
+    var totalTax = usWithheld + reserve;
+    var takeHome = profit - totalTax;
+    var keep = gross > 0 ? takeHome / gross * 100 : 0;
+    var hourly = takeHome / hours;
+
+    return {
+      gross: gross, hours: hours, refunded: refunded, fees: fees, netRevenue: netRevenue,
+      expenses: expenses, profit: profit, taxDue: taxDue, usWithheld: usWithheld,
+      reserve: reserve, totalTax: totalTax, takeHome: takeHome, keep: keep, hourly: hourly,
+      txns: txns
+    };
+  }
+
+  function neg(n) { return '−' + money(Math.abs(n)); }
+
+  function render() {
+    var r = calc();
+
+    document.getElementById('out-net').textContent = money(r.takeHome);
+    document.getElementById('out-net-sub').textContent =
+      TB.num(r.keep, 1) + '% of gross · ' + money(r.hourly) + ' per hour';
+    document.getElementById('out-fees').textContent = money(r.fees);
+    document.getElementById('out-exp').textContent = money(r.expenses);
+    document.getElementById('out-tax').textContent = money(r.totalTax);
+    document.getElementById('out-keep').textContent = TB.num(r.keep, 1) + '%';
+
+    document.getElementById('w-gross').textContent = money(r.gross);
+    document.getElementById('w-refund').textContent = neg(r.refunded);
+    document.getElementById('w-fees').textContent = neg(r.fees);
+    document.getElementById('w-netrev').textContent = money(r.netRevenue);
+    document.getElementById('w-exp').textContent = neg(r.expenses);
+    document.getElementById('w-profit').textContent = money(r.profit);
+    document.getElementById('w-taxdue').textContent = money(r.taxDue);
+    document.getElementById('w-us').textContent = neg(r.usWithheld);
+    document.getElementById('w-reserve').textContent = neg(r.reserve);
+    document.getElementById('w-take').textContent = money(r.takeHome);
+
+    var base = r.gross > 0 ? r.gross : 1;
+    var feePct = r.fees / base * 100;
+    var expPct = r.expenses / base * 100;
+    var taxPct = r.totalTax / base * 100;
+    var netPct = r.takeHome / base * 100;
+    if (netPct < 0) { netPct = 0; }
+    document.getElementById('bar-fees').style.width = feePct.toFixed(1) + '%';
+    document.getElementById('bar-exp').style.width = expPct.toFixed(1) + '%';
+    document.getElementById('bar-tax').style.width = taxPct.toFixed(1) + '%';
+    document.getElementById('bar-net').style.width = netPct.toFixed(1) + '%';
+    document.getElementById('split-text').textContent =
+      'Keep ' + TB.num(r.keep, 1) + '% · costs ' + TB.num(feePct + expPct, 1) + '% · tax ' + TB.num(taxPct, 1) + '%';
+
+    var note = document.getElementById('margin-note');
+    if (r.takeHome < 0) {
+      note.textContent = 'This month loses money: the deductible costs and tax reserve exceed what the platform pays out. Check the fee fields and the tax rate before using the number.';
+    } else if (r.keep < 40) {
+      note.textContent = 'A keep rate under 40% means more than half the gross goes to fees, costs and tax. Price with this gap in mind, or reduce the largest line.';
+    } else {
+      note.textContent = 'Margins below 50% are normal for solo creators. What matters is that the price covers the gap — ' +
+        money(r.hourly) + ' an hour of actual take-home across ' + TB.num(r.hours) + ' hours.';
+    }
+
+    var rows = [['1 month', 1], ['3 months', 3], ['12 months', 12]];
+    var html = '';
+    for (var k = 0; k < rows.length; k++) {
+      var m = rows[k][1];
+      html += '<tr><td>' + rows[k][0] + '</td><td class="num">' + money(r.gross * m) +
+        '</td><td class="num">' + money(r.fees * m) + '</td><td class="num">' + money(r.expenses * m) +
+        '</td><td class="num">' + money(r.profit * m) + '</td><td class="num">' + money(r.totalTax * m) +
+        '</td><td class="num"><strong>' + money(r.takeHome * m) + '</strong></td></tr>';
+    }
+    document.getElementById('period-body').innerHTML = html;
+  }
+
+  if (sel) {
+    sel.addEventListener('change', function () { readPreset(); render(); });
+  }
+  TB.on(ids, render);
+  render();
+})();
+</script>
+</body>
+</html>
