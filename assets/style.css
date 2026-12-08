@@ -134,8 +134,8 @@ p { margin: 0 0 1em; }
 
 .nav { display: flex; align-items: center; gap: 2px; margin-left: auto; flex-wrap: wrap; }
 .nav a {
-  color: var(--text-soft); text-decoration: none; font-size: .76rem; font-weight: 550;
-  padding: 6px 6px; border-radius: 8px; white-space: nowrap;
+  color: var(--text-soft); text-decoration: none; font-size: .74rem; font-weight: 550;
+  padding: 6px 5px; border-radius: 8px; white-space: nowrap;
 }
 .nav a:hover { color: var(--text); background: var(--surface-2); }
 .nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); font-weight: 650; }
