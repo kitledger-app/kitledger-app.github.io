@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — SecondMark</title>
+<meta name="description" content="SecondMark stores timestamped notes locally in your browser. It collects nothing, sends nothing and has no account.">
+<link rel="canonical" href="https://kitledger-app.github.io/secondmark/privacy.html">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --text: #14161d;
+    --muted: #5c6272;
+    --line: #e4e7ef;
+    --accent: #4f46e5;
+    --surface: #f6f7fb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1116;
+      --text: #e8eaf1;
+      --muted: #9aa1b1;
+      --line: #262b37;
+      --accent: #a5a1ff;
+      --surface: #171a22;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 56px 24px 80px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+  .mark {
+    width: 34px; height: 34px; border-radius: 9px; flex: 0 0 auto;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mark svg { display: block; }
+  .brand { font-weight: 700; letter-spacing: -0.01em; }
+  .brand span { color: var(--muted); font-weight: 500; }
+  h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .updated { color: var(--muted); font-size: 14px; margin: 0 0 32px; }
+  h2 { font-size: 18px; letter-spacing: -0.01em; margin: 36px 0 10px; }
+  p, li { color: var(--text); }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .lede { font-size: 18px; color: var(--muted); }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 24px 0;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 5px;
+  }
+  a { color: var(--accent); }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="mark" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7 3h10v18l-5-4-5 4V3Z" fill="#ffffff"/>
+        <path d="M11 8.5v7l5.5-3.5L11 8.5Z" fill="#4f46e5"/>
+      </svg>
+    </span>
+    <span class="brand">SecondMark <span>· Timestamp Notes</span></span>
+  </header>
+
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: 8 December 2026</p>
+
+  <p class="lede">
+    SecondMark saves timestamped notes on the page you are viewing. Everything it stores stays
+    in your own browser. It does not collect, send, sell or share anything.
+  </p>
+
+  <div class="card">
+    <p><strong>In one line:</strong> your notes live in <code>chrome.storage.local</code> on your computer,
+    and the extension makes no network requests at all.</p>
+  </div>
+
+  <h2>What SecondMark stores</h2>
+  <p>Only what is needed to bring you back to a moment:</p>
+  <ul>
+    <li>the text of your note;</li>
+    <li>the page address, page title and site name;</li>
+    <li>the video position, in seconds, for notes taken on a video;</li>
+    <li>for pages without a video, the text of the passage you were reading and the scroll position;</li>
+    <li>your theme preference (light or dark).</li>
+  </ul>
+  <p>This is stored by Chrome in the extension's local storage, inside your Chrome profile, on your device.</p>
+
+  <h2>What SecondMark sends</h2>
+  <p><strong>Nothing.</strong> The extension makes no network requests — no server, no account, no sync,
+  no analytics, no advertising, no crash reporting and no third-party code. It works offline.</p>
+
+  <h2>What SecondMark reads</h2>
+  <p>
+    SecondMark requests the <code>activeTab</code>, <code>scripting</code> and <code>storage</code> permissions.
+    It has no host permissions and no persistent content script, so it does not run on any site on its own.
+  </p>
+  <p>When you click the extension icon, and only then, it reads the tab in front of you:</p>
+  <ul>
+    <li>the page address and title, to file the note under the right page;</li>
+    <li>the current position of the page's video, if there is one;</li>
+    <li>when the page has no video, the text near the middle of your screen, so the note can scroll back to it.</li>
+  </ul>
+  <p>It does not read your browsing history, your other tabs, your keystrokes, your clipboard, or any page you have not opened it on. The helper script it injects exists only while the popup is open on that tab.</p>
+
+  <h2>Sharing</h2>
+  <p>SecondMark does not share, sell or transfer data to anyone, because it collects no data.
+  There are no third parties involved in the extension.</p>
+
+  <h2>Your control over the data</h2>
+  <table>
+    <tr><th>Want to…</th><th>How</th></tr>
+    <tr><td>Delete one note</td><td>Hover the note in the popup and press the bin icon (Undo is offered for a few seconds).</td></tr>
+    <tr><td>Keep a copy</td><td>Export as Markdown or plain text from the export button at any time.</td></tr>
+    <tr><td>Delete everything</td><td>Remove the extension. Chrome deletes its local storage when the extension is uninstalled.</td></tr>
+  </table>
+
+  <h2>Children</h2>
+  <p>SecondMark is a general-purpose notepad for web pages. It is not directed at children and collects no personal information from anyone.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If a future version of SecondMark adds an optional feature that involves a server — for example cloud sync — this page will be updated before that version is published, and the change will be described in the store listing.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy: use the Support tab on the SecondMark Chrome Web Store listing.</p>
+
+  <footer>
+    SecondMark is an independent Chrome extension. Not affiliated with YouTube or Google.
+  </footer>
+</div>
+</body>
+</html>
