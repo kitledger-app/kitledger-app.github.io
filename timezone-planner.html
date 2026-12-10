@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Timezone & Stream Scheduler","url":"https://kitledger-app.github.io/timezone-planner.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert a date and time across world time zones with DST handling, find the best overlap for a stream or meeting, and export the time as an .ics calendar file."}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Timezone & Stream Scheduler","url":"https://kitledger-app.github.io/timezone-planner.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert a date and time across world time zones with DST handling, find the best overlap for a stream or meeting, and export the time as an .ics calendar file.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -28,6 +28,14 @@
 {"@type":"Question","name":"Is Korea Standard Time always UTC+9?","acceptedAnswer":{"@type":"Answer","text":"Yes. South Korea has not observed daylight saving time since 1988, so KST is UTC+9 all year, with no seasonal shift. Japan is the same at UTC+9. That makes Seoul and Tokyo convenient anchors for scheduling: their offset never changes, so any drift you see is coming from the other zone."}},
 {"@type":"Question","name":"How do I add the converted time to Google Calendar or Apple Calendar?","acceptedAnswer":{"@type":"Answer","text":"Press the Add to calendar button and open the downloaded .ics file. Google Calendar, Apple Calendar, and Outlook all import it as an event at the correct moment in your own time zone, because the file stores the start time in UTC rather than as a local wall-clock time."}}
 ]}
+</script>
+<!-- Google Analytics 4 (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7N9DW6NVB7"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-7N9DW6NVB7');
 </script>
 </head>
 <body>

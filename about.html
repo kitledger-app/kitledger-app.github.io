@@ -16,6 +16,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 20.5 16 9l8 11.5' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AboutPage","name":"About KitLedger","url":"https://kitledger-app.github.io/about.html","description":"How KitLedger's free browser-based calculators are built, how their numbers are verified, and how to report an error.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/"},"mainEntity":{"@type":"Organization","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
+</script>
+<!-- Google Analytics 4 (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7N9DW6NVB7"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-7N9DW6NVB7');
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -61,8 +72,8 @@
     <h2 id="how">How the tools are built</h2>
     <ul>
       <li><strong>One page, plain JavaScript.</strong> There is no framework, no build step, and no external library. Every calculator is a few hundred lines of readable code that you can inspect with your browser's "view source".</li>
-      <li><strong>Nothing is uploaded.</strong> Calculations happen in your device's memory. The site has no backend that could receive your inputs, and no analytics product watching them. The only stored value is your light/dark choice, kept in <code>localStorage</code>.</li>
-      <li><strong>No CDN, no web fonts.</strong> Pages load one stylesheet and one small script from the same folder. Saved to disk, every tool keeps working with no network connection at all.</li>
+      <li><strong>Nothing is uploaded.</strong> Calculations happen in your device's memory. The site has no backend that could receive your inputs, and no analytics product ever reads them. Visits are counted with Google Analytics 4, which records the page and a coarse location from your IP address, never a field value. What stays on your device is your light/dark choice in <code>localStorage</code> plus the two <code>_ga</code> cookies — both listed in the <a href="privacy.html">privacy policy</a>.</li>
+      <li><strong>No CDN for the site's own files, no web fonts.</strong> Pages load one stylesheet and one small script from the same folder; the only external request is the analytics tag, plus ads when they are shown. Saved to disk, every tool keeps working with no network connection at all.</li>
       <li><strong>Standards over shortcuts.</strong> Where a standard exists — IANA time zones via <code>Intl</code>, cryptographic randomness via <code>window.crypto</code>, YouTube's published encoding recommendations — the tool uses it rather than hard-coding a table that will drift.</li>
     </ul>
 

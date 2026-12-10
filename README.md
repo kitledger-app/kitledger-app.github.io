@@ -120,7 +120,7 @@ Netlify / Cloudflare Pages also work: drag the folder in, no build command, publ
 
 ## Deliberate design choices
 
-- **No analytics.** The privacy policy states this; keep it true, or update the policy before adding any.
+- **Optional ads, one analytics tag, no other third parties.** Google Analytics 4 (`G-7N9DW6NVB7`) counts page views on all fifteen pages; Google AdSense is the only other external script, and only once ads are approved. Both are disclosed in `privacy.html` (section 3 for analytics, section 5 for ads) with opt-out paths. No GTM container: the stream also created `GTM-TJGK5PQ8`, and loading both would double-count page views.
 - **No web fonts.** System font stack only — faster, and the tools work offline.
 - **Eleven tools plus Home in one navigation.** Adding the ninth tool pushed the header past a single row at 1120 px, so the nav links are set at .76rem/6px padding and the hamburger takes over below 1100 px. With eleven the row is tighter still and wraps to a second line in some viewports above 1100 px; `flex-wrap` keeps it usable. All in `assets/style.css`.
 - **No brand names on the skincare page.** Only generic ingredient names and the seven step categories appear, so the page cannot be read as an endorsement and no trademark is used.

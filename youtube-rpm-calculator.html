@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"YouTube Revenue & RPM Calculator","url":"https://kitledger-app.github.io/youtube-rpm-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate YouTube ad revenue from long-form and Shorts views, convert CPM to RPM, and compare gross and after-tax earnings."}
+{"@context":"https://schema.org","@type":"WebApplication","name":"YouTube Revenue & RPM Calculator","url":"https://kitledger-app.github.io/youtube-rpm-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate YouTube ad revenue from long-form and Shorts views, convert CPM to RPM, and compare gross and after-tax earnings.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -27,6 +27,14 @@
 {"@type":"Question","name":"Why is my Shorts RPM so much lower than long-form?","acceptedAnswer":{"@type":"Answer","text":"Shorts revenue comes from ads shown between Shorts in the feed, split into a creator pool that YouTube divides 45% to creators and 55% to YouTube, then allocated by each creator's share of views. A single Shorts view is a few seconds long and often skipped, so the ad money behind it is a fraction of a long-form view. Typical Shorts RPM is $0.01–$0.10 per 1,000 views versus $1–$25 for long-form, depending on niche and audience country."}},
 {"@type":"Question","name":"How many views do I need to earn $1,000 a month?","acceptedAnswer":{"@type":"Answer","text":"Divide 1,000 by your blended RPM, then multiply by 1,000. At a blended RPM of $2.00 you need 500,000 views a month; at $5.00 you need 200,000; at $0.08 (Shorts-heavy) you need 12.5 million. Use the calculator's blended RPM field to test your own mix, and remember that RPM moves with season, audience country, and ad load."}}
 ]}
+</script>
+<!-- Google Analytics 4 (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7N9DW6NVB7"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-7N9DW6NVB7');
 </script>
 </head>
 <body>

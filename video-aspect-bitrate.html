@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Video Aspect Ratio & File Size Calculator","url":"https://kitledger-app.github.io/video-aspect-bitrate.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate video aspect ratio, estimated file size from bitrate and duration, and upload time for 4K, 1080p, and vertical formats."}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Video Aspect Ratio & File Size Calculator","url":"https://kitledger-app.github.io/video-aspect-bitrate.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate video aspect ratio, estimated file size from bitrate and duration, and upload time for 4K, 1080p, and vertical formats.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -28,6 +28,14 @@
 {"@type":"Question","name":"Does a higher bitrate always mean better quality?","acceptedAnswer":{"@type":"Answer","text":"No. Bitrate buys quality only until the encoder runs out of detail to preserve; beyond that it wastes space. A static talking-head clip at 40 Mbps looks the same as at 12 Mbps, while fast-motion gameplay at 12 Mbps shows visible blocking. Match the bitrate to the content and resolution rather than maximising it, and remember that YouTube re-encodes everything you upload."}},
 {"@type":"Question","name":"Why is my exported file bigger than the calculator says?","acceptedAnswer":{"@type":"Answer","text":"Most encoders use variable bitrate, so the average sits below the peak; the calculator uses your figure as a constant. Container overhead, multiple audio tracks, chapter metadata, and a second audio stream each add a small amount. Differences of 5–15% are normal, and a file encoded with a high peak bitrate can exceed the estimate by much more."}}
 ]}
+</script>
+<!-- Google Analytics 4 (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7N9DW6NVB7"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-7N9DW6NVB7');
 </script>
 </head>
 <body>

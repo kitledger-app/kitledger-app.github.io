@@ -22,7 +22,15 @@
      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
      Then replace each <aside class="ad-slot"> body with your ad unit code. -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/","description":"Free browser-based tools for creator earnings, sponsorship pricing, freelance take-home, scheduling, video encoding, password security, import costs on K-pop goods, Korean food allergies and spice levels, skincare ingredient conflicts, Korea entry requirements for the e-Arrival card and K-ETA, and vertical video safe zones.","inLanguage":"en"}
+{"@context":"https://schema.org","@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/","description":"Free browser-based tools for creator earnings, sponsorship pricing, freelance take-home, scheduling, video encoding, password security, import costs on K-pop goods, Korean food allergies and spice levels, skincare ingredient conflicts, Korea entry requirements for the e-Arrival card and K-ETA, and vertical video safe zones.","inLanguage":"en","publisher":{"@type":"Organization","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
+</script>
+<!-- Google Analytics 4 (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7N9DW6NVB7"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-7N9DW6NVB7');
 </script>
 </head>
 <body>
@@ -176,18 +184,18 @@
         <p>The two newest follow the same pattern in a different register. Korea's entry rules are a decision tree — a visa, a K-ETA or a free arrival card — that changes with your passport, your age and the year, so the page walks it in the order a border officer would and then dates each step from your arrival. The 9:16 checker turns a layout that only exists on a phone screen into something you can see before you publish: the bands the interface covers, drawn over your own image, with a warning when the caption spills into one.</p>
         <p>Most calculators on the web stop at the number. These pages keep going: the formula — or, for the food guide, the recipe assumptions — is printed, a worked example is shown, and the cases where the model breaks are listed. That matters because a wrong assumption (an RPM that includes non-monetised views, a sponsorship fee that ignores refunds and platform fees, a stew that was built on clam broth) can be off by 20–40% while still looking precise.</p>
         <h3>What "runs in your browser" means here</h3>
-        <p>There is no server doing the math and no analytics script watching the inputs. Every calculation is a function in the page itself, so the tools work on a plane, in a locked-down office network, or from a USB stick. The only thing stored on your device is your light/dark preference, kept in <code>localStorage</code> under the key <code>tb-theme</code>.</p>
+        <p>There is no server doing the math, and no analytics script ever reads the values in a field. Every calculation is a function in the page itself, so the tools work on a plane, in a locked-down office network, or from a USB stick. What is stored on your device is small: your light/dark preference in <code>localStorage</code> under the key <code>tb-theme</code>, and the Google Analytics cookies (<code>_ga</code>, <code>_ga_7N9DW6NVB7</code>) that tell one visit from the next. <a href="privacy.html">The privacy policy</a> lists both and how to remove them.</p>
       </div>
       <div class="card">
         <h2 class="mt-0" style="font-size:1.15rem">How each page is built</h2>
         <div class="stat-list">
           <div class="row"><span>Calculation</span><strong>Plain JavaScript, offline</strong></div>
-          <div class="row"><span>Third-party scripts</span><strong>None (except optional ads)</strong></div>
+          <div class="row"><span>Third-party scripts</span><strong>Analytics and optional ads</strong></div>
           <div class="row"><span>Inputs sent to a server</span><strong>Never</strong></div>
           <div class="row"><span>Account required</span><strong>No</strong></div>
           <div class="row"><span>Cost</span><strong>Free</strong></div>
         </div>
-        <p class="note">The only external resource these pages may load is Google AdSense, which keeps the site free. Ads never see what you type into a calculator.</p>
+        <p class="note">The external resources these pages load are Google Analytics 4, which counts visits, and Google AdSense, which keeps the site free when ads are shown. Neither ever sees what you type into a calculator.</p>
       </div>
     </div>
   </section>
