@@ -438,6 +438,24 @@ tbody tr:hover { background: var(--surface-2); }
   font-size: .78rem; color: var(--text-muted);
 }
 
+/* ---------- Verification line ------------------------------------------- */
+
+.footer-verified {
+  margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  font-size: .78rem; color: var(--text-muted);
+}
+.verified-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  background: var(--good-soft); color: var(--good);
+  font-weight: 650; letter-spacing: .01em;
+}
+.verified-badge::before { content: "\2713"; font-weight: 700; }
+.verified-badge time { font: inherit; }
+.verified-note { max-width: 78ch; }
+.footer-verified a { color: var(--text-soft); text-decoration: none; border-bottom: 1px solid var(--border-strong); }
+.footer-verified a:hover { color: var(--accent); border-bottom-color: currentColor; }
+
 /* ---------- Charts ------------------------------------------------------ */
 
 .chart-wrap { width: 100%; overflow-x: auto; margin: 18px 0 8px; }
