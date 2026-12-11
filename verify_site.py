@@ -24,6 +24,9 @@ ROOT = Path(__file__).resolve().parent
 NEW = "KitLedger"
 OLD = "ToolBench"
 EXPECTED_PAGES = 15
+# Pages that live in a subfolder: checked for structure and sitemap presence,
+# but not for the main navigation or the flat page count.
+SUBFOLDER_PAGES = ["secondmark/privacy.html"]
 
 # Every tool page must be reachable from the main navigation on every page.
 TOOL_PAGES = [
@@ -185,6 +188,14 @@ def main() -> int:
         if NEW not in (ROOT / rel).read_text(encoding="utf-8"):
             fail(f"{rel}: missing brand {NEW}")
 
+    # subfolder pages: structure and JSON-LD only, no shared nav
+    for rel in SUBFOLDER_PAGES:
+        sub = ROOT / rel
+        if not sub.exists():
+            fail(f"{rel}: missing")
+            continue
+        check_page(sub)
+
     # sitemap covers every page, and lists nothing extra
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     for page in pages:
@@ -192,8 +203,12 @@ def main() -> int:
             continue
         if page.name not in sitemap:
             fail(f"sitemap.xml: {page.name} not listed")
-    if sitemap.count("<loc>") != EXPECTED_PAGES:
-        fail(f"sitemap.xml: {sitemap.count('<loc>')} <loc> entries (expected {EXPECTED_PAGES})")
+    for rel in SUBFOLDER_PAGES:
+        if rel not in sitemap:
+            fail(f"sitemap.xml: {rel} not listed")
+    expected_locs = EXPECTED_PAGES + len(SUBFOLDER_PAGES)
+    if sitemap.count("<loc>") != expected_locs:
+        fail(f"sitemap.xml: {sitemap.count('<loc>')} <loc> entries (expected {expected_locs})")
 
     if failures:
         print("FAIL")
