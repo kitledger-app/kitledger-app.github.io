@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보 처리방침 · KitLedger Korea Customs</title>
+<meta name="description" content="KitLedger Korea Customs(Shopify 앱)의 개인정보 처리방침: 수집 항목, 처리 목적, 암호화·보관 기간, Shopify 필수 컴플라이언스 웹훅 대응, 이용자 권리.">
+<link rel="canonical" href="https://kitledger-app.github.io/korea-customs/privacy.html">
+<meta name="robots" content="index,follow">
+<style>
+  :root { --ink:#14181f; --sub:#5c6672; --line:#e4e7ec; --accent:#2b59ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#f5f6f8; color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; line-height:1.65; }
+  main { max-width: 800px; margin: 0 auto; padding: 40px 22px 80px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:32px; }
+  h1 { font-size: 24px; margin: 0 0 4px; letter-spacing:-0.02em; }
+  .meta { color: var(--sub); font-size: 13px; margin-bottom: 26px; }
+  h2 { font-size: 15.5px; margin: 30px 0 8px; }
+  p, li { font-size: 14px; }
+  ul { padding-left: 20px; }
+  table { width:100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background:#fafbfc; font-weight: 600; }
+  .note { background:#eef2ff; border:1px solid #dbe3ff; border-radius:10px; padding:12px 14px; font-size:13px; color:#1f3f9e; }
+  .en { color: var(--sub); font-size: 13px; }
+  a { color: var(--accent); }
+  footer { margin-top: 26px; color:#8a939e; font-size:12px; }
+  nav.top { font-size: 13px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<main>
+<nav class="top"><a href="./privacy.html">개인정보 처리방침</a> · <a href="./terms.html">이용약관</a> · <a href="https://kitledger-app.github.io/">KitLedger</a></nav>
+<div class="card">
+  <h1>개인정보 처리방침</h1>
+  <div class="meta">KitLedger Korea Customs · 시행일 2026-12-12 · 버전 1.2</div>
+
+  <div class="note">
+    KitLedger Korea Customs(이하 “앱”)는 Shopify 스토어에 설치해 쓰는 앱입니다. 앱은 한국으로 배송되는 주문의
+    개인통관고유부호(PCCC)·사업자등록번호의 <b>형식</b>을 확인하고, 문제가 있는 주문의 이행을 보류하며,
+    통관 정보가 인쇄된 4×6 배송 라벨을 만들어 줍니다. 수입신고 대행·통관 심사·통관 결과 보장은 하지 않습니다.
+  </div>
+
+  <h2>1. 처리 역할</h2>
+  <p>앱을 설치한 Shopify 판매자(스토어 운영자)가 개인정보 처리의 <b>책임자(컨트롤러)</b>이고, 앱 운영자는 판매자를 위해 데이터를 처리하는 <b>수탁자(프로세서)</b>입니다. 앱은 판매자가 Shopify를 통해 받은 주문 데이터를 판매자의 지시 범위에서만 처리합니다.</p>
+
+  <h2>2. 수집하는 정보</h2>
+  <table>
+    <tr><th>항목</th><th>수집 경로</th><th>목적</th><th>보관·보호</th></tr>
+    <tr>
+      <td>개인통관고유부호(PCCC)</td>
+      <td>Shopify 결제 “추가 정보”, 주문 속성, 고객 셀프수정 화면</td>
+      <td>한국행 주문의 통관 정보 형식 확인, 이행 보류 판단, 배송 라벨 인쇄</td>
+      <td>AES-256-GCM 암호화 저장. 화면·로그·리포트에는 마스킹(<code>P1234****9012</code>)만 표시. 중복 감지는 SHA-256 단방향 해시만 사용</td>
+    </tr>
+    <tr>
+      <td>수취인 이름, 전화번호, 주소, 우편번호, 이메일</td>
+      <td>Shopify 주문 데이터</td>
+      <td>배송 라벨 인쇄, 주소 형식 확인, 보류 주문 안내</td>
+      <td>주문 삭제·앱 제거·삭제 요청 시 함께 파기</td>
+    </tr>
+    <tr>
+      <td>사업자등록번호, 상호, 세금계산서 이메일</td>
+      <td>체크아웃의 사업자 구매(B2B) 입력</td>
+      <td>판매자가 세금계산서를 발행할 때 쓸 주문 정보 전달, B2B 주문 표시</td>
+      <td>사업자등록번호는 공개 정보로 원문 보관, 화면에는 마스킹 표시</td>
+    </tr>
+    <tr>
+      <td>주문 항목·수량·금액·원산지</td>
+      <td>Shopify 주문 데이터</td>
+      <td>목록통관 기준 금액·수량 안내, 월간 운영 리포트</td>
+      <td>주문과 함께 파기</td>
+    </tr>
+    <tr>
+      <td>운영 로그(웹훅 수신 기록, Shopify API 호출 기록, 인증 실패 기록)</td>
+      <td>앱 서버</td>
+      <td>처리 이력 확인, 장애 대응, 부정 접근 차단</td>
+      <td>최대 90일</td>
+    </tr>
+    <tr>
+      <td>고객 셀프수정 링크 토큰</td>
+      <td>앱이 발급</td>
+      <td>고객이 직접 부호를 고칠 수 있게 함</td>
+      <td>난수 토큰의 해시만 저장, 30일 만료, 1회 사용</td>
+    </tr>
+  </table>
+  <p class="en">We process order data that the merchant receives through Shopify, the customs code, B2B registration details, and operational logs — solely to validate formats, hold or release fulfillment, print labels, and produce the merchant's own reports.</p>
+
+  <h2>3. 처리하지 않는 것</h2>
+  <ul>
+    <li>결제 수단 정보(카드번호·CVC 등): 수집·저장하지 않습니다. 구독 결제는 Shopify Billing API로 Shopify가 처리합니다.</li>
+    <li>주민등록번호: 수집하지 않으며 입력받지도 않습니다.</li>
+    <li>통관 신고·심사·대행: 관세청 또는 관세사의 업무를 수행하지 않습니다.</li>
+    <li>광고·추적: 앱 화면은 Shopify 관리자 안에서 동작하며 자체 광고 쿠키나 행태 추적 스크립트를 쓰지 않습니다.</li>
+  </ul>
+
+  <h2>4. 보관 기간과 파기</h2>
+  <ul>
+    <li>주문 관련 정보: 앱을 제거하거나 판매자가 삭제를 요청하면 30일 이내 파기합니다.</li>
+    <li>Shopify 필수 컴플라이언스 웹훅에 대응합니다: <code>customers/data_request</code>(보관 데이터 요약 제공), <code>customers/redact</code>(고객 개인정보·수정 토큰·로그 상세 파기), <code>shop/redact</code>(스토어 데이터 전체 파기). 요청 접수·처리 결과는 감사 목적으로 최소 기록만 남깁니다.</li>
+    <li>운영 로그: 최대 90일 후 삭제합니다.</li>
+  </ul>
+
+  <h2>5. 제3자 제공·처리 위탁</h2>
+  <p>개인정보를 판매 외 목적으로 제3자에게 제공하지 않습니다. 서비스 운영에 필요한 범위에서만 아래를 이용합니다.</p>
+  <table>
+    <tr><th>수탁자</th><th>업무</th><th>이전 항목</th></tr>
+    <tr><td>Shopify Inc.</td><td>앱 실행 플랫폼, 주문 데이터 제공, 구독 결제</td><td>주문·배송 정보(플랫폼 내)</td></tr>
+    <tr><td>앱 호스팅·데이터베이스 제공자</td><td>서버·데이터베이스 운영</td><td>저장된 모든 항목(암호화 저장)</td></tr>
+    <tr><td>행정안전부 도로명주소 API</td><td>도로명주소 검색(판매자가 켠 경우에만)</td><td>검색 키워드(개인정보 아님)</td></tr>
+  </table>
+
+  <h2>6. 이용자의 권리</h2>
+  <ul>
+    <li>고객은 판매자를 통해 자신의 주문 정보 열람·정정·삭제를 요청할 수 있습니다. 판매자가 Shopify 컴플라이언스 요청을 보내면 앱이 해당 범위를 처리합니다.</li>
+    <li>개인통관고유부호는 고객 셀프수정 페이지에서 직접 정정할 수 있습니다(1회용 링크, 30일 만료).</li>
+    <li>판매자는 앱 제거 또는 아래 문의처로 데이터 삭제를 요청할 수 있습니다.</li>
+    <li>요청은 법령이 정한 기간 안에 처리하며, 본인 확인이 필요한 경우 추가 확인을 요청할 수 있습니다.</li>
+  </ul>
+
+  <h2>7. 안전성 확보 조치</h2>
+  <ul>
+    <li>PCCC는 AES-256-GCM으로 암호화 저장하고, 중복 감지에는 단방향 해시만 사용합니다.</li>
+    <li>고객 수정 링크는 난수 토큰의 해시만 저장하며 만료·1회 사용으로 제한합니다.</li>
+    <li>전송 구간은 HTTPS를 사용하고, 앱 화면 접근은 Shopify가 발급한 ID 토큰(서명·클레임 검증)으로 제한합니다. 액세스 토큰은 암호화해 서버에만 보관합니다.</li>
+    <li>웹훅은 HMAC 서명을 검증하며, 서명이 맞지 않는 요청은 처리하지 않습니다.</li>
+    <li>주문 처리 경로에 생성형 AI를 사용하지 않습니다(외부 AI 호출 없음).</li>
+  </ul>
+
+  <h2>8. 국외 이전</h2>
+  <p>Shopify와 호스팅 사업자의 서버 위치에 따라 데이터가 국외에 저장될 수 있습니다. 이전은 서비스 제공에 필요한 범위로 한정되며, 판매자는 앱 설치 전에 이를 확인할 수 있습니다.</p>
+
+  <h2>9. 아동</h2>
+  <p>앱은 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
+
+  <h2>10. 방침 변경</h2>
+  <p>내용이 바뀌면 이 페이지에 새 버전과 시행일을 표시합니다. 중요한 변경은 앱 화면 또는 판매자 이메일로 안내합니다.</p>
+
+  <h2>11. 문의</h2>
+  <p>개인정보 관련 문의·삭제 요청: <a href="mailto:osckingka@gmail.com">osckingka@gmail.com</a></p>
+
+  <h2>12. English summary</h2>
+  <p class="en">
+    KitLedger Korea Customs is a Shopify app for merchants shipping to Korea. The merchant is the data controller and we act as a processor.
+    We process the Korean personal customs code (encrypted with AES-256-GCM, shown masked only), recipient contact and address data, business registration details entered at checkout, order items and values, and operational logs (kept up to 90 days).
+    We do not collect payment card data (Shopify Billing handles subscriptions) or Korean resident registration numbers, and we do not file import declarations or guarantee customs clearance.
+    Data is deleted within 30 days of app uninstall or a valid erasure request; we respond to Shopify's mandatory compliance webhooks (customers/data_request, customers/redact, shop/redact).
+    Requests: <a href="mailto:osckingka@gmail.com">osckingka@gmail.com</a>.
+  </p>
+
+  <footer>© 2026 KitLedger Korea Customs · 시행일 2026-12-12 · 버전 1.2 · <a href="./terms.html">이용약관</a></footer>
+</div>
+</main>
+</body>
+</html>
