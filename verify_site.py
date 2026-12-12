@@ -23,7 +23,7 @@ import esprima
 ROOT = Path(__file__).resolve().parent
 NEW = "KitLedger"
 OLD = "ToolBench"
-EXPECTED_PAGES = 15
+EXPECTED_PAGES = 16
 # Pages that live in a subfolder: checked for structure and sitemap presence,
 # but not for the main navigation or the flat page count.
 SUBFOLDER_PAGES = ["secondmark/privacy.html"]

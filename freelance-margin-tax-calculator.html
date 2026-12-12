@@ -6,6 +6,7 @@
 <title>Freelance Net Margin &amp; Tax Reserve Calculator — Fees, W-8BEN | KitLedger</title>
 <meta name="description" content="Free calculator for creators and freelancers: subtract platform fees (Gumroad, Stripe, Fiverr, YouTube), refunds, expenses, US withholding with W-8BEN and an income-tax reserve to see what you actually keep.">
 <link rel="canonical" href="https://kitledger-app.github.io/freelance-margin-tax-calculator.html">
+<meta name="google-adsense-account" content="ca-pub-2172639477740963">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KitLedger">
@@ -39,6 +40,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kitledger-app.github.io/"},{"@type":"ListItem","position":2,"name":"Net Margin & Tax Reserve Calculator","item":"https://kitledger-app.github.io/freelance-margin-tax-calculator.html"}]}
 </script>
+<!-- Google AdSense: ownership verification + loader, once per page.
+     Ad units render into the labelled <aside class="ad-slot"> placeholders. -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2172639477740963" crossorigin="anonymous"></script>
 <!-- Google Analytics 4 (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7N9DW6NVB7"></script>
 <script>
@@ -259,6 +263,21 @@ gtag('config', 'G-7N9DW6NVB7');
   </div>
 
   <div class="wrap prose section">
+    <h2 id="how">How to use this tool, step by step</h2>
+    <p>Freelance income is gross revenue minus four different things: platform fees, refunds, business costs, and tax. The calculator subtracts them in that order, so you can see which one is actually eating the month.</p>
+    <ol>
+      <li><strong>Enter the month's gross revenue and the hours you worked.</strong> Count all the hours the work took — admin, editing, calls, invoicing. Per-hour figures built from billable hours only are the reason freelancers consistently overestimate their own rate.</li>
+      <li><strong>Choose where the money arrives.</strong> Selecting a platform prefills its typical percentage and per-transaction fee. Replace both with the figures on your own statement; the default is a starting point, and the fee structure is the single most negotiable line in a marketplace contract.</li>
+      <li><strong>Add transactions and refunds.</strong> The per-transaction fee only bites when you tell it how many payments arrived, and refunds or chargebacks are charged as a share of revenue — a 2% refund rate is normal in some categories and a warning sign in others.</li>
+      <li><strong>Separate variable costs from fixed costs.</strong> Variable costs are per project (contractors, stock, travel); fixed costs are the software, hosting, equipment and insurance that arrive whether or not you work that month. Only the first should scale when you take on more work.</li>
+      <li><strong>Set the effective tax rate, not the top bracket.</strong> Use what you actually paid last year as a share of profit. The page treats tax as a reserve against profit, which is what you need for planning; it is not a tax return.</li>
+      <li><strong>If you have US customers, add the withholding line.</strong> Enter the share of revenue attributable to US customers or viewers and the rate withheld — 10% with a W-8BEN and a treaty claim, 30% without. The withheld amount is a prepayment toward your home-country tax, so the tool shows it separately rather than subtracting it twice.</li>
+      <li><strong>Read "what you keep" with the per-hour figure beside it.</strong> Then look at the month/quarter/year table: a month with one large invoice and three quiet ones looks fine monthly and thin annually, and the yearly row is the one to compare with a salary offer.</li>
+    </ol>
+    <p class="note note-info">Every figure here is a planning estimate. Currency conversions, VAT/GST registration and deductibility rules differ by country, so treat the tax line as a reserve to set aside rather than a bill you have already calculated.</p>
+  </div>
+
+  <div class="wrap prose section">
     <h2 id="what">What this tool does</h2>
     <p>Freelance and creator income has a habit of looking bigger than it is. A store that reports $4,000 in sales, a channel that pays out $2,500, a marketplace that shows $6,000 of orders — each of those numbers is revenue, and none of them is money you can spend. This page follows the money through every deduction that sits between the sale and your account, in the order it actually happens.</p>
     <p>The deductions are not exotic; they are just rarely shown together:</p>
@@ -407,6 +426,8 @@ Withholding base       net sales × US share, an approximation of per-customer s
       <h4>Site</h4>
       <ul>
         <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mailto:osckingka@gmail.com">osckingka@gmail.com</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>
         <li><a href="terms.html">Terms of use</a></li>
         <li><a href="https://chromewebstore.google.com/detail/secondmark-timestamp-note/bpmplpjjempkopgbgoaenhaefgahfhfk?utm_source=kitledger&amp;utm_medium=web&amp;utm_campaign=freelance-margin-tax-calculator" rel="noopener">SecondMark for Chrome (free)</a></li>

@@ -6,6 +6,7 @@
 <title>YouTube Revenue Calculator — RPM, Shorts vs Long-Form Earnings (2026)</title>
 <meta name="description" content="Free YouTube revenue calculator. Estimate monthly and annual earnings from long-form and Shorts views, convert CPM to RPM, compare take-home pay after tax withholding, and see your blended RPM.">
 <link rel="canonical" href="https://kitledger-app.github.io/youtube-rpm-calculator.html">
+<meta name="google-adsense-account" content="ca-pub-2172639477740963">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KitLedger">
@@ -38,6 +39,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kitledger-app.github.io/"},{"@type":"ListItem","position":2,"name":"YouTube Revenue & RPM Calculator","item":"https://kitledger-app.github.io/youtube-rpm-calculator.html"}]}
 </script>
+<!-- Google AdSense: ownership verification + loader, once per page.
+     Ad units render into the labelled <aside class="ad-slot"> placeholders. -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2172639477740963" crossorigin="anonymous"></script>
 <!-- Google Analytics 4 (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7N9DW6NVB7"></script>
 <script>
@@ -213,6 +217,20 @@ gtag('config', 'G-7N9DW6NVB7');
   </div>
 
   <div class="wrap prose section">
+    <h2 id="how">How to use this tool, step by step</h2>
+    <p>The calculator needs two kinds of numbers: how many views you get, and how much each thousand views pays. The second one is the only part most people get wrong, so the steps below take the figures from the place YouTube actually publishes them.</p>
+    <ol>
+      <li><strong>Find your own RPM first.</strong> In YouTube Studio open <em>Analytics → Revenue</em> and read the RPM card for the last 28 or 90 days. Copy the long-form figure and the Shorts figure separately — they are different pools with different rates, and averaging them before you start hides which format is carrying the channel.</li>
+      <li><strong>Enter the view counts for one month.</strong> Long-form views per month in the first field, Shorts views per month in the third. Use the same period as the RPM you copied; mixing a 28-day RPM with 90-day views is the most common way to get a number that looks wrong.</li>
+      <li><strong>Overwrite the RPM defaults with your own.</strong> The prefilled values are typical ranges, not your channel. Replace them as soon as you have real figures — the tool keeps the ranges in the field hint so you can tell whether your own number is plausible for your niche.</li>
+      <li><strong>If you only know the advertiser CPM, convert it.</strong> Enter the CPM and the share of playbacks that are monetized in the helper below the main fields, then press <em>Use this as my long-form RPM</em>. That copies the derived RPM into the field above, which is the same arithmetic YouTube applies when it reports RPM to you.</li>
+      <li><strong>Set the tax and withholding line.</strong> The default is a planning figure. If a US withholding rate applies to you, use the rate that actually leaves your payment — 10% with a W-8BEN and a treaty claim, 30% without — rather than 0, which flatters the result.</li>
+      <li><strong>Read the three panels in order.</strong> Estimated revenue gives the month and the split by format; the blended RPM tells you whether a sponsorship offer is priced fairly against your ad income; the month/quarter/year table turns one average month into a figure you can put next to rent or a freelance rate.</li>
+    </ol>
+    <p class="note note-info">RPM is per 1,000 views, not per 1,000 monetized playbacks, so the figure already absorbs unmonetized views. If you are comparing two channels, compare blended RPM against blended RPM — a Shorts-heavy channel and a long-form channel can differ by a factor of ten without either being wrong.</p>
+  </div>
+
+  <div class="wrap prose section">
     <h2 id="what">What this tool does</h2>
     <p>This calculator answers one question in several forms: <em>given these view counts and these RPMs, how much ad money should arrive, and what does that look like after tax?</em> YouTube pays creators from two very different pools, so the tool keeps long-form and Shorts separate instead of averaging them into a single misleading number, and then adds them into a blended RPM that you can compare with other channels.</p>
     <p>It is built for the decisions creators actually face:</p>
@@ -358,6 +376,8 @@ RPM                ≈ CPM × 0.55 × (monetized playbacks ÷ total views)</div>
       <h4>Site</h4>
       <ul>
         <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mailto:osckingka@gmail.com">osckingka@gmail.com</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>
         <li><a href="terms.html">Terms of use</a></li>
         <li><a href="https://chromewebstore.google.com/detail/secondmark-timestamp-note/bpmplpjjempkopgbgoaenhaefgahfhfk?utm_source=kitledger&amp;utm_medium=web&amp;utm_campaign=youtube-rpm-calculator" rel="noopener">SecondMark for Chrome (free)</a></li>
