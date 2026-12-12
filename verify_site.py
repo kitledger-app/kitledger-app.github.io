@@ -26,7 +26,7 @@ OLD = "ToolBench"
 EXPECTED_PAGES = 16
 # Pages that live in a subfolder: checked for structure and sitemap presence,
 # but not for the main navigation or the flat page count.
-SUBFOLDER_PAGES = ["secondmark/privacy.html"]
+SUBFOLDER_PAGES = ["secondmark/privacy.html", "korea-customs/privacy.html", "korea-customs/terms.html"]
 
 # Every tool page must be reachable from the main navigation on every page.
 TOOL_PAGES = [
