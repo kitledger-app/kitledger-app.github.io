@@ -133,9 +133,16 @@ def check_page(path: Path) -> None:
         fail(f"{name}: unclosed tags {p._stack[:5]}")
 
     for ref in p.refs:
-        target = (path.parent / ref.split("#")[0].split("?")[0]).resolve()
-        if not target.exists():
+        clean = ref.split("#")[0].split("?")[0]
+        # Root-relative links (/favicon.ico) resolve from the site root, not the page.
+        target = (ROOT / clean.lstrip("/")) if clean.startswith("/") else (path.parent / clean)
+        if not target.resolve().exists():
             fail(f"{name}: broken reference {ref}")
+
+    if not re.search(r'<link[^>]+rel="icon"[^>]+href="/favicon\.ico"', text):
+        fail(f"{name}: missing <link rel=\"icon\" href=\"/favicon.ico\">")
+    if not re.search(r'<link[^>]+rel="icon"[^>]+href="/favicon\.svg"', text):
+        fail(f"{name}: missing <link rel=\"icon\" href=\"/favicon.svg\">")
 
     for i, block in enumerate(p.jsonld, 1):
         try:
