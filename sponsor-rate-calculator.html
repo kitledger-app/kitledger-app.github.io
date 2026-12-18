@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"YouTube Sponsorship Rate & CPM Calculator","url":"https://kitledger-app.github.io/sponsor-rate-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate a sponsored video price from average views, engagement, niche, audience country and sponsorship format, then add usage rights, exclusivity and management fees.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"YouTube Sponsorship Rate & CPM Calculator","url":"https://kitledger-app.github.io/sponsor-rate-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate a sponsored video price from average views, engagement, niche, audience country and sponsorship format, then add usage rights, exclusivity and management fees.","dateModified":"2026-12-19","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -37,6 +37,9 @@
 {"@type":"Question","name":"Should I quote a flat fee or a CPM?","acceptedAnswer":{"@type":"Answer","text":"Quote a flat fee, but calculate it from a per-1,000-views number so it scales with your actual reach. Sponsors budget in flat fees because they need a fixed number for approval, and flat fees protect you when a video underperforms. Use the implied CPM (fee divided by total views) only as a sanity check against market ranges, and re-quote when your average views change by more than about 25%."}},
 {"@type":"Question","name":"What are usage rights and what should they cost?","acceptedAnswer":{"@type":"Answer","text":"Usage rights let the brand run your video, or the sponsored segment, as a paid ad on other platforms. They are a separate licence from the sponsorship fee and typically add 20–50% for a 30 to 90 day run, more for TV, out-of-home or unlimited perpetual use. Never grant perpetual worldwide rights for a few extra percent: a licence that runs forever has no ceiling, so price it as a new deal or remove it."}},
 {"@type":"Question","name":"Does a sponsorship pay more than YouTube ad revenue?","acceptedAnswer":{"@type":"Answer","text":"Almost always, per view. A long-form video earning a $3 RPM produces $180 of ad revenue at 60,000 views, while an integration at a $40 CPM on the same video is about $2,400. That is roughly 13 times the ad money for a segment of the video, which is why sponsorship pricing is discussed per view. Shorts are the exception in degree only: their ad RPM is tiny, so the gap is even wider."}}
+,
+{"@type": "Question", "name": "Should I charge sponsors a flat fee, CPV, or a package?", "acceptedAnswer": {"@type": "Answer", "text": "Default to a flat fee per deliverable, calculated from a per-1,000-views base so it scales with your channel. Accept CPV only with a minimum total fee and a fixed view window, because without them the brand carries no risk and you carry the production cost. A package — for example a Shorts mention plus a pinned comment plus a profile link — is fine as long as every placement is priced separately, given a duration, and the bundle discount comes off the subtotal rather than the base rate."}},
+{"@type": "Question", "name": "What must a creator sponsorship invoice include?", "acceptedAnswer": {"@type": "Answer", "text": "An invoice number and date, your legal name, address and tax ID, the brand's legal entity and PO number, one line per deliverable with its publish date and live link, usage rights and exclusivity with period and territory, the amount and currency with tax stated, payment details and terms, and a late-payment clause."}}
 ]}
 </script>
 <script type="application/ld+json">
@@ -212,6 +215,17 @@ gtag('config', 'G-7N9DW6NVB7');
       </section>
     </div>
 
+    <div class="result-cta" data-cta-location="result_below">
+      <div class="result-cta-copy">
+        <p class="result-cta-title">Optional: turn the quote into a publishing plan</p>
+        <p class="result-cta-text">Shorts Creator OS ($12) is a 90-day content calendar, a 16-page hook playbook, a safe-area overlay and a 150-video performance tracker that records RPM per video — eight files for Excel, Google Sheets, Notion (CSV) and PDF, one payment, free minor updates. It does not promise monetisation. SecondMark is a free Chrome extension that saves a timestamped note on the videos you study.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" data-cta="result_below" href="https://hoonnam.gumroad.com/l/shorts-creator-os?utm_source=kitledger&amp;utm_medium=web&amp;utm_campaign=sponsor-rate-calculator&amp;utm_content=result_below" rel="noopener">Shorts Creator OS — $12</a>
+        <a class="btn" href="https://chromewebstore.google.com/detail/secondmark-timestamp-note/bpmplpjjempkopgbgoaenhaefgahfhfk?utm_source=kitledger&amp;utm_medium=web&amp;utm_campaign=sponsor-rate-calculator&amp;utm_content=result_below" rel="noopener">SecondMark — free Chrome extension</a>
+      </div>
+    </div>
+
     <div class="card" style="margin-top:20px">
       <h2 class="panel-title">Rate card at these settings</h2>
       <div class="table-wrap">
@@ -308,6 +322,52 @@ Implied sponsor CPM= quote ÷ (total views ÷ 1,000)</div>
 Multiple of ad revenue          = quote ÷ ad revenue</div>
     <p>This is not a pricing formula; it is a sense check. Sponsorship money is paid for the audience's attention and the brand's ability to buy reach it cannot get from an auction, so the multiple is normally large — often 10× to 40× for long-form. If your calculated quote is only 2× the ad revenue, either the RPM is high (finance, software) or the quote is low for the format. If it is 100×, check that the view count is not a best-video number.</p>
 
+    <h2 id="negotiation">CPV vs flat fee vs package: negotiation checklist</h2>
+    <p>The calculator prices a flat-fee quote. Brands often propose another shape, and each one puts the reach risk on a different side of the table. Compare any offer against the three structures below before you answer.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Three ways a brand can price the same channel. The money is the same; what changes is who carries the risk and what has to be written down.</caption>
+        <thead>
+          <tr><th scope="col">Structure</th><th scope="col">What the brand pays</th><th scope="col">Who carries the reach risk</th><th scope="col">Use it when</th><th scope="col">Get in writing</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Flat fee</td><td style="white-space:normal;text-align:left">Fixed amount per deliverable</td><td style="white-space:normal;text-align:left">Creator — paid whether the video gets views or not</td><td style="white-space:normal;text-align:left">Default for integrations, dedicated videos and sponsored Shorts</td><td style="white-space:normal;text-align:left">Deliverable, format and length, revision rounds, publish window, payment date</td></tr>
+          <tr><td>CPV (cost per view)</td><td style="white-space:normal;text-align:left">Agreed price per 1,000 views — an effective sponsored CPM</td><td style="white-space:normal;text-align:left">Brand — pays only for views delivered</td><td style="white-space:normal;text-align:left">A brand that buys on CPM or wants performance pricing</td><td style="white-space:normal;text-align:left">Rate per 1,000 views, view window (e.g. 30 days), whose view count, minimum total fee, cap</td></tr>
+          <tr><td>Package</td><td style="white-space:normal;text-align:left">One price for several placements — e.g. a Shorts mention + pinned comment + profile link (+ long-form integration)</td><td style="white-space:normal;text-align:left">Shared: a fixed price, but built line by line</td><td style="white-space:normal;text-align:left">A brand that wants several touchpoints around one launch</td><td style="white-space:normal;text-align:left">Every placement priced separately with a duration; bundle discount; posting order; reporting date</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Checklist before you send the quote</h3>
+    <ul>
+      <li><strong>Price every placement before you bundle it.</strong> A Shorts mention, a pinned comment and a profile link are three placements, not one deliverable with free extras. List each one at its own price, then apply any bundle discount to the subtotal — the same way the calculator's bundle factor works (10% for 3–5 deliverables, 15% for 6+).</li>
+      <li><strong>Put a clock on every placement.</strong> “Pinned comment for 14 days” and “profile link for 7 days” are deliverables with an end date; an open-ended pin or bio link is a permanent ad you gave away.</li>
+      <li><strong>Give a CPV deal a floor and a ceiling.</strong> Ask for a minimum total fee so a slow video still covers the production day, and fix the counting window (30 days is standard) and the source of truth (YouTube Studio views on day 30, not a third-party scrape).</li>
+      <li><strong>Convert the offer to the same unit.</strong> Fee ÷ total views × 1,000 gives the effective CPM — compare that with the implied sponsor CPM in the result panel and with what the same views would earn from ads.</li>
+      <li><strong>Keep usage rights and exclusivity out of the bundle.</strong> They are licences, not placements: price them as separate lines with a period, territory and media (for example “30-day paid social, worldwide”).</li>
+      <li><strong>Cap the revision rounds and the brief.</strong> One written brief and one revision round are included; extra rounds, reshoots, script changes or a longer slot are billed on top.</li>
+      <li><strong>Agree payment terms before publishing.</strong> Net 15 or Net 30 from the invoice date, who pays transfer fees, and when late interest starts. A brand that will not name a payment date is not a deal yet.</li>
+      <li><strong>Confirm paid-promotion disclosure.</strong> The platform's paid-promotion label and the local ad-disclosure rule apply whatever the structure and whether or not the brand asks.</li>
+    </ul>
+
+    <h2 id="invoice">Sponsorship invoice: the fields that prevent a late payment</h2>
+    <p>A quote and an invoice are different documents: the quote asks for the work, the invoice gets it paid. Most delayed creator invoices are missing one of the fields below, so the brand's accounts-payable team sits on it.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>What a sponsorship invoice needs, field by field.</caption>
+        <thead><tr><th scope="col">Field</th><th scope="col">What to put on the invoice</th></tr></thead>
+        <tbody>
+          <tr><td>Invoice number and date</td><td style="white-space:normal;text-align:left">A sequential ID (e.g. INV-2026-014), the issue date, the payment due date and the terms (Net 15 or Net 30).</td></tr>
+          <tr><td>Your legal details</td><td style="white-space:normal;text-align:left">Legal name, business address and tax ID or VAT number. A US payer may ask a creator outside the US for a W-8BEN.</td></tr>
+          <tr><td>Bill to</td><td style="white-space:normal;text-align:left">The brand's legal entity and accounts-payable address — not only the agency contact who briefed you — plus the PO or insertion order number if they use one.</td></tr>
+          <tr><td>Line items</td><td style="white-space:normal;text-align:left">One line per deliverable: format, placement, publish date and live URL, quantity and unit price. Usage rights and exclusivity get their own lines with period, territory and media.</td></tr>
+          <tr><td>Amount, currency and tax</td><td style="white-space:normal;text-align:left">Subtotal, VAT/GST/sales tax if it applies, and whether the agreed fee was inclusive or exclusive of tax. State the currency (USD, EUR, KRW) and do not leave the brand to guess.</td></tr>
+          <tr><td>Payment details</td><td style="white-space:normal;text-align:left">Bank transfer, Wise or PayPal, with the account name and the number or email the brand should use; say who covers the transfer fee.</td></tr>
+          <tr><td>Late terms</td><td style="white-space:normal;text-align:left">The late-payment fee or interest and the date it starts; reference the contract or signed IO so the invoice is enforceable on its own.</td></tr>
+          <tr><td>Delivery evidence and contact</td><td style="white-space:normal;text-align:left">Link to the live video or the scheduled post, the delivery date, and a billing contact name and email for questions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h2 id="examples">Examples and how to read the results</h2>
     <div class="example">
       <h3>Example 1 — Mid-size tech channel, one integration</h3>
@@ -367,6 +427,18 @@ Multiple of ad revenue          = quote ÷ ad revenue</div>
           <p>Shorts are the exception in degree only: their ad RPM is tiny, so a sponsored Short can be worth more than a hundred times the ad revenue of the same views. The practical lesson is that ad revenue is a floor for a channel's value, not a ceiling, and sponsorship pricing should never be anchored to it.</p>
         </div>
       </details>
+      <details>
+        <summary>Should I charge sponsors a flat fee, CPV, or a package?</summary>
+        <div>
+          <p>Default to a flat fee per deliverable, calculated from a per-1,000-views base so it scales with your channel. Accept CPV only with a minimum total fee and a fixed view window, because without them the brand carries no risk and you carry the production cost. A package — for example a Shorts mention plus a pinned comment plus a profile link — is fine as long as every placement is priced separately, given a duration, and the bundle discount comes off the subtotal rather than the base rate.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What must a creator sponsorship invoice include?</summary>
+        <div>
+          <p>An invoice number and date, your legal name, address and tax ID, the brand's legal entity and PO number, one line per deliverable with its publish date and live link, usage rights and exclusivity with period and territory, the amount and currency with tax stated, payment details and terms, and a late-payment clause.</p>
+        </div>
+      </details>
     </div>
 
     <h2 id="related">Related tools</h2>
@@ -422,8 +494,8 @@ Multiple of ad revenue          = quote ÷ ad revenue</div>
     </div>
   </div>
   <div class="wrap footer-verified">
-    <span class="verified-badge">Last verified: <time datetime="2026-12-10">December 10, 2026</time></span>
-    <span class="verified-note">Formulas and rate defaults reviewed on this date — these are planning assumptions, not published rates.</span>
+    <span class="verified-badge">Last verified: <time datetime="2026-12-19">December 19, 2026</time></span>
+    <span class="verified-note">Formulas, rate defaults, negotiation checklist and invoice fields reviewed on this date — rate figures are planning assumptions, not published rates.</span>
   </div>
   <div class="wrap footer-bottom">
     <span>© <span id="year">2026</span> KitLedger. All calculations run on your device.</span>

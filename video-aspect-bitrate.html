@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Video Aspect Ratio & File Size Calculator","url":"https://kitledger-app.github.io/video-aspect-bitrate.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate video aspect ratio, estimated file size from bitrate and duration, and upload time for 4K, 1080p, and vertical formats.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Video Aspect Ratio & File Size Calculator","url":"https://kitledger-app.github.io/video-aspect-bitrate.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate video aspect ratio, estimated file size from bitrate and duration, and upload time for 4K, 1080p, and vertical formats.","dateModified":"2026-12-19","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -37,6 +37,8 @@
 {"@type":"Question","name":"How big is a 10-minute 1080p video?","acceptedAnswer":{"@type":"Answer","text":"At YouTube's recommended 8 Mbps for 1080p at 30 fps plus 192 kbps of audio, ten minutes is about 614 MB, or 586 MiB. At 60 fps and 12 Mbps the same ten minutes is about 914 MB. Phone footage often runs 20–50 Mbps and can be three to six times larger for identical quality."}},
 {"@type":"Question","name":"Does a higher bitrate always mean better quality?","acceptedAnswer":{"@type":"Answer","text":"No. Bitrate buys quality only until the encoder runs out of detail to preserve; beyond that it wastes space. A static talking-head clip at 40 Mbps looks the same as at 12 Mbps, while fast-motion gameplay at 12 Mbps shows visible blocking. Match the bitrate to the content and resolution rather than maximising it, and remember that YouTube re-encodes everything you upload."}},
 {"@type":"Question","name":"Why is my exported file bigger than the calculator says?","acceptedAnswer":{"@type":"Answer","text":"Most encoders use variable bitrate, so the average sits below the peak; the calculator uses your figure as a constant. Container overhead, multiple audio tracks, chapter metadata, and a second audio stream each add a small amount. Differences of 5–15% are normal, and a file encoded with a high peak bitrate can exceed the estimate by much more."}}
+,
+{"@type": "Question", "name": "What bitrate should I export for TikTok, Instagram Reels and YouTube Shorts?", "acceptedAnswer": {"@type": "Answer", "text": "Export all three at 1080 × 1920 and use YouTube's published numbers: 8 Mbps at 30 fps and 12 Mbps at 60 fps. Only YouTube publishes a bitrate table — 1080p is 8 Mbps at 30 fps and 12 Mbps at 60 fps, 4K is 45 Mbps at 30 fps and 68 Mbps at 60 fps. Instagram documents a VBR ceiling of 25 Mbps and a 1,920 px maximum width, so a 4K export is outside its spec; TikTok publishes no bitrate and accepts up to 4,096 px per side but delivers vertical video at 1080p. Use H.264 High Profile in an MP4 container with AAC audio at 128–192 kbps. The 8–16 Mbps targets in the platform table keep the source clean before the platform re-encodes it."}}
 ]}
 </script>
 <script type="application/ld+json">
@@ -218,6 +220,17 @@ gtag('config', 'G-7N9DW6NVB7');
       </section>
     </div>
 
+    <div class="result-cta" data-cta-location="result_below">
+      <div class="result-cta-copy">
+        <p class="result-cta-title">Optional: the next three seconds after the export</p>
+        <p class="result-cta-text">Shorts Creator OS ($12) is a 90-day content calendar, a 16-page hook playbook, a safe-area overlay and a 150-video performance tracker that records RPM per video — eight files for Excel, Google Sheets, Notion (CSV) and PDF, one payment, free minor updates. It does not promise monetisation. SecondMark is a free Chrome extension that saves a timestamped note on the videos you study.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" data-cta="result_below" href="https://hoonnam.gumroad.com/l/shorts-creator-os?utm_source=kitledger&amp;utm_medium=web&amp;utm_campaign=video-aspect-bitrate&amp;utm_content=result_below" rel="noopener">Shorts Creator OS — $12</a>
+        <a class="btn" href="https://chromewebstore.google.com/detail/secondmark-timestamp-note/bpmplpjjempkopgbgoaenhaefgahfhfk?utm_source=kitledger&amp;utm_medium=web&amp;utm_campaign=video-aspect-bitrate&amp;utm_content=result_below" rel="noopener">SecondMark — free Chrome extension</a>
+      </div>
+    </div>
+
     <div class="card" style="margin-top:20px">
       <h2 class="panel-title">Same duration at other sizes</h2>
       <div class="table-wrap">
@@ -249,6 +262,25 @@ gtag('config', 'G-7N9DW6NVB7');
         </table>
       </div>
       <p class="hint">A Shorts upload is a 1080p frame rotated, so it uses the 1080p bitrate — not the 4K one.</p>
+    </div>
+
+    <div class="card" style="margin-top:20px" id="platform-bitrates">
+      <h2 class="panel-title">Platform upload specs: 1080p and 4K at 30 and 60 fps</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Export bitrate and codec by platform, on a 1080 × 1920 or 1920 × 1080 file (checked 19 December 2026). YouTube is the only one of the three that publishes recommended upload bitrates; the others document limits and codecs only.</caption>
+          <thead>
+            <tr><th scope="col">Platform</th><th scope="col">1080p · 30 fps</th><th scope="col">1080p · 60 fps</th><th scope="col">4K · 30 fps</th><th scope="col">4K · 60 fps</th><th scope="col">Video codec</th><th scope="col">Audio</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>YouTube (long-form)</td><td class="num">8 Mbps</td><td class="num">12 Mbps</td><td class="num">45 Mbps</td><td class="num">68 Mbps</td><td>H.264 High · MP4</td><td>AAC-LC · 48 kHz</td></tr>
+            <tr><td>YouTube Shorts (9:16)</td><td class="num">8 Mbps</td><td class="num">12 Mbps</td><td class="num">45 Mbps</td><td class="num">68 Mbps</td><td>H.264 High · MP4</td><td>AAC-LC · 48 kHz</td></tr>
+            <tr><td>Instagram Reels</td><td class="num">8–12 Mbps*</td><td class="num">12–16 Mbps*</td><td colspan="2">No — 1,920 px max width</td><td>H.264 or HEVC · MP4/MOV</td><td>AAC · 128 kbps</td></tr>
+            <tr><td>TikTok</td><td class="num">8–12 Mbps*</td><td class="num">12–16 Mbps*</td><td colspan="2">Accepted, delivered 1080p</td><td>H.264 (recommended) · MP4</td><td>AAC-LC · 128–192 kbps*</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">* Instagram and TikTok publish no recommended upload bitrate: Instagram documents a VBR ceiling of 25 Mbps, 23–60 fps and AAC at 128 kbps; TikTok documents MP4 with H.264 recommended, 23–60 fps and files up to 4 GB, with no bitrate at all. The 8–16 Mbps targets are practical export figures that keep the source clean before the platform re-encodes. YouTube's rows are its published SDR recommendations — HDR and 10-bit need roughly 1.5–2×. A vertical 2160 × 3840 export uses the same 4K row; it is the frame size, not the orientation, that sets the bitrate.</p>
     </div>
   </div>
 
@@ -375,6 +407,13 @@ Upload at 20 Mbps = 4,915,200 ÷ 20,000 = 246 s ≈ 4 min 6 s</div>
           <p>Differences of 5–15% are normal, and a file encoded with a high peak bitrate can exceed the estimate by much more.</p>
         </div>
       </details>
+      <details>
+        <summary>What bitrate should I export for TikTok, Instagram Reels and YouTube Shorts?</summary>
+        <div>
+          <p>Export all three at 1080 × 1920 and use YouTube's published numbers: 8 Mbps at 30 fps and 12 Mbps at 60 fps. Only YouTube publishes a bitrate table — 1080p is 8 Mbps at 30 fps and 12 Mbps at 60 fps, 4K is 45 Mbps at 30 fps and 68 Mbps at 60 fps. Instagram documents a VBR ceiling of 25 Mbps and a 1,920 px maximum width, so a 4K export is outside its spec; TikTok publishes no bitrate and accepts up to 4,096 px per side but delivers vertical video at 1080p.</p>
+          <p>Use H.264 High Profile in an MP4 container with AAC audio at 128–192 kbps. The 8–16 Mbps targets in the platform table keep the source clean before the platform re-encodes it.</p>
+        </div>
+      </details>
     </div>
 
     <h2 id="related">Related tools</h2>
@@ -430,8 +469,8 @@ Upload at 20 Mbps = 4,915,200 ÷ 20,000 = 246 s ≈ 4 min 6 s</div>
     </div>
   </div>
   <div class="wrap footer-verified">
-    <span class="verified-badge">Last verified: <time datetime="2026-12-10">December 10, 2026</time></span>
-    <span class="verified-note">Official sources: <a href="https://support.google.com/youtube/answer/1722171" rel="nofollow noopener">YouTube upload encoding settings</a> — bitrate bands follow YouTube's published recommendations; page and defaults reviewed on this date.</span>
+    <span class="verified-badge">Last verified: <time datetime="2026-12-19">December 19, 2026</time></span>
+    <span class="verified-note">Official sources: <a href="https://support.google.com/youtube/answer/1722171" rel="nofollow noopener">YouTube upload encoding settings</a> — bitrate bands follow YouTube's published recommendations; Instagram Reels and TikTok limits quote their publishing/API documentation (checked 19 December 2026).</span>
   </div>
   <div class="wrap footer-bottom">
     <span>© <span id="year">2026</span> KitLedger. All calculations run on your device.</span>

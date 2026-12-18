@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Vertical 9:16 Safe Zone & Caption Overlay Checker","url":"https://kitledger-app.github.io/vertical-shorts-safe-zone-checker.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Preview an image in a 1080 by 1920 vertical frame with adjustable safe-zone overlays for the top bar, bottom caption area and right-side action rail, place caption text inside the safe band, and export a PNG.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Vertical 9:16 Safe Zone & Caption Overlay Checker","url":"https://kitledger-app.github.io/vertical-shorts-safe-zone-checker.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Preview an image in a 1080 by 1920 vertical frame with adjustable safe-zone overlays for the top bar, bottom caption area and right-side action rail, place caption text inside the safe band, and export a PNG.","dateModified":"2026-12-19","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -39,7 +39,9 @@
 {"@type":"Question","name":"Is my image uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read with the browser FileReader API and drawn onto an HTML canvas inside the page. There is no upload request, no image storage and no analytics on the file. You can disconnect from the network after the page loads and the checker keeps working."}},
 {"@type":"Question","name":"Where should captions and hook text go?","acceptedAnswer":{"@type":"Answer","text":"Inside the safe band, horizontally centred, at least 4 percent of the frame height in size, and no more than two or three short lines. The bottom of the safe band is the strongest position for a hook, because it is the last thing above the interface layer and the first thing a thumb passes; the middle of the frame competes with the subject."}},
 {"@type":"Question","name":"What do the two download buttons produce?","acceptedAnswer":{"@type":"Answer","text":"The first saves the preview exactly as shown, with the shaded bands and dashed safe-area border, which is useful as a review image for a client or an editor. The second saves a clean 1080 by 1920 crop with no overlay and no caption text, ready to use as a background frame."}},
-{"@type":"Question","name":"Are these official platform specifications?","acceptedAnswer":{"@type":"Answer","text":"No. They are layout rules of thumb assembled from published creator guidance and observation, expressed as generic presets. No platform is named, endorsed or affiliated, no logo is used, and interface layouts change without notice, so treat the preview as a sanity check rather than a guarantee."}}
+{"@type":"Question","name":"Are these official platform numbers?","acceptedAnswer":{"@type":"Answer","text":"No. The per-platform margins in the comparison table are the numbers each platform publishes for its vertical ads — Google Ads Help for YouTube Shorts, TikTok's in-feed ad template, and the Meta Ads Guide for Instagram Reels. None of the three publishes a safe zone for ordinary posts. The presets are rules of thumb, the page uses no logo and has no affiliation with any platform, and interface layouts change without notice, so use the preview as a sanity check and the app's own draft preview as the final word."}}
+,
+{"@type": "Question", "name": "What are the safe zones for YouTube Shorts, TikTok and Instagram Reels?", "acceptedAnswer": {"@type": "Answer", "text": "On a 1080 × 1920 frame the published vertical-ad margins are: YouTube Shorts 288 px top, 672 px bottom, 48 px left and 192 px right (an 840 × 960 px clear area); TikTok 240 px top, 660 px bottom and 120 px on each side, plus a 300 px button column on the right from 840 px down; Instagram Reels 14% top (269 px), 35% bottom (672 px) and 6% on each side (65 px). Keep one edit inside all three by using 288 px top, 672 px bottom, 120 px left, 192 px right and the lower-right button column (x ≥ 780, y ≥ 840). These are the platforms' ad guidance, not a specification for organic posts, so confirm on the device your audience uses."}}
 ]}
 </script>
 <script type="application/ld+json">
@@ -198,6 +200,17 @@ gtag('config', 'G-7N9DW6NVB7');
       </section>
     </div>
 
+    <div class="result-cta" data-cta-location="result_below">
+      <div class="result-cta-copy">
+        <p class="result-cta-title">Optional: from one safe frame to a whole posting system</p>
+        <p class="result-cta-text">Shorts Creator OS ($12) is a 90-day content calendar, a 16-page hook playbook, a safe-area overlay and a 150-video performance tracker that records RPM per video — eight files for Excel, Google Sheets, Notion (CSV) and PDF, one payment, free minor updates. It does not promise monetisation. SecondMark is a free Chrome extension that saves a timestamped note on the videos you study.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" data-cta="result_below" href="https://hoonnam.gumroad.com/l/shorts-creator-os?utm_source=kitledger&amp;utm_medium=web&amp;utm_campaign=vertical-shorts-safe-zone-checker&amp;utm_content=result_below" rel="noopener">Shorts Creator OS — $12</a>
+        <a class="btn" href="https://chromewebstore.google.com/detail/secondmark-timestamp-note/bpmplpjjempkopgbgoaenhaefgahfhfk?utm_source=kitledger&amp;utm_medium=web&amp;utm_campaign=vertical-shorts-safe-zone-checker&amp;utm_content=result_below" rel="noopener">SecondMark — free Chrome extension</a>
+      </div>
+    </div>
+
     <div class="card" style="margin-top:20px">
       <h2 class="panel-title" style="margin-bottom:8px">Reading the overlay</h2>
       <div class="stat-list">
@@ -230,6 +243,24 @@ gtag('config', 'G-7N9DW6NVB7');
     </div>
     <p>The first preset is deliberately pessimistic: it assumes a long caption and a call to action, which is what most creator accounts actually show, and it clears 35% of the frame at the bottom. The second assumes a shorter caption but a full action rail, so it clears a strip down the right instead. Neither is “correct” — the correct margin is the one your own account shows, on the device your audience uses.</p>
     <p>That is why every slider is exposed. The most reliable calibration takes two minutes: publish a test clip that is a solid colour with the word TEST at 10%, 20%, 30% and 40% of the frame height, screenshot it on your own phone, and read off where the interface starts. Then set the bottom margin to that number and use it for everything.</p>
+
+    <h2 id="platform-safe-zones">YouTube Shorts vs TikTok vs Instagram Reels: safe-zone comparison</h2>
+    <p>Each platform publishes safe-zone margins for its vertical video ads, on a 1080 × 1920 frame. Those are the only numbers any of them publishes — none gives a separate figure for ordinary posts — so they are the conservative set to design against.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Margins to keep clear on a 1080 × 1920 frame, from each platform's published vertical-ad guidance (checked 19 December 2026). Percentages are of the 1080 × 1920 frame; on a 2160 × 3840 export, double the pixel values.</caption>
+        <thead>
+          <tr><th scope="col">Platform</th><th scope="col">Top</th><th scope="col">Bottom</th><th scope="col">Left</th><th scope="col">Right</th><th scope="col">Action buttons</th><th scope="col">Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>YouTube Shorts</td><td class="num">288 px · 15%</td><td class="num">672 px · 35%</td><td class="num">48 px · 4.4%</td><td class="num">192 px · 17.8%</td><td class="num">Inside the right margin</td><td style="white-space:normal;text-align:left">Google Ads vertical-video ad overlay; 840 × 960 px clear area</td></tr>
+          <tr><td>TikTok (in-feed)</td><td class="num">240 px · 12.5%</td><td class="num">660 px · 34.4%</td><td class="num">120 px · 11.1%</td><td class="num">120 px · 11.1%</td><td class="num">300 px wide on the right, from y 840 down</td><td style="white-space:normal;text-align:left">TikTok in-feed ad safe-zone template; longest ad captions take more of the bottom</td></tr>
+          <tr><td>Instagram Reels</td><td class="num">269 px · 14%</td><td class="num">672 px · 35%</td><td class="num">65 px · 6%</td><td class="num">65 px · 6%</td><td class="num">Right column, roughly y 970–1,670</td><td style="white-space:normal;text-align:left">Meta Ads Guide: keep at least 14% top, 35% bottom, 6% sides clear</td></tr>
+          <tr><td>One edit for all three</td><td class="num">288 px · 15%</td><td class="num">672 px · 35%</td><td class="num">120 px · 11.1%</td><td class="num">192 px · 17.8%</td><td class="num">Plus lower-right column (x ≥ 780, y ≥ 840)</td><td style="white-space:normal;text-align:left">Strictest margin on each side: 768 × 552 px clear above y 840, then 660 × 408 px below</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Sources: Google Ads Help (vertical video ads on YouTube), TikTok Ads Help (in-feed ad safe-zone template) and the Meta Ads Guide for Instagram Reels. TikTok and Meta publish “at least” guidance, and a long caption can reach higher than any bottom margin shown here — post a private test clip on the phone your audience uses before a paid campaign.</p>
 
     <h2 id="captions">Captions that survive the crop</h2>
     <ul>
@@ -307,7 +338,14 @@ Crop loss (cover) = 1 − (target ratio ÷ image ratio)   when the image is wide
       <details>
         <summary>Are these official platform numbers?</summary>
         <div>
-          <p>No. They are generic rules of thumb, and the page names no platform, uses no logo and has no affiliation. Interface layouts change without notice, so use the preview as a sanity check and the app's own draft preview as the final word.</p>
+          <p>No. The per-platform margins in the comparison table are the numbers each platform publishes for its vertical ads — Google Ads Help for YouTube Shorts, TikTok's in-feed ad template, and the Meta Ads Guide for Instagram Reels. None of the three publishes a safe zone for ordinary posts. The presets are rules of thumb, the page uses no logo and has no affiliation with any platform, and interface layouts change without notice, so use the preview as a sanity check and the app's own draft preview as the final word.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What are the safe zones for YouTube Shorts, TikTok and Instagram Reels?</summary>
+        <div>
+          <p>On a 1080 × 1920 frame the published vertical-ad margins are: YouTube Shorts 288 px top, 672 px bottom, 48 px left and 192 px right (an 840 × 960 px clear area); TikTok 240 px top, 660 px bottom and 120 px on each side, plus a 300 px button column on the right from 840 px down; Instagram Reels 14% top (269 px), 35% bottom (672 px) and 6% on each side (65 px).</p>
+          <p>Keep one edit inside all three by using 288 px top, 672 px bottom, 120 px left, 192 px right and the lower-right button column (x ≥ 780, y ≥ 840). These are the platforms' ad guidance, not a specification for organic posts, so confirm on the device your audience uses.</p>
         </div>
       </details>
     </div>
@@ -374,8 +412,8 @@ Crop loss (cover) = 1 − (target ratio ÷ image ratio)   when the image is wide
     </div>
   </div>
   <div class="wrap footer-verified">
-    <span class="verified-badge">Last verified: <time datetime="2026-12-10">December 10, 2026</time></span>
-    <span class="verified-note">Page and presets reviewed on this date; overlay sizes are measured from the YouTube app, which publishes no official numbers.</span>
+    <span class="verified-badge">Last verified: <time datetime="2026-12-19">December 19, 2026</time></span>
+    <span class="verified-note">Page, presets and the per-platform comparison reviewed on this date; margins quote Google Ads Help, TikTok Ads Help and the Meta Ads Guide for vertical ads (checked 19 December 2026).</span>
   </div>
   <div class="wrap footer-bottom">
     <span>© <span id="year">2026</span> KitLedger. All calculations run on your device.</span>
