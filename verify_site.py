@@ -161,6 +161,75 @@ def check_page(path: Path) -> None:
                 fail(f"{name}: inline script {i} does not parse: {str(e)[:120]}")
 
 
+def check_llms() -> None:
+    """llms.txt: exists, follows the llms.txt shape (H1, blockquote summary, H2
+    sections, markdown link lists), lists all 11 tools, and every internal URL in it
+    resolves to a real file on disk."""
+    llms = ROOT / "llms.txt"
+    if not llms.is_file():
+        fail("llms.txt: missing")
+        return
+    text = llms.read_text(encoding="utf-8")
+    if not text.startswith("# "):
+        fail("llms.txt: must start with an H1 title (# Title)")
+    if not re.search(r"^>\s+\S", text, re.M):
+        fail("llms.txt: missing blockquote summary (> ...)")
+    if not re.search(r"^##\s+\S", text, re.M):
+        fail("llms.txt: no ## sections")
+    if NEW not in text:
+        fail(f"llms.txt: missing brand {NEW}")
+    if "2026-12-19" not in text:
+        fail("llms.txt: missing verification date 2026-12-19")
+    for tool in TOOL_PAGES:
+        if f"https://kitledger-app.github.io/{tool}" not in text:
+            fail(f"llms.txt: missing tool URL {tool}")
+    urls = set(re.findall(r"https://kitledger-app\.github\.io/[^\s)#]*", text))
+    if not urls:
+        fail("llms.txt: no internal URLs found")
+    for url in sorted(urls):
+        rel = url.split("kitledger-app.github.io/", 1)[1].split("?")[0]
+        if rel == "" or rel.endswith("/"):
+            rel += "index.html"
+        if not (ROOT / rel).exists():
+            fail(f"llms.txt: broken internal URL {url}")
+
+
+def check_robots() -> None:
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    if "Sitemap: https://kitledger-app.github.io/sitemap.xml" not in robots:
+        fail("robots.txt: Sitemap not declared")
+    # AI search crawlers must not be blocked (an explicit group or the * group allows them)
+    blocks: dict[str, list[str]] = {}
+    current: list[str] = []
+    saw_rule = False
+    for raw in robots.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if not line or ":" not in line:
+            continue
+        key, value = [p.strip() for p in line.split(":", 1)]
+        if key.lower() == "user-agent":
+            if saw_rule:
+                current = []
+                saw_rule = False
+            current.append(value)
+            blocks.setdefault(value, [])
+        elif key.lower() in {"allow", "disallow"} and current:
+            saw_rule = True
+            for agent in current:
+                blocks[agent].append(f"{key}: {value}")
+    for bot in ("OAI-SearchBot", "PerplexityBot", "Google-Extended"):
+        if f"User-agent: {bot}" not in robots:
+            fail(f"robots.txt: {bot} not explicitly allowed")
+            continue
+        rules = blocks.get(bot, [])
+        if any(r.startswith("Disallow:") and r.split(":", 1)[1].strip() for r in rules):
+            fail(f"robots.txt: {bot} is disallowed by a rule")
+        if "Allow: /" not in rules:
+            fail(f"robots.txt: {bot} has no Allow: / rule")
+    if "Disallow: /\n" in robots or robots.strip().endswith("Disallow: /"):
+        fail("robots.txt: site-wide Disallow: / found")
+
+
 def site_pages() -> list[Path]:
     """Every page of the site. Search-engine verification files named google*.html are
     plain ownership tokens, not pages, and are excluded."""
@@ -191,9 +260,13 @@ def main() -> int:
             t = f.read_text(encoding="utf-8", errors="ignore")
             if OLD.lower() in t.lower():
                 fail(f"{f.relative_to(ROOT)}: still contains {OLD}")
-    for rel in ("assets/site.js", "assets/style.css", "robots.txt", "README.md"):
+    for rel in ("assets/site.js", "assets/style.css", "robots.txt", "README.md", "llms.txt"):
         if NEW not in (ROOT / rel).read_text(encoding="utf-8"):
             fail(f"{rel}: missing brand {NEW}")
+
+    # AI search optimization files: llms.txt shape/links and robots.txt crawler access
+    check_llms()
+    check_robots()
 
     # subfolder pages: structure and JSON-LD only, no shared nav
     for rel in SUBFOLDER_PAGES:
@@ -222,7 +295,7 @@ def main() -> int:
         for f in failures:
             print("  -", f)
         return 1
-    print(f"PASS — {len(pages)} pages checked: HTML structure, ids, links, JSON-LD, inline JS, brand consistency, sitemap.")
+    print(f"PASS — {len(pages)} pages checked: HTML structure, ids, links, JSON-LD, inline JS, brand consistency, sitemap, llms.txt, robots.txt.")
     return 0
 
 

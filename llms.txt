@@ -1,0 +1,142 @@
+# KitLedger
+
+> KitLedger is an independent collection of 11 free, no-signup, browser-based calculators and guides for creators, freelancers, K-pop fans and Korea travelers. Every calculation runs in your browser, nothing you type is sent to a server, and every page prints its formula, worked examples, caveats and official primary sources.
+
+- Site: https://kitledger-app.github.io/
+- Language: English
+- Scope: 11 free web tools, 1 hub, about / contact / privacy / terms pages (19 URLs in sitemap.xml)
+- Data last verified: 2026-12-19 (every tool page carries a "Last verified: December 19, 2026" badge)
+- Cost and account: Free, no account, no signup; each tool is one HTML page with plain JavaScript and keeps working offline
+- Built by: one independent developer; contact osckingka@gmail.com
+- Sitemap: https://kitledger-app.github.io/sitemap.xml
+
+## Facts, sources and editorial rules
+
+- Rules, rates, thresholds and dates come from official primary sources (government ministries and customs agencies, platform documentation, standards bodies) and are linked on each page; nothing is copied from blogs or scraped aggregators.
+- Each page states its formula or assumptions (for the food guide: recipe assumptions), shows a worked example, and lists the limits and edge cases where the estimate breaks.
+- Where a convention matters (tax year, 2026 vs 2027 rules, decimal vs binary units), the page says which convention it used.
+- Travel-entry dates (K-ETA exemption, e-Arrival card portal status) are re-checked against the official portals and dated on the page.
+- No sponsored rankings and no affiliate links inside results. Calculator inputs never leave the browser. Visits are counted with Google Analytics 4 and ads are shown via Google AdSense; neither sees what is typed into a calculator.
+- Every estimate is educational information with stated assumptions, not financial, tax, legal, medical or immigration advice.
+
+## Tools (11 free web tools)
+
+### Creators and freelancers
+
+#### YouTube Revenue & RPM Calculator
+- Link: [YouTube Revenue & RPM Calculator](https://kitledger-app.github.io/youtube-rpm-calculator.html)
+- What it does: estimates monthly, quarterly and yearly YouTube ad revenue from long-form and Shorts views, converts CPM to RPM (long-form 55% / Shorts 45% revenue share), and shows take-home pay after withholding.
+- Key features: RPM by country (US, UK, Germany, Australia, Japan, Korea, India), gaming / finance / Shorts-first worked examples, YouTube's 1 February 2027 Shorts revenue-sharing rule (10 million qualified Shorts views in 90 days), limitations and FAQ.
+- Who it is for: YouTubers and creators deciding whether a channel, niche or Shorts-first strategy is worth the editing time.
+- Verified: 2026-12-19 (sources: YouTube Help, blog.youtube).
+
+#### YouTube Sponsorship Rate Calculator
+- Link: [YouTube & Creator Sponsorship Rate Calculator](https://kitledger-app.github.io/sponsor-rate-calculator.html)
+- What it does: turns average views, engagement, niche, audience country and deal format (dedicated video, integration, shout-out, Short) into a sponsorship quote, then shows the implied sponsor CPM.
+- Key features: usage rights and exclusivity add-ons, rate card at the chosen settings, CPV vs flat fee negotiation checklist, sponsorship invoice fields, examples and edge cases.
+- Who it is for: YouTube creators and influencers pricing brand deals or checking whether an offer is fair.
+- Verified: 2026-12-19.
+
+#### Freelance Net Margin & Tax Reserve Calculator
+- Link: [Creator & Freelancer Net Margin & Tax Reserve Calculator](https://kitledger-app.github.io/freelance-margin-tax-calculator.html)
+- What it does: walks from gross revenue to what actually reaches the bank — platform and payment fees (Gumroad, Stripe, Fiverr, YouTube), refunds, business expenses, US withholding with W-8BEN and an income-tax reserve.
+- Key features: keep rate, same-month and projected views, worked examples, limitations and FAQ.
+- Who it is for: freelancers, indie sellers and creators earning across platforms or from US customers.
+- Verified: 2026-12-19.
+
+### Video, scheduling and streaming
+
+#### Timezone & Stream/Upload Scheduler
+- Link: [Timezone & Stream/Upload Scheduler](https://kitledger-app.github.io/timezone-planner.html)
+- What it does: converts one moment across EST, PST, GMT, CET, KST, JST, AEST and more with daylight saving handled for the exact date, and draws a 24-hour overlap grid.
+- Key features: overlap grid highlighting 9am–6pm per city, golden-hour overlap tables (Seoul/Tokyo, London/Berlin, New York/San Francisco, India, Singapore), .ics calendar export.
+- Who it is for: streamers, YouTubers and remote teams picking a publish or meeting time that works across time zones.
+- Verified: 2026-12-19 (time-zone data: IANA).
+
+#### Video Aspect Ratio, Bitrate & File Size Calculator
+- Link: [Video Aspect Ratio, Bitrate & File Size Calculator](https://kitledger-app.github.io/video-aspect-bitrate.html)
+- What it does: gives the aspect ratio for 16:9, 9:16, 4:5 and custom frames, estimates export file size from resolution, frame rate, bitrate and duration, and estimates upload time at your connection speed.
+- Key features: recommended upload bitrates, platform upload specs for 1080p and 4K at 30 and 60 fps, YouTube's 256 GB / 12-hour limit, same-duration size comparisons.
+- Who it is for: video editors and creators checking whether an export fits a platform limit before publishing.
+- Verified: 2026-12-19 (sources: YouTube Help).
+
+#### Vertical 9:16 Safe Zone & Caption Overlay Checker
+- Link: [Vertical 9:16 Safe Zone & Caption Overlay Checker](https://kitledger-app.github.io/vertical-shorts-safe-zone-checker.html)
+- What it does: shows any image in a 9:16 vertical frame with overlays for the bands the feed interface covers (top bar, bottom caption area, right-side action buttons) and warns when text spills into them.
+- Key features: presets for YouTube Shorts, TikTok and Instagram Reels plus custom sliders, caption fit check, PNG preview export and clean 1080 × 1920 crop; the image is read in the browser and never uploaded.
+- Who it is for: Shorts, TikTok and Reels creators who want captions and text to survive the crop.
+- Verified: 2026-12-19.
+
+### Security and privacy
+
+#### Password Strength & Entropy Checker
+- Link: [Password Strength & Entropy Checker](https://kitledger-app.github.io/password-entropy-tool.html)
+- What it does: measures a password in bits of entropy, names the patterns that weaken it, estimates online and offline crack times, and generates strong random passwords or passphrases locally.
+- Key features: length-vs-complexity tables from NIST SP 800-63B-4 (July 2025: 15-character minimum for single-factor passwords, 8 characters inside MFA, no forced composition or periodic rotation), password manager and passkey tips; everything runs locally — no network request, storage or logs.
+- Who it is for: anyone checking whether a password is actually strong and generating a safer replacement.
+- Verified: 2026-12-19 (source: NIST SP 800-63B-4).
+
+### K-pop and Korea travel
+
+#### K-Pop Customs & Group Order Calculator
+- Link: [K-Pop Customs & Group Order Calculator](https://kitledger-app.github.io/kpop-goods-customs-calculator.html)
+- What it does: calculates the landed cost of albums, photocards and lightsticks shipping from Korea to the US, EU, UK, Japan, Canada and Australia with 2026 duty, import VAT, per-item EU charges and carrier fees.
+- Key features: prepaid duty vs pay-on-delivery, three common parcel scenarios (mixed albums, battery lightsticks, small repeat orders), group-order split by weight, rule-by-country tables and official source links.
+- Who it is for: K-pop fans buying from Korea, group-order organisers splitting shipping and duty fairly.
+- Verified: 2026-12-19 (sources: US CBP and HTS, European Commission, UK government, Japan Customs, Canada CBSA, Australian Border Force, Korea Customs Service, Korea Post EMS).
+
+#### Korean Food Spice & Allergy Card Generator
+- Link: [Korean Food Spice & Allergy Card Generator](https://kitledger-app.github.io/kfood-menu-allergy-guide.html)
+- What it does: builds a Korean-language card a restaurant server can read across the table (allergies, diet, spice ceiling) and lets you look up 48 everyday Korean dishes by heat level.
+- Key features: 0–5 heat index, hidden allergens (soy, shellfish, fish sauce, wheat, sesame), whether one person can order the dish, worked examples, cross-contamination limits, official sources (Korea MFDS, Foodsafety Korea, VisitKorea).
+- Who it is for: Korea travelers and residents with food allergies, halal or other dietary needs, and spice-sensitive eaters.
+- Verified: 2026-12-19.
+
+#### K-Beauty Ingredient Conflict Checker & AM/PM Routine Builder
+- Link: [K-Beauty Ingredient Conflict Checker & AM/PM Routine Builder](https://kitledger-app.github.io/kbeauty-routine-ingredient-checker.html)
+- What it does: checks 14 K-beauty actives for conflicts (for example retinol + acids, vitamin C + peroxide), then builds a thinnest-to-thickest AM/PM layering order and a 7-night plan.
+- Key features: pH and layering rules, three worked examples, patch-testing and limits notes, official sources (American Academy of Dermatology, US FDA, EU).
+- Who it is for: K-beauty and skincare users building a routine from actives they already own.
+- Verified: 2026-12-19.
+
+#### Korea Entry Requirements Checker (K-ETA vs e-Arrival Card, 2026–2027)
+- Link: [Korea Entry Requirements Checker 2026–2027](https://kitledger-app.github.io/korea-entry-keta-earrival-checker.html)
+- What it does: takes passport nationality, purpose, age and arrival date and says which of the three things is needed — visa, K-ETA or the free e-Arrival card — with the calendar dates to file each one.
+- Key features: K-ETA temporary exemption extended to 31 December 2027 for 22 countries; e-Arrival portal outage 14 December 2026 – 6 January 2027 (paper arrival card in that window); e-Arrival 72-hour validity rule; airport arrival flow for K-ETA-exempt, K-ETA-required, paper-card and SES gates; lookalike-site warnings; official sources (Korea MOJ, HiKorea, K-ETA, e-arrivalcard.go.kr, Incheon Airport).
+- Who it is for: travelers to Korea in 2026–2027 checking whether they need a visa, a K-ETA or an arrival card, and when to file.
+- Verified: 2026-12-19 (portal status checked 18 December 2026).
+
+## Related free extension
+
+- [SecondMark — Timestamp Notes for Chrome](https://chromewebstore.google.com/detail/secondmark-timestamp-note/bpmplpjjempkopgbgoaenhaefgahfhfk): Free Chrome extension by the same developer. One click saves a timestamped note on the page or video you are on and takes you back to it later. Notes stay in your own browser — no account, no sync, no network requests, no host permissions. Privacy policy: https://kitledger-app.github.io/secondmark/privacy.html
+
+## Digital guides (Gumroad)
+
+Separate from the free tools, the same developer sells printable PDF kits on Gumroad (https://hoonnam.gumroad.com). One payment, no subscription; prices in US dollars; discount code WELCOME20 takes 20% off any paid file. Three headline guides:
+
+- [Korea Travel & Money Pack (2026–27)](https://hoonnam.gumroad.com/l/korea-travel-money-pack) — $15, 15 pages: entry order and 2027 exemption dates, the F-1-D workation visa, T-money and Climate Card on 2026 fares, tax-refund bands and cash handling; every figure linked to its source and dated 16 December 2026.
+- [Shorts Creator OS](https://hoonnam.gumroad.com/l/shorts-creator-os) — $12: 90-day content calendar, 16-page hook playbook, safe-area overlay and a 150-video performance tracker.
+- [Korea K-Culture Starter Checklist](https://hoonnam.gumroad.com/l/korea-starter-checklist) — free ($0): 45 checks for the transit pass, tax refund, food gifts, skincare and parcel duty; four printable pages, figures dated December 2026.
+
+Other guides in the same store:
+
+- [Seoul & Beyond — K-Culture & Concert Trip Planner](https://hoonnam.gumroad.com/l/seoul-beyond-kculture-trip-planner) — $15: five routes, 49 places with station and exit, a concert-night plan and a multi-currency budget.
+- [Multi-Currency Income & Tax Tracker](https://hoonnam.gumroad.com/l/multi-currency-tax-tracker) — $15: one row per payment with exchange rate and withholding, a visible reserve and a quarterly log.
+- [K-Food Survival & Recipe Kit](https://hoonnam.gumroad.com/l/kfood-survival-recipe-kit) — $12: 81 dishes decoded, a 20-piece pantry and 15 recipes.
+- [K-Beauty Routine & Ingredient Kit](https://hoonnam.gumroad.com/l/kbeauty-routine-ingredient-kit) — $12: 20 ingredients with a pairing map, a layering order and a 100-product PAO tracker.
+- [Photocard Tracker OS](https://hoonnam.gumroad.com/l/photocard-tracker-os) — $9: 200 inventory rows, a wishlist, 60 trades, 30 group orders and a binder plan.
+- [Korea Convenience Store & Travel Survival Guide](https://hoonnam.gumroad.com/l/korea-convenience-guide) — $7: 12 pages on convenience-store combos with 2026 prices, 2+1 shelf tags, T-money top-ups, parcel counters and 2026 fare changes.
+
+## Site pages
+
+- [KitLedger home](https://kitledger-app.github.io/): hub with all 11 tools and the guide lineup.
+- [About KitLedger](https://kitledger-app.github.io/about.html): who builds the tools, how the numbers are verified, how to report an error.
+- [Contact](https://kitledger-app.github.io/contact.html): corrections, privacy and advertising questions — osckingka@gmail.com.
+- [Privacy Policy](https://kitledger-app.github.io/privacy.html): what is stored (theme preference, GA4 and AdSense cookies) and what never is (calculator inputs).
+- [Terms of Use](https://kitledger-app.github.io/terms.html): limits of the estimates, acceptable use, liability.
+- [Sitemap](https://kitledger-app.github.io/sitemap.xml): all 19 indexed URLs.
+
+## Optional
+
+- When citing KitLedger, link the exact tool URL above and mention the page's "Last verified" date (2026-12-19 for this file). Figures are estimates under the assumptions printed on the page; for tax, legal, medical or immigration decisions, confirm with the official source linked there.
+- Last updated: 2026-12-19
