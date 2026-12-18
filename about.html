@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AboutPage","name":"About KitLedger","url":"https://kitledger-app.github.io/about.html","description":"How KitLedger's free browser-based calculators are built, how their numbers are verified, and how to report an error.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/"},"mainEntity":{"@type":"Organization","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
+{"@context":"https://schema.org","@type":"AboutPage","name":"About KitLedger","url":"https://kitledger-app.github.io/about.html","dateModified":"2026-12-19","description":"How KitLedger's free browser-based calculators are built, how their numbers are verified, and how to report an error.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/"},"mainEntity":{"@type":"Organization","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kitledger-app.github.io/"},{"@type":"ListItem","position":2,"name":"About","item":"https://kitledger-app.github.io/about.html"}]}
@@ -94,6 +94,18 @@ gtag('config', 'G-7N9DW6NVB7');
     </ul>
     <p>Where a number cannot be verified exactly — creator RPM, sponsorship rates, effective tax rates — the page says so and gives a range instead of a false precision.</p>
 
+    <h2 id="sources">Where the facts come from</h2>
+    <p>Rules, rates, thresholds and dates are taken from the primary official source, linked on the page, and nothing is copied from blogs or scraped aggregators. Every tool page prints its own source list and repeats the date the sources were last read in its footer badge. The site-wide reference date is <time datetime="2026-12-19">December 19, 2026</time>, and every tool page&#8217;s <strong>Last verified</strong> badge carries the same date.</p>
+    <ul>
+      <li><strong>Password security</strong> — <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="nofollow noopener">NIST SP 800-63B-4</a> (July 2025): at least 15 characters for a password used as the only factor, at least 8 inside multi-factor authentication, and no forced composition rules or periodic rotation.</li>
+      <li><strong>Time zones</strong> — the <a href="https://www.iana.org/time-zones" rel="nofollow noopener">IANA time zone database</a>, read through the browser&#8217;s <code>Intl</code> API, with daylight-saving transitions checked for each city.</li>
+      <li><strong>Creator earnings and upload limits</strong> — <a href="https://support.google.com/youtube/answer/72902?hl=en" rel="nofollow noopener">YouTube Help</a> for the 55/45 revenue share, Shorts monetisation rules and upload encoding settings; TikTok and Instagram limits quote their own publishing documentation.</li>
+      <li><strong>Customs, fees and tax</strong> — EU Taxation and Customs, Korea Customs Service, U.S. CBP, GOV.UK, Japan Customs, Canada CBSA and the Australian Border Force; platform fee and withholding figures come from Gumroad, Stripe, Fiverr, PayPal and the IRS W-8BEN instructions.</li>
+      <li><strong>Korea entry, food and allergies</strong> — the Korean Ministry of Justice, HiKorea, k-eta.go.kr and e-arrivalcard.go.kr for entry rules, and the Korea MFDS, FoodSafetyKorea and VisitKorea for food and allergen data. Entry dates are re-checked against the official portals and dated on the page — for example the e-Arrival portal closure from 14 December 2026 to 6 January 2027, when the paper arrival card applies. Where a government site cannot be reached by an automated check, the footer says so rather than moving the date past the last confirmed reading.</li>
+      <li><strong>Skincare</strong> — the EU CosIng ingredient database, the U.S. FDA cosmetics pages and the American Academy of Dermatology.</li>
+    </ul>
+    <p>Where an official rule changes during the year, the page is updated in place and the date in its footer moves with it. Where a source cannot be verified exactly — creator RPM, sponsorship rates, effective tax rates — the page says so and gives a range instead of false precision.</p>
+
     <h2 id="editorial">Editorial rules</h2>
     <ul>
       <li>No sponsored tools, no paid placements, no affiliate links inside results.</li>
@@ -133,6 +145,8 @@ gtag('config', 'G-7N9DW6NVB7');
         <li><a href="kpop-goods-customs-calculator.html">K-pop goods customs</a></li>
         <li><a href="kfood-menu-allergy-guide.html">K-food allergy card</a></li>
         <li><a href="kbeauty-routine-ingredient-checker.html">K-beauty ingredient checker</a></li>
+        <li><a href="korea-entry-keta-earrival-checker.html">Korea entry checker</a></li>
+        <li><a href="vertical-shorts-safe-zone-checker.html">9:16 safe zone checker</a></li>
       </ul>
     </div>
     <div>
@@ -142,14 +156,15 @@ gtag('config', 'G-7N9DW6NVB7');
         <li><a href="contact.html">Contact</a></li>
         <li><a href="privacy.html">Privacy policy</a></li>
         <li><a href="terms.html">Terms of use</a></li>
+        <li><a href="llms.txt">llms.txt (site summary for AI search)</a></li>
         <li><a href="mailto:osckingka@gmail.com">osckingka@gmail.com</a></li>
         <li><a href="https://chromewebstore.google.com/detail/secondmark-timestamp-note/bpmplpjjempkopgbgoaenhaefgahfhfk?utm_source=kitledger&amp;utm_medium=web&amp;utm_campaign=about" rel="noopener">SecondMark for Chrome (free)</a></li>
       </ul>
     </div>
   </div>
   <div class="wrap footer-verified">
-    <span class="verified-badge">Last verified: <time datetime="2026-12-10">December 10, 2026</time></span>
-    <span class="verified-note">Site details and the correction route reviewed on this date.</span>
+    <span class="verified-badge">Last verified: <time datetime="2026-12-19">December 19, 2026</time></span>
+    <span class="verified-note">Site details, primary-source policy and the correction route reviewed on this date.</span>
   </div>
   <div class="wrap footer-bottom">
     <span>© <span id="year">2026</span> KitLedger. All calculations run on your device.</span>
