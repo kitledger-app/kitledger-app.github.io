@@ -29,14 +29,17 @@
 <link rel="stylesheet" href="assets/style.css">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Creator & Freelancer Net Margin, Fee & Tax Reserve Calculator","url":"https://kitledger-app.github.io/freelance-margin-tax-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate take-home income for creators and freelancers after platform and payment fees, refunds, business expenses, US tax withholding and an income-tax reserve.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Creator & Freelancer Net Margin, Fee & Tax Reserve Calculator","url":"https://kitledger-app.github.io/freelance-margin-tax-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate take-home income for creators and freelancers after platform and payment fees, refunds, business expenses, US tax withholding and an income-tax reserve.","inLanguage":"en","dateModified":"2026-12-19","isPartOf":{"@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How much should a freelancer set aside for tax?","acceptedAnswer":{"@type":"Answer","text":"In most countries, 20–30% of profit is a reasonable reserve for income tax and social contributions, plus any local surtax. A general starting point is 25% of profit before tax, rising to 35–40% above roughly $100,000 of annual profit in high-tax jurisdictions. Reserve from each payment rather than at year end, and remember that US withholding already taken is a prepayment toward that bill, not an extra one."}},
 {"@type":"Question","name":"What does W-8BEN change for a non-US creator?","acceptedAnswer":{"@type":"Answer","text":"Platforms such as YouTube, Gumroad and Patreon withhold US tax on income attributable to US customers or viewers. Without a W-8BEN on file the statutory rate is 30%. With the form and a treaty claim, the rate falls — commonly to 10% for royalty income from a country with a US tax treaty, which is the rate used here. The withheld amount can usually be credited against your home-country tax, so it is a prepayment rather than a pure loss."}},
 {"@type":"Question","name":"Do platform fees count as business expenses?","acceptedAnswer":{"@type":"Answer","text":"They are a cost of doing business and reduce your profit, but whether they are separately deductible depends on jurisdiction. Report gross revenue and deduct the fees as an expense; that is how most tax authorities expect a marketplace sale to be recorded, and it keeps your numbers consistent with the 1099-K or platform statement. The calculator subtracts them before expenses, so its profit figure already accounts for them."}},
-{"@type":"Question","name":"Why is my take-home so much lower than my gross revenue?","acceptedAnswer":{"@type":"Answer","text":"Because gross revenue is not income. On a $4,000 month, a 10% platform fee, 2% refunds, $600 of expenses and a 25% tax reserve can leave around $2,200 — about 55%. The gap is normal for solo creators: there is no employer paying half of social contributions, no paid leave, and no one else absorbing processing costs. The useful response is to price with the gap in mind, not to be surprised by it in April."}}
+{"@type":"Question","name":"Why is my take-home so much lower than my gross revenue?","acceptedAnswer":{"@type":"Answer","text":"Because gross revenue is not income. On a $4,000 month, a 10% platform fee, 2% refunds, $600 of expenses and a 25% tax reserve can leave around $2,200 — about 55%. The gap is normal for solo creators: there is no employer paying half of social contributions, no paid leave, and no one else absorbing processing costs. The useful response is to price with the gap in mind, not to be surprised by it in April."}},
+{"@type":"Question","name":"Which platform costs least for a $1,000 payment from an overseas client?","acceptedAnswer":{"@type":"Answer","text":"On a single $1,000 card payment, Stripe leaves about $946 after 2.9% + $0.30, 1.5% for an international card and 1% currency conversion; a direct invoice paid through Wise leaves about $990; Upwork leaves about $899 after a 10% fee and $0.99 withdrawal; PayPal leaves about $921 after its 4.99% + $0.49 international fee and 3% conversion spread; and a direct Gumroad sale leaves about $870 after 10% + $0.50 and 2.9% + $0.30 card processing. The order changes once a platform does work the others do not: Gumroad files and remits VAT and GST as merchant of record, Stripe does not, and Upwork adds client and payment protection that a direct invoice lacks. Compare the fee on your own statement, not the headline percentage."}},
+{"@type":"Question","name":"Does a W-8BEN reduce the fee a platform charges?","acceptedAnswer":{"@type":"Answer","text":"No — the W-8BEN changes only how much US tax the platform withholds, not its service fee. With a valid W-8BEN on file, no US tax is withheld on Upwork because the work is performed outside the US, and US-source royalty income such as digital products sold to US buyers is withheld at the statutory 30% unless a treaty rate is claimed (for Korea, 10%). The form is free, goes to the platform rather than the IRS, and expires on 31 December of the third calendar year after the year it was signed — a form signed in 2026 is valid through 31 December 2029. Without it, Upwork blocks withdrawals and may withhold up to 30% of future earnings, which it says it cannot refund."}},
+{"@type":"Question","name":"What percentage should a freelancer reserve for tax at different income levels?","acceptedAnswer":{"@type":"Answer","text":"A workable guide is 20–25% of profit up to about $30,000 a year, 25–30% from $30,000 to $100,000, and 35–40% above $100,000 in high-tax jurisdictions. In Korea, income tax runs from 6% to 45% plus a local income tax of 10% of the income tax, and national pension and health contributions rise with reported income, so the reserve sits at the upper end of each band. US-based freelancers also owe 15.3% self-employment tax, and UK freelancers pay income tax of 20–40% plus Class 4 National Insurance of 6% (2% above the upper limit). Where a W-8BEN has already been filed, US withholding is a prepayment and the reserve covers only the difference, which is what the calculator does."}}
 ]}
 </script>
 <script type="application/ld+json">
@@ -243,6 +246,17 @@ gtag('config', 'G-7N9DW6NVB7');
       </section>
     </div>
 
+    <div class="result-cta" data-cta-location="result_below">
+      <div class="result-cta-copy">
+        <p class="result-cta-title">Optional: track the year, not just the month</p>
+        <p class="result-cta-text">Multi-Currency Income &amp; Tax Tracker ($15) is a spreadsheet that records one row per payment with the exchange rate and withholding on the row, a visible tax reserve, and a quarterly log that flags a payment date once it passes — six files including the 9-page Quarterly Tax Kit, which explains W-8BEN and treaty withholding on one page. It is a tracker, not a filing service. SecondMark is a free Chrome extension that saves a timestamped note on the pages you are reading.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" data-cta="result_below" href="https://hoonnam.gumroad.com/l/multi-currency-tax-tracker?utm_source=kitledger&amp;utm_medium=web&amp;utm_campaign=freelance-margin-tax-calculator&amp;utm_content=result_below" rel="noopener">Multi-Currency Income &amp; Tax Tracker — $15</a>
+        <a class="btn" href="https://chromewebstore.google.com/detail/secondmark-timestamp-note/bpmplpjjempkopgbgoaenhaefgahfhfk?utm_source=kitledger&amp;utm_medium=web&amp;utm_campaign=freelance-margin-tax-calculator&amp;utm_content=result_below" rel="noopener">SecondMark — free Chrome extension</a>
+      </div>
+    </div>
+
     <div class="card" style="margin-top:20px">
       <h2 class="panel-title">Same month, projected</h2>
       <div class="table-wrap">
@@ -284,7 +298,7 @@ gtag('config', 'G-7N9DW6NVB7');
     <p>Freelance and creator income has a habit of looking bigger than it is. A store that reports $4,000 in sales, a channel that pays out $2,500, a marketplace that shows $6,000 of orders — each of those numbers is revenue, and none of them is money you can spend. This page follows the money through every deduction that sits between the sale and your account, in the order it actually happens.</p>
     <p>The deductions are not exotic; they are just rarely shown together:</p>
     <ul>
-      <li><strong>Platform commission and payment processing.</strong> Gumroad takes 10% flat; Stripe takes 2.9% plus 30 cents; Fiverr takes 20%; a Patreon page pays 8–12% plus card processing. The percentage matters less than the combination, and fixed per-transaction fees punish small sales.</li>
+      <li><strong>Platform commission and payment processing.</strong> A direct Gumroad sale costs 10% + $0.50 plus card processing of 2.9% + $0.30 (30% if the buyer comes through Gumroad Discover); Stripe takes 2.9% plus 30 cents; Fiverr takes 20%; a Patreon page pays 8–12% plus card processing. The percentage matters less than the combination, and fixed per-transaction fees punish small sales.</li>
       <li><strong>Refunds and chargebacks.</strong> A 2% refund rate on digital goods is ordinary, and a chargeback usually costs the fee twice — the product is gone and the payment is reversed.</li>
       <li><strong>Business expenses.</strong> Software subscriptions, equipment, hosting, contractors, accounting. Fixed costs are easy to forget because they leave the account monthly whether or not anything sells.</li>
       <li><strong>US tax withholding.</strong> If your platform is American — YouTube, Gumroad, Patreon and most US marketplaces — it withholds tax on the part of your income attributable to US customers. A W-8BEN with a treaty claim brings that from 30% down to 10% for many countries, including Korea.</li>
@@ -322,6 +336,84 @@ Currency conversion    not modelled — assume you are working in one currency
 Refund timing          treated as lost revenue in the same month
 Withholding base       net sales × US share, an approximation of per-customer sourcing</div>
     <p>Marketplace rules differ here in ways worth knowing: Gumroad and Lemon Squeezy act as merchant of record and handle sales tax themselves, while Stripe leaves VAT registration and collection to you. If you sell to the EU or UK through Stripe, the 10% platform fee comparison is misleading — the tax compliance work is yours and it costs either time or an accountant.</p>
+
+    <h2 id="w8ben-fees">W-8BEN vs platform fees: what a $1,000 client payment really leaves</h2>
+    <p>A single fee percentage hides the two lines that differ most between platforms: <strong>whether a W-8BEN is on file</strong> (which changes US withholding, not the service fee) and <strong>what the currency conversion costs</strong> (up to 4% at PayPal against about 1% at Stripe or Wise). The table costs one $1,000 payment from an overseas client at each provider's published rate for a non-US freelancer, read on 19 December 2026.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>One $1,000 payment from an overseas client, non-US freelancer, USD-equivalent. Standard published rates; your contract and card mix will differ.</caption>
+        <thead>
+          <tr><th scope="col">Where it is paid</th><th scope="col">Platform + processing</th><th scope="col">With W-8BEN on file</th><th scope="col">Without W-8BEN</th><th scope="col">Currency conversion built in</th><th scope="col">You receive</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Upwork</strong> (10% fee assumed; contract fee is 0–15%)</td>
+            <td>10% = $100</td>
+            <td>Required before withdrawal; 0% US withholding on work performed outside the US</td>
+            <td>Withdrawal blocked; up to 30% withheld and not refundable</td>
+            <td>Direct to Local Bank $0.99 per withdrawal, paid in local currency at Upwork's rate (spread not published)</td>
+            <td class="num">≈ $899</td>
+          </tr>
+          <tr>
+            <td><strong>Gumroad</strong> — direct link (10% + $0.50 + card 2.9% + $0.30)</td>
+            <td>$129.80</td>
+            <td>Asked of non-US creators; US-source royalty income withheld at 30% unless a treaty rate is claimed (Korea 10%)</td>
+            <td>Up to 30% on US-source royalties; sales tax and VAT still handled by Gumroad as merchant of record</td>
+            <td>Payout in USD; converting at PayPal or your bank adds its own spread (PayPal 3–4%)</td>
+            <td class="num">≈ $870</td>
+          </tr>
+          <tr>
+            <td><strong>Stripe</strong> — international card (2.9% + $0.30 + 1.5% + 1% conversion)</td>
+            <td>$54.30 with conversion ($44.30 without)</td>
+            <td>Not a withholding agent — no W-8BEN at checkout; you handle tax</td>
+            <td>Same: no US withholding at source</td>
+            <td>1% US-account conversion (2% on EEA/UK accounts) on top of the card fee</td>
+            <td class="num">≈ $946</td>
+          </tr>
+          <tr>
+            <td><strong>PayPal</strong> — commercial, buyer abroad (3.49% + $0.49 + 1.5% international)</td>
+            <td>$50.39</td>
+            <td>Not requested for a non-US seller's own services; no US withholding at source</td>
+            <td>Same — report the income in your own country</td>
+            <td>3% when a received payment is converted; 4% when the buyer pays in another currency</td>
+            <td class="num">≈ $921</td>
+          </tr>
+          <tr>
+            <td><strong>Direct invoice + Wise</strong> (benchmark)</td>
+            <td>$0 platform fee</td>
+            <td>Not applicable</td>
+            <td>Not applicable</td>
+            <td>Mid-market rate + fee from 0.23%; the USD→KRW quote on the day cost $9.42 on $1,000 (0.94%)</td>
+            <td class="num">≈ $991</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Sources read 19 December 2026: Upwork Help (W-8BEN, Freelancer Service Fee 0–15%, Direct to Local Bank $0.99, US ACH $2.99 for international tax addresses); Gumroad Help and pricing (direct sale 10% + $0.50 plus card processing 2.9% + $0.30; Discover marketplace 30% flat; merchant of record since 1 January 2025); Stripe Pricing (US standard 2.9% + $0.30, +1.5% international cards, +1% currency conversion); PayPal Merchant Fees (3.49% + $0.49 commercial, +1.5% international, 3% / 4% currency conversion spread); Wise USD→KRW quote. The calculator's Gumroad preset is a simplified 10% + $0 starting point — for a direct Gumroad sale enter 12.9% and $0.80 per transaction to match the published rate, and 30% for a Discover sale. Rates change; check your own statement.</p>
+    <p>The W-8BEN itself takes minutes and costs nothing. It is your certificate to the platform that you are not a US person — you give it to the platform, not the IRS — and it expires on 31 December of the third calendar year after you sign it (a form signed in 2026 is valid through 31 December 2029). It does not lower your home-country tax: the withheld amount is usually a foreign tax credit there, which is why the calculator subtracts it from the reserve instead of adding it on top.</p>
+
+    <h2 id="reserve-guide">Tax reserve rate guide</h2>
+    <p>The 25% default in the calculator is a midpoint. Pick the band that matches your annual profit, then adjust for the country notes below.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Reserve from each payment, as a share of profit before tax (income tax plus social contributions).</caption>
+        <thead>
+          <tr><th scope="col">Annual profit</th><th scope="col">Reserve rate</th><th scope="col">What it covers</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Up to about $30,000</td><td class="num">20–25%</td><td>Lower tax brackets plus social contributions</td></tr>
+          <tr><td>$30,000 – $100,000</td><td class="num">25–30%</td><td>Middle brackets; the calculator's 25% default sits here</td></tr>
+          <tr><td>Above $100,000</td><td class="num">35–40%</td><td>High brackets and contribution ceilings in high-tax jurisdictions</td></tr>
+          <tr><td>US withholding already taken</td><td class="num">Reserve only the difference</td><td>Withheld US tax is a prepayment, not an extra bill — the tool does this subtraction for you</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Korea:</strong> income tax of 6–45% plus a local income tax worth 10% of the income tax, with national pension and health contributions rising with reported income. 20–30% of profit is typical below six figures and 35–40% above.</li>
+      <li><strong>United States:</strong> self-employment tax of 15.3% plus federal income tax, paid quarterly through estimated tax payments.</li>
+      <li><strong>United Kingdom:</strong> income tax of 20–40% plus Class 4 National Insurance of 6% (2% above the upper limit).</li>
+      <li><strong>Everywhere:</strong> move the reserve out on the day each payment lands. A separate account is what turns an annual bill into a transfer.</li>
+    </ul>
 
     <h2 id="examples">Examples and how to read the results</h2>
     <div class="example">
@@ -382,6 +474,27 @@ Withholding base       net sales × US share, an approximation of per-customer s
           <p>The useful response is to price with the gap in mind. Decide the take-home you need, divide by your keep rate, and that is the revenue target — which is a far better input to a rate card than a competitor's price.</p>
         </div>
       </details>
+      <details>
+        <summary>Which platform costs least for a $1,000 payment from an overseas client?</summary>
+        <div>
+          <p>On a single $1,000 card payment, Stripe leaves about $946 after 2.9% + $0.30, 1.5% for an international card and 1% currency conversion; a direct invoice paid through Wise leaves about $990; Upwork leaves about $899 after a 10% fee and $0.99 withdrawal; PayPal leaves about $921 after its 4.99% + $0.49 international fee and 3% conversion spread; and a direct Gumroad sale leaves about $870 after 10% + $0.50 and 2.9% + $0.30 card processing.</p>
+          <p>The order changes once a platform does work the others do not: Gumroad files and remits VAT and GST as merchant of record, Stripe does not, and Upwork adds client and payment protection that a direct invoice lacks. Compare the fee on your own statement, not the headline percentage.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does a W-8BEN reduce the fee a platform charges?</summary>
+        <div>
+          <p>No — the W-8BEN changes only how much US tax the platform withholds, not its service fee. With a valid W-8BEN on file, no US tax is withheld on Upwork because the work is performed outside the US, and US-source royalty income such as digital products sold to US buyers is withheld at the statutory 30% unless a treaty rate is claimed (for Korea, 10%).</p>
+          <p>The form is free, goes to the platform rather than the IRS, and expires on 31 December of the third calendar year after the year it was signed — a form signed in 2026 is valid through 31 December 2029. Without it, Upwork blocks withdrawals and may withhold up to 30% of future earnings, which it says it cannot refund.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What percentage should a freelancer reserve for tax at different income levels?</summary>
+        <div>
+          <p>A workable guide is 20–25% of profit up to about $30,000 a year, 25–30% from $30,000 to $100,000, and 35–40% above $100,000 in high-tax jurisdictions.</p>
+          <p>In Korea, income tax runs from 6% to 45% plus a local income tax of 10% of the income tax, and national pension and health contributions rise with reported income, so the reserve sits at the upper end of each band. US-based freelancers also owe 15.3% self-employment tax, and UK freelancers pay income tax of 20–40% plus Class 4 National Insurance of 6% (2% above the upper limit). Where a W-8BEN has already been filed, US withholding is a prepayment and the reserve covers only the difference, which is what the calculator does.</p>
+        </div>
+      </details>
     </div>
 
     <h2 id="related">Related tools</h2>
@@ -437,7 +550,7 @@ Withholding base       net sales × US share, an approximation of per-customer s
     </div>
   </div>
   <div class="wrap footer-verified">
-    <span class="verified-badge">Last verified: <time datetime="2026-12-10">December 10, 2026</time></span>
+    <span class="verified-badge">Last verified: <time datetime="2026-12-19">December 19, 2026</time></span>
     <span class="verified-note">Formulas and default tax, fee and withholding assumptions reviewed on this date.</span>
   </div>
   <div class="wrap footer-bottom">
