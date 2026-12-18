@@ -331,6 +331,25 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .note-good { background: var(--good-soft); border-left-color: var(--good); }
 .note-info { background: var(--info-soft); border-left-color: var(--info); }
 
+/* ---------- Result CTA (below the result box) ---------------------------- */
+
+.result-cta {
+  margin-top: 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(14px, 1.8vw, 20px) clamp(16px, 2vw, 24px);
+}
+.result-cta-copy { flex: 1 1 340px; min-width: 0; }
+.result-cta-title { margin: 0 0 4px; font-size: .98rem; font-weight: 700; color: var(--text); }
+.result-cta-text { margin: 0; font-size: .84rem; line-height: 1.55; color: var(--text-soft); }
+.result-cta .btn-row { margin-top: 0; flex: 0 0 auto; }
+@media (max-width: 560px) { .result-cta .btn-row { width: 100%; } .result-cta .btn-row .btn { flex: 1 1 auto; } }
+
 /* ---------- Tables ------------------------------------------------------ */
 
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); margin: 18px 0; background: var(--surface); }
