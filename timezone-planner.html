@@ -29,14 +29,16 @@
 <link rel="stylesheet" href="assets/style.css">
 <script>(function(){try{var t=localStorage.getItem('tb-theme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Timezone & Stream Scheduler","url":"https://kitledger-app.github.io/timezone-planner.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert a date and time across world time zones with DST handling, find the best overlap for a stream or meeting, and export the time as an .ics calendar file.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Timezone & Stream Scheduler","url":"https://kitledger-app.github.io/timezone-planner.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert a date and time across world time zones with DST handling, find the best overlap for a stream or meeting, and export the time as an .ics calendar file.","dateModified":"2026-12-19","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"KitLedger","url":"https://kitledger-app.github.io/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is the difference between EST and EDT?","acceptedAnswer":{"@type":"Answer","text":"EST is Eastern Standard Time, UTC−5, used from the first Sunday in November to the second Sunday in March. EDT is Eastern Daylight Time, UTC−4, used for the rest of the year. The generic term is ET (Eastern Time). This tool applies the correct one automatically for the date you enter, which is why a 9pm New York stream lands on a different hour in Seoul in January than in July."}},
 {"@type":"Question","name":"Why does my scheduled time shift by an hour twice a year?","acceptedAnswer":{"@type":"Answer","text":"Because daylight saving time changes the offset between two zones by one hour. The United States switches on the second Sunday of March and the first Sunday of November; the European Union switches on the last Sunday of March and the last Sunday of October; Australia switches in October and April. Between those dates the gap between New York and London is four hours instead of five. Convert the exact date, not just the time."}},
 {"@type":"Question","name":"Is Korea Standard Time always UTC+9?","acceptedAnswer":{"@type":"Answer","text":"Yes. South Korea has not observed daylight saving time since 1988, so KST is UTC+9 all year, with no seasonal shift. Japan is the same at UTC+9. That makes Seoul and Tokyo convenient anchors for scheduling: their offset never changes, so any drift you see is coming from the other zone."}},
-{"@type":"Question","name":"How do I add the converted time to Google Calendar or Apple Calendar?","acceptedAnswer":{"@type":"Answer","text":"Press the Add to calendar button and open the downloaded .ics file. Google Calendar, Apple Calendar, and Outlook all import it as an event at the correct moment in your own time zone, because the file stores the start time in UTC rather than as a local wall-clock time."}}
+{"@type":"Question","name":"How do I add the converted time to Google Calendar or Apple Calendar?","acceptedAnswer":{"@type":"Answer","text":"Press the Add to calendar button and open the downloaded .ics file. Google Calendar, Apple Calendar, and Outlook all import it as an event at the correct moment in your own time zone, because the file stores the start time in UTC rather than as a local wall-clock time. The event is one hour long by default; edit the duration after importing if you need something else."}},
+{"@type":"Question","name":"What is the best time to meet between Seoul and London?","acceptedAnswer":{"@type":"Answer","text":"In winter there is no shared 09:00–18:00 hour: London 09:00 is Seoul 18:00, so the clean slot is London 09:00–10:00 = Seoul 18:00–19:00, the end of the Korean working day. When UK daylight time is active the overlap opens to one hour, Seoul 17:00–18:00 = London 09:00–10:00. If London can start an hour early, Seoul 17:00–18:00 = London 08:00–09:00 works in winter. Either way the meeting sits at the edge of both days, which is why rotating the slot between the two teams is fairer than always asking Seoul to stay late."}},
+{"@type":"Question","name":"How do I find one meeting time for Seoul, London and New York?","acceptedAnswer":{"@type":"Answer","text":"No hour is inside working time for all three: Seoul is UTC+9 and New York is UTC−5 in winter, fourteen hours apart. The usual compromise is the London–New York overlap, London 14:00–18:00 = New York 09:00–13:00, which is Seoul 23:00–03:00 the next day. The other option is New York's first working hour, New York 08:00–09:00, which is London 13:00–14:00 and Seoul 22:00–23:00 in winter (21:00–22:00 in summer). Rotate the awkward slot between the three cities instead of fixing it on one of them."}}
 ]}
 </script>
 <script type="application/ld+json">
@@ -230,6 +232,54 @@ browser's built-in Intl.DateTimeFormat API.</div>
     </ul>
     <p>For the three weeks each spring when the US has switched and Europe has not, New York and London are four hours apart instead of the usual five. That gap is the single most common cause of a missed international meeting.</p>
 
+    <h2 id="golden-hours">Golden hours: the overlap table for global teams and remote meetings</h2>
+    <p>Each row is the window in which both ends are inside a normal 09:00–18:00 working day — the practical "golden time" for a stand-up, client call or livestream between two hubs. The windows come from the IANA rules applied to a weekday in January (winter) and a weekday in July (summer) 2026, so daylight saving is already built in. Read a pair left to right as "Seoul 17:00–18:00 is Berlin 09:00–10:00". Where no hour falls inside both working days, the row says so and gives the least-bad compromise: one side starts early or finishes late.</p>
+    <h3>Asia-Pacific anchor: Seoul / Tokyo (UTC+9, no daylight saving)</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Every pair with Seoul or Tokyo, which share the same UTC+9 clock all year. Durations are the length of the shared working window.</caption>
+        <thead><tr><th scope="col">City pair</th><th scope="col">Winter overlap (09:00–18:00 both)</th><th scope="col">Summer overlap (09:00–18:00 both)</th><th scope="col">Best slot and what to expect</th></tr></thead>
+        <tbody>
+          <tr><td>Seoul / Tokyo ↔ Singapore</td><td style="white-space:normal;text-align:left">Seoul 10:00–18:00 = Singapore 09:00–17:00 (8 h)</td><td style="white-space:normal;text-align:left">Seoul 10:00–18:00 = Singapore 09:00–17:00 (8 h)</td><td style="white-space:normal;text-align:left">Same all year — neither side observes DST. Singapore 14:00–16:00 = Seoul 15:00–17:00 is the comfortable middle.</td></tr>
+          <tr><td>Seoul / Tokyo ↔ Mumbai / Delhi</td><td style="white-space:normal;text-align:left">Seoul 12:30–18:00 = Mumbai 09:00–14:30 (5.5 h)</td><td style="white-space:normal;text-align:left">Seoul 12:30–18:00 = Mumbai 09:00–14:30 (5.5 h)</td><td style="white-space:normal;text-align:left">Seoul 14:00–18:00 = Mumbai 10:30–14:30. India is UTC+5:30 all year, so the window starts and ends on the half hour.</td></tr>
+          <tr><td>Seoul / Tokyo ↔ Berlin</td><td style="white-space:normal;text-align:left">Seoul 17:00–18:00 = Berlin 09:00–10:00 (1 h)</td><td style="white-space:normal;text-align:left">Seoul 16:00–18:00 = Berlin 09:00–11:00 (2 h)</td><td style="white-space:normal;text-align:left">Berlin's morning is Seoul's end of day. Summer adds an hour because Berlin moves to UTC+2 while Seoul never moves.</td></tr>
+          <tr><td>Seoul / Tokyo ↔ London</td><td style="white-space:normal;text-align:left">No shared 09:00–18:00 hour — Seoul 18:00 is London 09:00 at a single point. Compromise: Seoul 17:00–18:00 = London 08:00–09:00</td><td style="white-space:normal;text-align:left">Seoul 17:00–18:00 = London 09:00–10:00 (1 h)</td><td style="white-space:normal;text-align:left">Winter's clean slot is London 09:00–10:00 = Seoul 18:00–19:00, the end of the Korean day. From late March to late October it opens to Seoul 17:00–18:00 = London 09:00–10:00.</td></tr>
+          <tr><td>Seoul / Tokyo ↔ San Francisco</td><td style="white-space:normal;text-align:left">Seoul 09:00–11:00 = San Francisco 16:00–18:00 (2 h)</td><td style="white-space:normal;text-align:left">Seoul 09:00–10:00 = San Francisco 17:00–18:00 (1 h)</td><td style="white-space:normal;text-align:left">Seoul morning is San Francisco's previous afternoon. The US West Coast is the hardest major hub to pair with Asia — one hour of overlap in summer.</td></tr>
+          <tr><td>Seoul / Tokyo ↔ New York</td><td style="white-space:normal;text-align:left">No shared 09:00–18:00 hour. Compromise: Seoul 22:00–23:00 = New York 08:00–09:00</td><td style="white-space:normal;text-align:left">No shared 09:00–18:00 hour. Compromise: Seoul 21:00–23:00 = New York 08:00–10:00</td><td style="white-space:normal;text-align:left">New York's morning falls in Seoul's late evening. The other end of the day works too: Seoul 07:00–08:00 = New York 17:00–18:00 in winter (18:00–19:00 in summer) the day before.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Europe, North America, India and Singapore pairs</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Other high-traffic pairs. Where the US and Europe are both on daylight time the Atlantic gap is unchanged; the mismatch weeks are called out below the table.</caption>
+        <thead><tr><th scope="col">City pair</th><th scope="col">Winter overlap (09:00–18:00 both)</th><th scope="col">Summer overlap (09:00–18:00 both)</th><th scope="col">Best slot and what to expect</th></tr></thead>
+        <tbody>
+          <tr><td>London ↔ New York</td><td style="white-space:normal;text-align:left">London 14:00–18:00 = New York 09:00–13:00 (4 h)</td><td style="white-space:normal;text-align:left">London 14:00–18:00 = New York 09:00–13:00 (4 h)</td><td style="white-space:normal;text-align:left">The classic transatlantic window. In the 8–28 March 2026 mismatch weeks it shifts to London 13:00–17:00 = New York 09:00–13:00.</td></tr>
+          <tr><td>Berlin ↔ New York</td><td style="white-space:normal;text-align:left">Berlin 15:00–18:00 = New York 09:00–12:00 (3 h)</td><td style="white-space:normal;text-align:left">Berlin 15:00–18:00 = New York 09:00–12:00 (3 h)</td><td style="white-space:normal;text-align:left">One hour later than London's window because Berlin is one hour ahead of London in every season.</td></tr>
+          <tr><td>London ↔ San Francisco</td><td style="white-space:normal;text-align:left">London 17:00–18:00 = San Francisco 09:00–10:00 (1 h)</td><td style="white-space:normal;text-align:left">London 17:00–18:00 = San Francisco 09:00–10:00 (1 h)</td><td style="white-space:normal;text-align:left">Only San Francisco's first working hour. If the US side can start early, San Francisco 08:00–09:00 = London 16:00–17:00.</td></tr>
+          <tr><td>Berlin ↔ San Francisco</td><td style="white-space:normal;text-align:left">No shared 09:00–18:00 hour. Compromise: San Francisco 08:00–09:00 = Berlin 17:00–18:00</td><td style="white-space:normal;text-align:left">No shared 09:00–18:00 hour. Compromise: San Francisco 08:00–09:00 = Berlin 17:00–18:00</td><td style="white-space:normal;text-align:left">Nine hours apart all year. San Francisco's early morning at the end of Berlin's day is the only practical slot.</td></tr>
+          <tr><td>New York ↔ San Francisco</td><td style="white-space:normal;text-align:left">New York 12:00–18:00 = San Francisco 09:00–15:00 (6 h)</td><td style="white-space:normal;text-align:left">New York 12:00–18:00 = San Francisco 09:00–15:00 (6 h)</td><td style="white-space:normal;text-align:left">Three hours apart; New York afternoon equals San Francisco morning-to-mid-afternoon.</td></tr>
+          <tr><td>Singapore ↔ London</td><td style="white-space:normal;text-align:left">Singapore 17:00–18:00 = London 09:00–10:00 (1 h)</td><td style="white-space:normal;text-align:left">Singapore 16:00–18:00 = London 09:00–11:00 (2 h)</td><td style="white-space:normal;text-align:left">London's morning, Singapore's late afternoon — one hour wider than the Seoul–London row.</td></tr>
+          <tr><td>Singapore ↔ Berlin</td><td style="white-space:normal;text-align:left">Singapore 16:00–18:00 = Berlin 09:00–11:00 (2 h)</td><td style="white-space:normal;text-align:left">Singapore 15:00–18:00 = Berlin 09:00–12:00 (3 h)</td><td style="white-space:normal;text-align:left">Two hours in winter; three when Berlin is on CEST and Singapore stays at UTC+8.</td></tr>
+          <tr><td>Singapore ↔ New York</td><td style="white-space:normal;text-align:left">No shared 09:00–18:00 hour. Compromise: Singapore 21:00–22:00 = New York 08:00–09:00</td><td style="white-space:normal;text-align:left">No shared 09:00–18:00 hour. Compromise: Singapore 20:00–21:00 = New York 08:00–09:00</td><td style="white-space:normal;text-align:left">New York's morning is Singapore's evening; the window slides one hour earlier once US daylight time begins.</td></tr>
+          <tr><td>Mumbai / Delhi ↔ London</td><td style="white-space:normal;text-align:left">Mumbai 14:30–18:00 = London 09:00–12:30 (3.5 h)</td><td style="white-space:normal;text-align:left">Mumbai 13:30–18:00 = London 09:00–13:30 (4.5 h)</td><td style="white-space:normal;text-align:left">India never changes its clocks; the UK shift is what moves this window by an hour.</td></tr>
+          <tr><td>Mumbai / Delhi ↔ Berlin</td><td style="white-space:normal;text-align:left">Mumbai 13:30–18:00 = Berlin 09:00–13:30 (4.5 h)</td><td style="white-space:normal;text-align:left">Mumbai 12:30–18:00 = Berlin 09:00–14:30 (5.5 h)</td><td style="white-space:normal;text-align:left">Berlin's morning lines up with India's afternoon; summer (CEST, UTC+2) adds an hour over winter.</td></tr>
+          <tr><td>Mumbai / Delhi ↔ New York</td><td style="white-space:normal;text-align:left">No shared 09:00–18:00 hour. Compromise: New York 08:00–09:00 = Mumbai 18:30–19:30</td><td style="white-space:normal;text-align:left">No shared 09:00–18:00 hour. Compromise: New York 08:00–09:00 = Mumbai 17:30–18:30</td><td style="white-space:normal;text-align:left">New York's morning is India's early evening. Summer moves it one hour earlier.</td></tr>
+          <tr><td>Mumbai / Delhi ↔ Singapore</td><td style="white-space:normal;text-align:left">Singapore 11:30–18:00 = Mumbai 09:00–15:30 (6.5 h)</td><td style="white-space:normal;text-align:left">Singapore 11:30–18:00 = Mumbai 09:00–15:30 (6.5 h)</td><td style="white-space:normal;text-align:left">Two and a half hours apart, same all year — the widest overlap of any pair in these tables.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Daylight-saving watch-outs for 2026</h3>
+    <ul>
+      <li><strong>United States and Canada:</strong> clocks go forward on Sunday 8 March 2026 and back on Sunday 1 November 2026.</li>
+      <li><strong>United Kingdom and European Union:</strong> forward on Sunday 29 March 2026 and back on Sunday 25 October 2026.</li>
+      <li><strong>Australia (southern hemisphere):</strong> daylight time ends Sunday 5 April 2026 and starts Sunday 4 October 2026.</li>
+      <li><strong>Two mismatch windows shrink the Atlantic gap to four hours.</strong> From 8 to 28 March 2026 the US is already on daylight time while the UK and EU are still on standard time, and from 25 October to 1 November 2026 the UK and EU have gone back while the US has not switched yet. In both windows New York and London are four hours apart instead of five: London 13:00–17:00 = New York 09:00–13:00, and the Berlin–New York overlap starts an hour earlier at Berlin 14:00–18:00 = New York 09:00–13:00.</li>
+      <li><strong>Nothing moves in Asia.</strong> Seoul and Tokyo (UTC+9), Singapore (UTC+8), Mumbai and Delhi (UTC+5:30) and Dubai (UTC+4) keep the same offset all year, so every seasonal change in these tables comes from the London, Berlin, New York or San Francisco side.</li>
+    </ul>
+    <p class="note note-info">These windows are the arithmetic of working hours, not a survey of when your colleagues are actually online. Use the 24-hour grid above to confirm a specific date — especially in the two mismatch windows — and send the calendar file so nobody converts by hand.</p>
+
     <h2 id="examples">Examples and how to read the results</h2>
     <div class="example">
       <h3>Example 1 — A 10:30 pm Premiere in Seoul aimed at US viewers</h3>
@@ -288,6 +338,20 @@ browser's built-in Intl.DateTimeFormat API.</div>
           <p>The event is one hour long by default; edit the duration after importing if you need something else.</p>
         </div>
       </details>
+      <details>
+        <summary>What is the best time to meet between Seoul and London?</summary>
+        <div>
+          <p>In winter there is no shared 09:00–18:00 hour: London 09:00 is Seoul 18:00, so the clean slot is London 09:00–10:00 = Seoul 18:00–19:00, the end of the Korean working day. When UK daylight time is active the overlap opens to one hour, Seoul 17:00–18:00 = London 09:00–10:00.</p>
+          <p>If London can start an hour early, Seoul 17:00–18:00 = London 08:00–09:00 works in winter. Either way the meeting sits at the edge of both days, which is why rotating the slot between the two teams is fairer than always asking Seoul to stay late.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How do I find one meeting time for Seoul, London and New York?</summary>
+        <div>
+          <p>No hour is inside working time for all three: Seoul is UTC+9 and New York is UTC−5 in winter, fourteen hours apart. The usual compromise is the London–New York overlap, London 14:00–18:00 = New York 09:00–13:00, which is Seoul 23:00–03:00 the next day.</p>
+          <p>The other option is New York's first working hour, New York 08:00–09:00, which is London 13:00–14:00 and Seoul 22:00–23:00 in winter (21:00–22:00 in summer). Rotate the awkward slot between the three cities instead of fixing it on one of them.</p>
+        </div>
+      </details>
     </div>
 
     <h2 id="related">Related tools</h2>
@@ -343,8 +407,8 @@ browser's built-in Intl.DateTimeFormat API.</div>
     </div>
   </div>
   <div class="wrap footer-verified">
-    <span class="verified-badge">Last verified: <time datetime="2026-12-10">December 10, 2026</time></span>
-    <span class="verified-note">Official sources: <a href="https://www.iana.org/time-zones" rel="nofollow noopener">IANA time zone database</a> — zone data is read from the IANA database; page and defaults reviewed on this date.</span>
+    <span class="verified-badge">Last verified: <time datetime="2026-12-19">December 19, 2026</time></span>
+    <span class="verified-note">Official sources: <a href="https://www.iana.org/time-zones" rel="nofollow noopener">IANA time zone database</a> — zone data is read from the IANA database; golden-hours overlap tables for 2026 reviewed on this date.</span>
   </div>
   <div class="wrap footer-bottom">
     <span>© <span id="year">2026</span> KitLedger. All calculations run on your device.</span>
